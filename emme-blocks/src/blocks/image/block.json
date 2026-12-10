@@ -1,0 +1,88 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/image",
+	"version": "0.41.3",
+	"title": "quattroemme Image",
+	"category": "quattroemme",
+	"icon": "format-image",
+	"description": "An image with borders, corners, shadow, a forced ratio and cropping. It takes the right sizes from WordPress, so a phone downloads the small file and a desktop the large one.",
+	"keywords": [ "4m", "image", "photo", "figure", "media", "crop" ],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"id": {
+			"type": "number",
+			"default": 0
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"alt": {
+			"type": "string",
+			"default": ""
+		},
+		"decorativa": {
+			"type": "boolean",
+			"default": false
+		},
+		"dimensione": {
+			"type": "string",
+			"default": "large"
+		},
+		"allineamento": {
+			"type": "string",
+			"default": ""
+		},
+		"href": {
+			"type": "string",
+			"default": ""
+		},
+		"apriNuovaScheda": {
+			"type": "boolean",
+			"default": false
+		},
+		"nofollow": {
+			"type": "boolean",
+			"default": false
+		},
+		"priorita": {
+			"type": "boolean",
+			"default": false
+		},
+		"didascalia": {
+			"type": "string",
+			"default": ""
+		},
+		"lightbox": {
+			"type": "boolean",
+			"default": false
+		},
+		"gruppoLightbox": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

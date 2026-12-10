@@ -1,0 +1,50 @@
+/*
+ * Il pulsante, sul sito e nell'editor.
+ *
+ * Qui dentro c'e' solo l'impalcatura: come stanno l'icona e il testo uno
+ * accanto all'altro, e quanto e' grande l'icona. Il colore, la forma, il
+ * riempimento e il peso del carattere NON stanno qui: arrivano dal tema,
+ * perche' il pulsante porta la classe wp-element-button, la stessa che
+ * WordPress usa per i pulsanti suoi. Cosi' cambiando stile al sito (Studio,
+ * Essenziale, Consulenza, Vivace) cambia anche questo pulsante, da solo.
+ *
+ * Le eccezioni del singolo pulsante le scrive il generatore, dai pannelli
+ * quattroemme, e vengono stampate dopo: quindi vincono sempre loro.
+ */
+
+// Il contenitore serve solo ad allineare il pulsante nella riga.
+.emme-button-wrap {
+	&.emme-button-wrap--left {
+		text-align: left;
+	}
+
+	&.emme-button-wrap--center {
+		text-align: center;
+	}
+
+	&.emme-button-wrap--right {
+		text-align: right;
+	}
+}
+
+.emme-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+// L'icona cresce insieme al testo, a meno che non le si dia una misura sua.
+// flex: 0 0 auto perche' un'icona non deve mai schiacciarsi se il testo e' lungo.
+.emme-button__icona {
+	width: var(--emme-icona-dim, 1.15em);
+	height: var(--emme-icona-dim, 1.15em);
+	flex: 0 0 auto;
+}
+
+// Senza testo accanto, lo spazio fra icona e testo non serve.
+.emme-button--sola-icona {
+	gap: 0;
+}

@@ -1,0 +1,21 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// I comandi sono spenti, ma devono restare leggibili: un campo sbiadito a
+// meta' non fa vedere come verra'.
+.wp-block-emme-campo .emme-campo__comando[disabled],
+.wp-block-emme-campo .emme-campo__scelta[disabled] {
+	opacity: 1;
+	cursor: default;
+}
+
+// Un campo a scelta senza nemmeno una voce sarebbe un blocco vuoto e muto.
+.wp-block-emme-campo .emme-campo__vuoto {
+	margin: 0;
+	padding: 8px 12px;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	opacity: 0.6;
+	font-size: 13px;
+}

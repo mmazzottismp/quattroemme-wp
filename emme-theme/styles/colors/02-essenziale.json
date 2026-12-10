@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MEssential",
+	"slug": "colori-essenziale",
+	"description": "Neutri freddi e molto bianco, con un arancio secco come unico colore forte.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#1f1f1f",
+					"name": "Text"
+				},
+				{
+					"slug": "primary",
+					"color": "#2f4858",
+					"name": "Primary"
+				},
+				{
+					"slug": "accent",
+					"color": "#c2410c",
+					"name": "Accent"
+				},
+				{
+					"slug": "base-2",
+					"color": "#f2f2f3",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#67676a",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "secondary",
+					"color": "#1d2d38",
+					"name": "Secondary"
+				}
+			]
+		}
+	}
+}

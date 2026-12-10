@@ -1,0 +1,442 @@
+{
+    "cerchio-4": {
+        "quante": 5,
+        "opzioni": {
+            "disposizione": "cerchio",
+            "distanza": 100,
+            "girate": "dritte"
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 5
+            },
+            {
+                "x": 0,
+                "y": -100,
+                "rot": 0,
+                "rx": 0,
+                "ry": -8,
+                "rrot": 0,
+                "z": 4
+            },
+            {
+                "x": 100,
+                "y": 0,
+                "rot": 0,
+                "rx": 8,
+                "ry": 0,
+                "rrot": 0,
+                "z": 3
+            },
+            {
+                "x": 0,
+                "y": 100,
+                "rot": 0,
+                "rx": 0,
+                "ry": 8,
+                "rrot": 0,
+                "z": 2
+            },
+            {
+                "x": -100,
+                "y": 0,
+                "rot": 0,
+                "rx": -8,
+                "ry": 0,
+                "rrot": 0,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 100,
+            "sotto": 100,
+            "sinistra": 100,
+            "destra": 100
+        },
+        "storto": 0,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:5}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:0px;--emme-mazzo-y:-100px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:-8px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:4}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:100px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:8px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(4){--emme-mazzo-x:0px;--emme-mazzo-y:100px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:8px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(5){--emme-mazzo-x:-100px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:-8px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:1}"
+    },
+    "cerchio-storte": {
+        "quante": 6,
+        "opzioni": {
+            "disposizione": "cerchio",
+            "distanza": 180,
+            "girate": "storte",
+            "angolo": 12
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 6
+            },
+            {
+                "x": 0,
+                "y": -180,
+                "rot": -6,
+                "rx": 0,
+                "ry": -14,
+                "rrot": 0,
+                "z": 5
+            },
+            {
+                "x": 171,
+                "y": -56,
+                "rot": -2,
+                "rx": 14,
+                "ry": -4,
+                "rrot": 0,
+                "z": 4
+            },
+            {
+                "x": 106,
+                "y": 146,
+                "rot": -6,
+                "rx": 8,
+                "ry": 12,
+                "rrot": 0,
+                "z": 3
+            },
+            {
+                "x": -106,
+                "y": 146,
+                "rot": 5,
+                "rx": -8,
+                "ry": 12,
+                "rrot": 0,
+                "z": 2
+            },
+            {
+                "x": -171,
+                "y": -56,
+                "rot": -8,
+                "rx": -14,
+                "ry": -4,
+                "rrot": -1,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 180,
+            "sotto": 146,
+            "sinistra": 171,
+            "destra": 171
+        },
+        "storto": 0.1392,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:6}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:0px;--emme-mazzo-y:-180px;--emme-mazzo-rot:-6deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:-14px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:5}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:171px;--emme-mazzo-y:-56px;--emme-mazzo-rot:-2deg;--emme-mazzo-rx:14px;--emme-mazzo-ry:-4px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:4}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(4){--emme-mazzo-x:106px;--emme-mazzo-y:146px;--emme-mazzo-rot:-6deg;--emme-mazzo-rx:8px;--emme-mazzo-ry:12px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(5){--emme-mazzo-x:-106px;--emme-mazzo-y:146px;--emme-mazzo-rot:5deg;--emme-mazzo-rx:-8px;--emme-mazzo-ry:12px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(6){--emme-mazzo-x:-171px;--emme-mazzo-y:-56px;--emme-mazzo-rot:-8deg;--emme-mazzo-rx:-14px;--emme-mazzo-ry:-4px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:1}"
+    },
+    "ventaglio": {
+        "quante": 5,
+        "opzioni": {
+            "disposizione": "ventaglio",
+            "distanza": 200,
+            "girate": "storte",
+            "angolo": 20
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 5
+            },
+            {
+                "x": -193,
+                "y": -52,
+                "rot": -10,
+                "rx": -15,
+                "ry": -4,
+                "rrot": -1,
+                "z": 4
+            },
+            {
+                "x": -85,
+                "y": -181,
+                "rot": -3,
+                "rx": -7,
+                "ry": -14,
+                "rrot": 0,
+                "z": 3
+            },
+            {
+                "x": 85,
+                "y": -181,
+                "rot": -11,
+                "rx": 7,
+                "ry": -14,
+                "rrot": -1,
+                "z": 2
+            },
+            {
+                "x": 193,
+                "y": -52,
+                "rot": 9,
+                "rx": 15,
+                "ry": -4,
+                "rrot": 1,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 181,
+            "sotto": 0,
+            "sinistra": 193,
+            "destra": 193
+        },
+        "storto": 0.1908,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:5}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:-193px;--emme-mazzo-y:-52px;--emme-mazzo-rot:-10deg;--emme-mazzo-rx:-15px;--emme-mazzo-ry:-4px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:4}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:-85px;--emme-mazzo-y:-181px;--emme-mazzo-rot:-3deg;--emme-mazzo-rx:-7px;--emme-mazzo-ry:-14px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(4){--emme-mazzo-x:85px;--emme-mazzo-y:-181px;--emme-mazzo-rot:-11deg;--emme-mazzo-rx:7px;--emme-mazzo-ry:-14px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(5){--emme-mazzo-x:193px;--emme-mazzo-y:-52px;--emme-mazzo-rot:9deg;--emme-mazzo-rx:15px;--emme-mazzo-ry:-4px;--emme-mazzo-rrot:1deg;--emme-mazzo-z:1}"
+    },
+    "sparse": {
+        "quante": 7,
+        "opzioni": {
+            "disposizione": "sparse",
+            "distanza": 240,
+            "girate": "storte",
+            "angolo": 18
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 7
+            },
+            {
+                "x": -10,
+                "y": -212,
+                "rot": -9,
+                "rx": -1,
+                "ry": -17,
+                "rrot": -1,
+                "z": 6
+            },
+            {
+                "x": 213,
+                "y": -92,
+                "rot": -3,
+                "rx": 17,
+                "ry": -7,
+                "rrot": 0,
+                "z": 5
+            },
+            {
+                "x": 260,
+                "y": 122,
+                "rot": -10,
+                "rx": 21,
+                "ry": 10,
+                "rrot": -1,
+                "z": 4
+            },
+            {
+                "x": 38,
+                "y": 293,
+                "rot": 8,
+                "rx": 3,
+                "ry": 23,
+                "rrot": 1,
+                "z": 3
+            },
+            {
+                "x": -236,
+                "y": 170,
+                "rot": -12,
+                "rx": -19,
+                "ry": 14,
+                "rrot": -1,
+                "z": 2
+            },
+            {
+                "x": -211,
+                "y": -112,
+                "rot": 7,
+                "rx": -17,
+                "ry": -9,
+                "rrot": 1,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 212,
+            "sotto": 293,
+            "sinistra": 236,
+            "destra": 260
+        },
+        "storto": 0.2079,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:7}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:-10px;--emme-mazzo-y:-212px;--emme-mazzo-rot:-9deg;--emme-mazzo-rx:-1px;--emme-mazzo-ry:-17px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:6}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:213px;--emme-mazzo-y:-92px;--emme-mazzo-rot:-3deg;--emme-mazzo-rx:17px;--emme-mazzo-ry:-7px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:5}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(4){--emme-mazzo-x:260px;--emme-mazzo-y:122px;--emme-mazzo-rot:-10deg;--emme-mazzo-rx:21px;--emme-mazzo-ry:10px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:4}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(5){--emme-mazzo-x:38px;--emme-mazzo-y:293px;--emme-mazzo-rot:8deg;--emme-mazzo-rx:3px;--emme-mazzo-ry:23px;--emme-mazzo-rrot:1deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(6){--emme-mazzo-x:-236px;--emme-mazzo-y:170px;--emme-mazzo-rot:-12deg;--emme-mazzo-rx:-19px;--emme-mazzo-ry:14px;--emme-mazzo-rrot:-1deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(7){--emme-mazzo-x:-211px;--emme-mazzo-y:-112px;--emme-mazzo-rot:7deg;--emme-mazzo-rx:-17px;--emme-mazzo-ry:-9px;--emme-mazzo-rrot:1deg;--emme-mazzo-z:1}"
+    },
+    "perno-storto": {
+        "quante": 3,
+        "opzioni": {
+            "disposizione": "cerchio",
+            "distanza": 120,
+            "angoloPerno": -6
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": -6,
+                "rx": 0,
+                "ry": 0,
+                "rrot": -6,
+                "z": 3
+            },
+            {
+                "x": 0,
+                "y": -120,
+                "rot": -6,
+                "rx": 0,
+                "ry": -10,
+                "rrot": 0,
+                "z": 2
+            },
+            {
+                "x": 0,
+                "y": 120,
+                "rot": -2,
+                "rx": 0,
+                "ry": 10,
+                "rrot": 0,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 120,
+            "sotto": 120,
+            "sinistra": 0,
+            "destra": 0
+        },
+        "storto": 0.1045,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:-6deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:-6deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:0px;--emme-mazzo-y:-120px;--emme-mazzo-rot:-6deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:-10px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:0px;--emme-mazzo-y:120px;--emme-mazzo-rot:-2deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:10px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:1}"
+    },
+    "una-sola": {
+        "quante": 1,
+        "opzioni": {},
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 0,
+            "sotto": 0,
+            "sinistra": 0,
+            "destra": 0
+        },
+        "storto": 0,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:1}"
+    },
+    "ventaglio-uno": {
+        "quante": 2,
+        "opzioni": {
+            "disposizione": "ventaglio",
+            "distanza": 150
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 2
+            },
+            {
+                "x": 0,
+                "y": -150,
+                "rot": -6,
+                "rx": 0,
+                "ry": -12,
+                "rrot": 0,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 150,
+            "sotto": 0,
+            "sinistra": 0,
+            "destra": 0
+        },
+        "storto": 0.1045,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:0px;--emme-mazzo-y:-150px;--emme-mazzo-rot:-6deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:-12px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:1}"
+    },
+    "valori-sballati": {
+        "quante": 4,
+        "opzioni": {
+            "disposizione": "zzz",
+            "distanza": 9999,
+            "girate": "",
+            "angolo": -5
+        },
+        "posti": [
+            {
+                "x": 0,
+                "y": 0,
+                "rot": 0,
+                "rx": 0,
+                "ry": 0,
+                "rrot": 0,
+                "z": 4
+            },
+            {
+                "x": 0,
+                "y": -600,
+                "rot": 0,
+                "rx": 0,
+                "ry": -48,
+                "rrot": 0,
+                "z": 3
+            },
+            {
+                "x": 520,
+                "y": 300,
+                "rot": 0,
+                "rx": 42,
+                "ry": 24,
+                "rrot": 0,
+                "z": 2
+            },
+            {
+                "x": -520,
+                "y": 300,
+                "rot": 0,
+                "rx": -42,
+                "ry": 24,
+                "rrot": 0,
+                "z": 1
+            }
+        ],
+        "ingombro": {
+            "sopra": 600,
+            "sotto": 300,
+            "sinistra": 520,
+            "destra": 520
+        },
+        "storto": 0,
+        "foglio": ".emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(1){--emme-mazzo-x:0px;--emme-mazzo-y:0px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:0px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:4}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(2){--emme-mazzo-x:0px;--emme-mazzo-y:-600px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:0px;--emme-mazzo-ry:-48px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:3}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(3){--emme-mazzo-x:520px;--emme-mazzo-y:300px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:42px;--emme-mazzo-ry:24px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:2}.emme-b-ab12 .emme-mazzo__carte>.emme-mazzo__carta:nth-child(4){--emme-mazzo-x:-520px;--emme-mazzo-y:300px;--emme-mazzo-rot:0deg;--emme-mazzo-rx:-42px;--emme-mazzo-ry:24px;--emme-mazzo-rrot:0deg;--emme-mazzo-z:1}"
+    }
+}

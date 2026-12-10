@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MSans",
+	"slug": "tipografia-solo-grottesco",
+	"description": "Un carattere solo per tutto, titoli compressi e pesanti: il registro degli studi di design.",
+	"styles": {
+		"typography": {
+			"fontFamily": "var:preset|font-family|sans",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|sans",
+					"fontWeight": "700",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.03em"
+				}
+			}
+		}
+	}
+}

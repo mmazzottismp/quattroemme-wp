@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-immagine",
+	"version": "0.41.3",
+	"title": "quattroemme Post image",
+	"category": "quattroemme",
+	"icon": "format-image",
+	"description": "The featured image of the article being drawn. WordPress hands over the right copy for each screen, so a phone downloads the small file and a desktop the large one. Crop and forced ratio come from the Dimensions panel, like any other image.",
+	"keywords": [ "4m", "post", "image", "featured", "loop", "archive" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"misura": { "type": "string", "default": "large" },
+		"collegato": { "type": "boolean", "default": true },
+		"priorita": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

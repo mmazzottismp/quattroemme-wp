@@ -1,0 +1,98 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MEssential",
+	"description": "Grafica da studio di design: niente grazie, molto bianco, neutri freddi, un solo colore forte. Ispirata a come si presentano Pentagram e BIG. Titoli e testo con lo stesso carattere, distinti dal peso e dalla dimensione.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "base-2",
+					"color": "#f2f2f3",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "base-3",
+					"color": "#ddddde",
+					"name": "Third background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#1f1f1f",
+					"name": "Text"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#67676a",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "primary",
+					"color": "#2f4858",
+					"name": "Primary"
+				},
+				{
+					"slug": "secondary",
+					"color": "#1d2d38",
+					"name": "Secondary"
+				},
+				{
+					"slug": "accent",
+					"color": "#c2410c",
+					"name": "Accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#893513",
+					"name": "Second accent"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#da8f70",
+					"name": "Third accent"
+				}
+			]
+		},
+		"custom": {
+			"raggio": {
+				"piccolo": "0px",
+				"medio": "0px",
+				"grande": "2px",
+				"tondo": "999px"
+			}
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontWeight": "700",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--piccolo)"
+				}
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": {
+					"radius": "0px"
+				}
+			}
+		}
+	}
+}

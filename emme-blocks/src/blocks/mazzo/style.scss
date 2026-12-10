@@ -1,0 +1,238 @@
+/*
+ * Il mazzo di carte, sul sito e nell'editor.
+ *
+ * NIENTE JAVASCRIPT. Due pezzi, e tutti e due li sa gia' fare il browser:
+ *
+ * - **aprire e chiudere** e' una casella di spunta nascosta ma non spenta,
+ *   con una etichetta che copre la carta centrale;
+ * - **il volo** e' una transizione fra due trasformazioni, che stanno tutte
+ *   e due scritte nella pagina come variabili.
+ *
+ * E non c'e' nemmeno `:has()`. La casella di spunta sta **prima** del
+ * mucchio di carte, quindi basta il combinatore dei fratelli - quello con la
+ * tilde - che funziona da sempre e dappertutto. Le schede `:has()` lo devono
+ * usare perche' li' il pulsante sta dentro alla voce; qui no, e dove si puo'
+ * fare a meno di una cosa recente si fa a meno.
+ */
+
+/*
+ * IL TAVOLO.
+ *
+ * Non tiene nessuno spazio: lo tengono le carte, con il loro margine. Vedi
+ * sotto, dove c'e' il perche'.
+ */
+.emme-mazzo__tavolo {
+	position: relative;
+	display: flex;
+	justify-content: center;
+}
+
+/*
+ * IL MUCCHIO.
+ *
+ * Una griglia con una cella sola: tutte le carte stanno nella stessa cella,
+ * una sopra l'altra, e la cella e' grande quanto la carta piu' grande. Da
+ * qui nasce il mucchio senza posizionare niente a mano, e senza togliere le
+ * carte dal flusso: una pila fatta con `position: absolute` non avrebbe piu'
+ * nessuna altezza, e il tavolo si sarebbe chiuso su se stesso.
+ */
+.emme-mazzo__carte {
+	display: grid;
+	place-items: center;
+}
+
+/*
+ * LO SPAZIO CHE SERVIRA' ALLE CARTE APERTE.
+ *
+ * Si riserva **anche da chiuso**: se comparisse al momento dell'apertura,
+ * aprendo il mazzo tutta la pagina sotto farebbe un salto - e un salto
+ * mentre si guarda un'animazione si legge come un difetto, non come
+ * un'animazione.
+ *
+ * E' il MARGINE delle carte, non il bordo interno del tavolo, e la
+ * differenza l'ho vista misurando il 12/11/2026: i quattro numeri che
+ * calcola il PHP dicono quanto viaggia il **centro** di una carta, e una
+ * carta e' larga. Messi come bordo interno, le carte sporgevano di mezza
+ * carta su ogni lato e andavano a coprire quello che stava sopra e sotto al
+ * blocco.
+ *
+ * Messi come margine delle carte il conto torna da solo, senza nessun numero
+ * inventato: la cella della griglia diventa alta quanto la carta piu' lo
+ * spazio sopra piu' quello sotto, la carta parte dal centro di quella cella,
+ * e spostandosi in alto di tutto lo spazio arriva **esattamente** al bordo
+ * della cella. Non una carta esce, e non avanza un pixel.
+ *
+ * I quattro lati sono separati perche' il ventaglio si apre solo verso
+ * l'alto: dargli sotto lo stesso spazio lascerebbe un buco.
+ */
+/*
+ * E POI C'E' LA CARTA STORTA, che sporge dal suo stesso riquadro.
+ *
+ * Una carta girata di dodici gradi e larga 240 pixel diventa alta 25 pixel
+ * di piu': dodici per parte. Si vedeva, e non era poco: gli angoli delle
+ * carte uscivano dal blocco e finivano sopra al titolo sotto.
+ *
+ * Quanto sporge dipende da quanto e' girata - e quello lo sa il PHP, che
+ * scrive il seno in `--emme-mazzo-storto` - e da quanto e' larga la carta,
+ * che e' questa variabile qui. Vedi inc/Mazzo.php per il conto.
+ */
+.emme-mazzo__carta,
+.emme-mazzo__maniglia {
+	--emme-mazzo-orlo: calc(var(--emme-mazzo-carta-larga, 13rem) * var(--emme-mazzo-storto, 0) / 2);
+
+	margin:
+		calc(var(--emme-mazzo-sopra, 0px) + var(--emme-mazzo-orlo))
+		calc(var(--emme-mazzo-destra, 0px) + var(--emme-mazzo-orlo))
+		calc(var(--emme-mazzo-sotto, 0px) + var(--emme-mazzo-orlo))
+		calc(var(--emme-mazzo-sinistra, 0px) + var(--emme-mazzo-orlo));
+}
+
+/*
+ * LA CARTA.
+ *
+ * Da ferma sta appena fuori da sotto quella centrale - `rx`, `ry`, `rrot` -
+ * e aperta va dove le dice `x`, `y`, `rot`. I sei numeri li scrive il PHP,
+ * uno per carta, con una regola `:nth-child()`: la singola carta non sa di
+ * essere la terza, lo sa il gruppo. Vedi inc/Mazzo.php.
+ */
+.emme-mazzo__carta {
+	grid-area: 1 / 1;
+	z-index: var(--emme-mazzo-z, 1);
+	box-sizing: border-box;
+	inline-size: var(--emme-mazzo-carta-larga, 13rem);
+	padding: var(--emme-mazzo-carta-dentro, 1.4rem);
+	background: var(--emme-mazzo-carta-fondo, var(--wp--preset--color--base, #fff));
+	border-radius: var(--emme-mazzo-carta-raggio, 12px);
+	box-shadow: var(--emme-mazzo-carta-ombra, 0 6px 20px rgb(0 0 0 / 12%));
+	transform: translate(var(--emme-mazzo-rx, 0), var(--emme-mazzo-ry, 0)) rotate(var(--emme-mazzo-rrot, 0deg));
+	transition: transform var(--emme-mazzo-tempo, 600ms) var(--emme-mazzo-curva, ease-out);
+}
+
+// Il primo e l'ultimo figlio non si portano dietro il loro margine: quello
+// sborderebbe dalla carta.
+.emme-mazzo__carta > :first-child { margin-top: 0; }
+.emme-mazzo__carta > :last-child { margin-bottom: 0; }
+
+/*
+ * QUANDO IL MAZZO E' APERTO.
+ *
+ * Quattro modi, e sono tutti e quattro necessari:
+ *
+ * - `--aperto` e' l'editor, dove le carte stanno sempre a vista perche' le
+ *   si deve poter scrivere tutte;
+ * - il passaggio del mouse, solo dove e' stato chiesto;
+ * - la casella accesa, che e' il clic - e sul telefono e' l'unico modo,
+ *   perche' il passaggio del mouse li' non esiste;
+ * - il **fuoco**, ma solo nei due casi in cui e' davvero qualcuno che sta
+ *   girando la pagina con il tabulatore. Vedi qui sotto: e' la differenza
+ *   fra due regole e un difetto.
+ *
+ * IL FUOCO DEL MOUSE NON CONTA, E CI SONO VOLUTE DUE MISURE PER CAPIRLO.
+ *
+ * Prima qui c'era `.emme-mazzo__tavolo:focus-within`, che e' la cosa
+ * ovvia da scrivere ed e' sbagliata: **cliccando** la carta centrale il
+ * browser mette il fuoco sulla casella, e la casella sta dentro al tavolo.
+ * Da quel momento il mazzo restava aperto per il fuoco anche dopo che la
+ * casella era stata spenta e il mouse portato via - cioe' esattamente il
+ * difetto che si stava correggendo, con un'altra causa.
+ *
+ * Le due regole giuste:
+ *
+ * 1. `:focus-visible` **sulla casella**, che il browser accende quando ci si
+ *    e' arrivati con il tabulatore e non quando ci si e' cliccato sopra;
+ * 2. `:focus-within` **sulle carte**, per chi gira la pagina e finisce
+ *    dentro a un collegamento di una carta. Le carte da chiuse non sono
+ *    nascoste, solo impilate: il tabulatore ci arriva, e senza questa regola
+ *    si troverebbe dentro a qualcosa che non si vede. La casella sta fuori
+ *    dalle carte, quindi il fuoco del clic non fa scattare questa.
+ */
+.emme-mazzo--aperto .emme-mazzo__carta,
+.emme-mazzo--passaggio:hover .emme-mazzo__carta,
+.emme-mazzo__scelta:focus-visible ~ .emme-mazzo__carte .emme-mazzo__carta,
+.emme-mazzo__carte:focus-within .emme-mazzo__carta,
+.emme-mazzo__scelta:checked ~ .emme-mazzo__carte .emme-mazzo__carta {
+	transform: translate(var(--emme-mazzo-x, 0), var(--emme-mazzo-y, 0)) rotate(var(--emme-mazzo-rot, 0deg));
+}
+
+/*
+ * LA CASELLA DI SPUNTA, nascosta ma non spenta.
+ *
+ * Come per le schede: non `display: none` e non `visibility: hidden`, che la
+ * toglierebbero dal giro del tabulatore e si porterebbero via il tasto
+ * spazio. Si rimpicciolisce e si ritaglia.
+ */
+.emme-mazzo__scelta {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/*
+ * L'ETICHETTA: il pezzo che si clicca.
+ *
+ * Copre la cella del mucchio, cioe' la carta centrale. Cliccandola si accende
+ * la casella, e lo fa il browser.
+ *
+ * Conseguenza voluta, da sapere: quello che sta DENTRO alla carta centrale
+ * non si puo' cliccare, perche' l'etichetta gli sta davanti. La carta
+ * centrale di un mazzo e' un pulsante, non una pagina: se dentro ci va un
+ * collegamento, il collegamento non si apre.
+ *
+ * L'etichetta porta lo stesso margine delle carte - sta nella regola qui
+ * sopra - e si allarga fino a riempire quello che resta: cioe' esattamente
+ * il riquadro della carta centrale, e niente di piu'. Senza quel margine si
+ * allargherebbe a tutto lo spazio riservato, e con il mazzo aperto starebbe
+ * davanti alle altre carte, che non si potrebbero piu' cliccare.
+ */
+.emme-mazzo__maniglia {
+	grid-area: 1 / 1;
+	place-self: stretch;
+	z-index: 50;
+	cursor: pointer;
+	border-radius: var(--emme-mazzo-carta-raggio, 12px);
+}
+
+// Il testo dell'etichetta non si vede, ma e' lui a dare un nome alla casella
+// di spunta: senza, un lettore di schermo direbbe «casella di spunta» e basta.
+.emme-mazzo__detto {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+// Il fuoco si deve vedere: e' l'unica cosa che dice dove si e' arrivati
+// girando la pagina con il tabulatore. Sta sulla casella, quindi lo si
+// disegna sull'etichetta che le sta davanti.
+.emme-mazzo__scelta:focus-visible ~ .emme-mazzo__carte .emme-mazzo__maniglia {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/*
+ * CHI HA CHIESTO MENO MOVIMENTO vede le carte gia' aperte e ferme.
+ *
+ * Non si spegne solo l'animazione: un mazzo chiuso e immobile sarebbe una
+ * carta sola, e il contenuto delle altre non si vedrebbe mai. Meno movimento
+ * vuol dire niente movimento, non meno contenuto.
+ *
+ * Sta in fondo di proposito: a parita' di specificita' con la regola della
+ * carta chiusa, vince l'ultima scritta.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.emme-mazzo__carta {
+		transform: translate(var(--emme-mazzo-x, 0), var(--emme-mazzo-y, 0)) rotate(var(--emme-mazzo-rot, 0deg));
+		transition: none;
+	}
+}

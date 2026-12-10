@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/container",
+	"version": "0.41.3",
+	"title": "quattroemme Container",
+	"category": "quattroemme",
+	"icon": "layout",
+	"description": "Section, row or column. It arranges what it holds stacked, in a row or on a twelve column grid, with different spacing for desktop, tablet and phone. It nests.",
+	"keywords": [
+		"4m",
+		"section",
+		"row",
+		"column",
+		"grid",
+		"container"
+	],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"tagName": {
+			"type": "string",
+			"default": "div"
+		},
+		"href": {
+			"type": "string",
+			"default": ""
+		},
+		"apriNuovaScheda": {
+			"type": "boolean",
+			"default": false
+		},
+		"nofollow": {
+			"type": "boolean",
+			"default": false
+		},
+		"collegaArticolo": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"usesContext": [
+		"postId",
+		"postType"
+	]
+}

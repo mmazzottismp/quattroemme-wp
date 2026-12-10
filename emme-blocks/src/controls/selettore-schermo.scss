@@ -1,0 +1,62 @@
+/*
+ * I tre pulsanti dello schermo, attaccati come un gruppo solo.
+ *
+ * PERCHE' QUESTO FILE ESISTE. Fino al 22/11/2026 l'aspetto lo dava
+ * `ButtonGroup` di WordPress, che pero' e' deprecato dalla 6.8 e il
+ * sostituto che WordPress indica e' ancora sperimentale - quindi non si puo'
+ * usare: un'interfaccia sperimentale cambia senza preavviso e il giorno che
+ * cambia si rompe il comando che sta in cima a OGNI pannello.
+ *
+ * `ButtonGroup` disegnava un `<div role="group">` e lasciava fare il resto
+ * al foglio di stile. Qui si fa la stessa cosa con un nome nostro: sei
+ * regole, ricopiate da `wp-includes/css/dist/components/style.css` perche'
+ * l'aspetto non deve cambiare di un pixel.
+ *
+ * Le misure sono quelle di WordPress - 2px di raccordo, -1px di
+ * sovrapposizione - e non si arrotondano: i tre pulsanti stanno accanto ad
+ * altri comandi suoi, e un raccordo diverso si vede.
+ */
+
+/* Le sei regole qui sotto vengono da `.components-button-group` del nucleo di
+ * WordPress (wp-includes/css/dist/components/style.css), che e'
+ * GPL-2.0-or-later come questo plugin: la copia e' lecita e dichiarata.
+ *
+ * L'attribuzione NON puo' stare nel file compilato: provato il 10/12/2026, il
+ * minificatore toglie anche i commenti marcati con il punto esclamativo, che
+ * di solito sopravvivono. Sta quindi in `LICENSE`, sotto «Materiale di
+ * terzi», che e' un file che viaggia dentro al pacchetto. */
+
+.emme-selettore-schermo {
+	display: inline-block;
+
+	.components-button {
+		// Spigoli vivi: gli angoli tondi li prendono solo il primo e
+		// l'ultimo, se no si vedono tre pastiglie invece di un gruppo.
+		border-radius: 0;
+		display: inline-flex;
+		color: #1e1e1e;
+		border-color: #1e1e1e;
+	}
+
+	// I bordi di due pulsanti vicini si sovrappongono, se no fra l'uno e
+	// l'altro si vede una riga doppia.
+	.components-button + .components-button {
+		margin-left: -1px;
+	}
+
+	.components-button:first-child {
+		border-radius: 2px 0 0 2px;
+	}
+
+	.components-button:last-child {
+		border-radius: 0 2px 2px 0;
+	}
+
+	// Quello acceso e quello col fuoco vanno sopra agli altri: se no il
+	// bordo del vicino gli taglia il contorno a meta'.
+	.components-button:focus,
+	.components-button.is-primary {
+		position: relative;
+		z-index: 1;
+	}
+}

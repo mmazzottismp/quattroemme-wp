@@ -1,0 +1,152 @@
+/*
+Theme Name: quattroemme Theme
+Description: Tema a blocchi di quattroemme. La base di design sta in theme.json; i layout e i componenti arrivano dal plugin quattroemme Blocks.
+Author: quattroemme
+Version: 0.8.7
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.1
+Update URI: https://mmazzottismp.github.io/quattroemme-updates/emme-theme
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: emme-theme
+Tags: full-site-editing, block-patterns, block-styles, style-variations, wide-blocks, translation-ready, accessibility-ready
+*/
+
+/*
+ * Qui dentro va solo il poco che theme.json non sa esprimere.
+ * Tutto il resto - colori, caratteri, spaziature - sta in theme.json.
+ */
+
+/* Il contenuto salta l'intestazione quando si naviga da tastiera. */
+.skip-link:focus {
+	clip: auto;
+	clip-path: none;
+	height: auto;
+	width: auto;
+	z-index: 100000;
+}
+
+/* Chi ha chiesto al sistema operativo di ridurre le animazioni non ne vede nessuna. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/*
+ * I titoli vanno a capo in modo equilibrato invece di lasciare una parola
+ * sola sull'ultima riga. theme.json non sa esprimere text-wrap, quindi sta
+ * qui. Segnalato da Hallmark l'08/11/2026: su cinque titoli, nessuno ce
+ * l'aveva.
+ *
+ * balance sui titoli, che sono corti; pretty sul testo lungo, dove balance
+ * costerebbe al browser senza che si veda la differenza.
+ */
+h1, h2, h3, h4, h5, h6,
+.wp-block-heading {
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+/*
+ * LA TESTATA TOCCA IL CONTENUTO, E IL CONTENUTO TOCCA IL PIE'.
+ *
+ * Nel corpo della pagina WordPress dispone testata, contenuto e pie' con il
+ * layout "a flusso", che mette fra un blocco e il successivo lo spazio
+ * dichiarato in theme.json: 24 px. Il risultato e' una striscia di 24 px
+ * sotto la testata e un'altra sopra il pie'.
+ *
+ * Finche' le fasce agli estremi sono color carta la striscia non si vede,
+ * perche' e' dello stesso colore: sulla Home infatti c'era da sempre e
+ * nessuno l'aveva notata. Si e' vista il 10/11/2026 alla prima pagina con
+ * una fascia colorata attaccata alla testata.
+ *
+ * Lo spazio fra i blocchi DENTRO il contenuto resta quello del tema: qui si
+ * azzera solo al livello piu' esterno, dove non lo vuole nessuno.
+ */
+.wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+/*
+ * LE TABELLE, perche' theme.json non sa arrivare alle celle.
+ *
+ * `styles.blocks.core/table` parla alla tabella intera: `th` e `td` non sono
+ * elementi che theme.json conosce, quindi un bordo per cella o
+ * un'intestazione con lo sfondo non si possono dichiarare la'. Senza queste
+ * righe una tabella del nucleo esce con i bordi di fabbrica del browser, che
+ * su qualunque disegno curato stonano.
+ *
+ * I colori arrivano dai token: `--wp--custom--bordo` se la variante lo
+ * dichiara - alcune varianti lo fanno - se no il colore del testo al 18 %,
+ * che su ogni tavolozza resta un grigio discreto.
+ *
+ * Misurato su tre pagine informative vere il 19/11/2026: bordo 1 px,
+ * riempimento 9 e 12, testo a sinistra, intestazione sul fondo alterno.
+ */
+.wp-block-table table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.wp-block-table :is( th, td ) {
+	border: 1px solid var( --wp--custom--bordo, color-mix( in srgb, var( --wp--preset--color--contrast ) 18%, transparent ) );
+	padding: 9px 12px;
+	text-align: left;
+}
+
+.wp-block-table th {
+	background: var( --wp--preset--color--base-2 );
+}
+
+
+/*
+ * IL CASSETTO DEL MENU SUL TELEFONO VUOLE UN MARGINE, E VA A SINISTRA.
+ *
+ * Quando il menu si apre sul telefono, WordPress ne fa un pannello a tutta
+ * finestra e gli da' `padding: 56px 0 0`: in alto lo spazio per la crocetta,
+ * ai lati NIENTE. L'allineamento poi lo eredita da come il menu sta nella
+ * barra: un menu allineato a destra - che e' la norma, perche' nella barra
+ * sta a destra del logo - diventa una colonna di voci appiccicate al bordo
+ * destro dello schermo.
+ *
+ * Segnalato da Manuel il 20/11/2026 con una fotografia: «il menu e'
+ * appiccicato a destra e si vede male». Misurato: le voci arrivavano a
+ * x=390 su una finestra larga 390.
+ *
+ * L'ALLINEAMENTO SI CAMBIA CON LA VARIABILE DI WORDPRESS, non con un
+ * selettore piu' pesante. Il nucleo scrive, dentro al cassetto:
+ *
+ *   align-items: var( --navigation-layout-justification-setting, initial )
+ *
+ * Dandole un valore si ottiene la stessa cosa senza gara di forza e senza
+ * `!important`, e il giorno che il nucleo cambia quelle regole la nostra
+ * continua a valere.
+ *
+ * I 24 px ai lati sono lo stesso respiro che ha il contenuto delle pagine.
+ *
+ * Non serve un `@media`: `.is-menu-open` c'e' solo quando il cassetto e'
+ * aperto, e si apre solo dove WordPress ha deciso di aprirlo.
+ * NON BASTA DARLA AL PANNELLO: la classe `items-justified-right` sta ANCHE
+ * sull'elenco dentro, e li' la variabile viene riscritta - l'ereditarieta'
+ * non ci arriva. Il selettore col contenitore aperto davanti pesa 0,3,0
+ * contro lo 0,2,0 del nucleo, e vince senza `!important`.
+ */
+.wp-block-navigation__responsive-container.is-menu-open,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	--navigation-layout-justification-setting: flex-start;
+	--navigation-layout-align: flex-start;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-inline: 24px;
+}

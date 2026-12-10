@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/schede",
+	"version": "0.41.3",
+	"title": "quattroemme Tabs",
+	"category": "quattroemme",
+	"icon": "index-card",
+	"description": "Content split into tabs, one visible at a time. It is built on the browser's own radio group, so it works with no JavaScript at all and the arrow keys move between tabs by themselves. The group decides the look of all the tabs.",
+	"keywords": [ "4m", "tabs", "tab", "panels", "switch" ],
+	"textdomain": "emme-blocks",
+	"providesContext": {
+		"emme/schede": "emmeId",
+		"emme/schedeAspetto": "aspetto"
+	},
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"aspetto": { "type": "string", "default": "linguette" },
+		"allineamento": { "type": "string", "default": "sinistra" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"align": [ "wide", "full" ],
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

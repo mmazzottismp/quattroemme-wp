@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/contatore",
+	"version": "0.41.3",
+	"title": "quattroemme Counter",
+	"category": "quattroemme",
+	"icon": "chart-bar",
+	"description": "A number that counts up when it comes into view. The final figure is written in the page, so without JavaScript the right number is there anyway, standing still.",
+	"keywords": [ "4m", "counter", "number", "statistics", "count" ],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"da": { "type": "number", "default": 0 },
+		"a": { "type": "number", "default": 100 },
+		"durata": { "type": "number", "default": 1200 },
+		"decimali": { "type": "number", "default": 0 },
+		"prima": { "type": "string", "default": "" },
+		"dopo": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"align": [ "wide", "full" ],
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

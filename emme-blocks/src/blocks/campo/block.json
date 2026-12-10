@@ -1,0 +1,84 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/campo",
+	"version": "0.41.3",
+	"title": "quattroemme Form field",
+	"category": "quattroemme",
+	"icon": "forms",
+	"description": "One question inside a quattroemme form: a line of text, an email address, a phone number, a long message, a list to pick from, tick boxes, or the consent tick. It only works inside a form.",
+	"keywords": [
+		"4m",
+		"field",
+		"input",
+		"form",
+		"contact",
+		"question"
+	],
+	"textdomain": "emme-blocks",
+	"ancestor": [
+		"emme/modulo"
+	],
+	"usesContext": [
+		"emme/modulo"
+	],
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"tipo": {
+			"type": "string",
+			"default": "testo"
+		},
+		"nome": {
+			"type": "string",
+			"default": ""
+		},
+		"etichetta": {
+			"type": "string",
+			"default": ""
+		},
+		"descrizione": {
+			"type": "string",
+			"default": ""
+		},
+		"segnaposto": {
+			"type": "string",
+			"default": ""
+		},
+		"obbligatorio": {
+			"type": "boolean",
+			"default": false
+		},
+		"opzioni": {
+			"type": "string",
+			"default": ""
+		},
+		"autocompletamento": {
+			"type": "string",
+			"default": ""
+		},
+		"righe": {
+			"type": "number",
+			"default": 6
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": false,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,24 @@
+/*
+ * La fotografia in evidenza.
+ *
+ * Il ritaglio - rapporto imposto, come riempie il riquadro - non sta qui:
+ * lo scrive il generatore dal pannello Dimensioni, come per ogni altra
+ * immagine. Qui resta solo quello che riguarda il collegamento.
+ */
+
+.emme-dato-immagine {
+	display: block;
+}
+
+.emme-dato-immagine img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Dentro a una scheda la fotografia e quasi sempre cliccabile: il
+   collegamento non deve aggiungere ne bordi ne spazio. */
+.emme-dato-immagine > a {
+	display: block;
+	line-height: 0;
+}

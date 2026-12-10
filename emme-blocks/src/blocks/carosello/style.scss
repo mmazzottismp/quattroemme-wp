@@ -1,0 +1,228 @@
+/*
+ * Carosello in profondita': l'impalcatura.
+ *
+ *
+ * TUTTO IL 3D STA DENTRO .emme-car-pronto
+ *
+ * Quella classe la mette lo script, e solo quando e' partito davvero. Fuori
+ * di li' le diapositive sono una pila normale, impilate una sotto l'altra e
+ * leggibili. E' la differenza fra un carosello che senza JavaScript diventa
+ * un mucchio di riquadri sovrapposti — il difetto piu' comune di questo
+ * genere di blocchi — e uno che semplicemente smette di essere un carosello.
+ *
+ *
+ * PERCHE' UNA GRIGLIA
+ *
+ * Stessa ragione della scheda a due facce: le diapositive stanno nella stessa
+ * cella, quindi l'altezza della pista e' quella della diapositiva piu' alta.
+ * Con le posizioni assolute l'altezza sarebbe zero e andrebbe indovinata a
+ * mano, sbagliandola ogni volta che cambia il testo.
+ */
+
+.emme-car {
+	position: relative;
+}
+
+/*
+ * LARGO QUANTO IL SUO POSTO, SEMPRE.
+ *
+ * Un carosello e' un componente da fascia: la larghezza gliela da' il
+ * contenitore che lo ospita, non il suo contenuto. Dentro una colonna
+ * centrata (`flex-direction: column` con `align-items: center`) senza questa
+ * riga si restringe fino alla diapositiva piu' larga, e il taglio laterale
+ * arriva molto prima.
+ *
+ * Finche' la larghezza dipendeva da `emmeStyle.size.width` bastava che quel
+ * valore perdesse l'unita' - un `100` al posto di `100%`, com'e' successo il
+ * 09/11/2026 - perche' il browser lo buttasse via e il carosello si
+ * stringesse senza che niente lo dicesse.
+ *
+ * `:where()` azzera il peso del selettore: cosi' questa e' una base, non un
+ * vincolo, e una larghezza scelta nel pannello Dimensioni la sovrascrive
+ * comunque, a prescindere dall'ordine in cui i fogli di stile arrivano.
+ */
+:where(.emme-car) {
+	width: 100%;
+}
+
+// Senza lo script: una pila, con un po' d'aria fra una e l'altra.
+.emme-car:not(.emme-car-pronto) .emme-car-pista > * + * {
+	margin-top: 1.5rem;
+}
+
+.emme-car-pronto {
+	.emme-car-pista {
+		display: grid;
+		perspective: var(--emme-car-prospettiva, 1400px);
+
+		/*
+		 * Le diapositive di lato escono dal riquadro, ed e' giusto: e' quello
+		 * che da' l'idea della fila che continua. Ma senza questo taglio
+		 * escono dalla PAGINA, e tutto il sito si ritrova una barra di
+		 * scorrimento orizzontale. Visto il 08/11/2026 al primo collaudo.
+		 *
+		 * Il taglio e' solo orizzontale: in verticale le diapositive devono
+		 * poter sporgere con la loro ombra. "clip" invece di "hidden" perche'
+		 * hidden su un asse costringe l'altro a diventare scorrevole, e nel
+		 * carosello si finirebbe per poterlo scorrere a mano.
+		 */
+		overflow-x: clip;
+		overflow-y: visible;
+
+		/*
+		 * NIENTE `preserve-3d`, ED E' STATO PROVATO.
+		 *
+		 * La tentazione e' forte: in uno spazio 3D vero la sovrapposizione la
+		 * decide la profondita' punto per punto, senza nessun `z-index` da
+		 * far scattare. Provato il 09/11/2026 - spostando anche questo taglio
+		 * un gradino piu' su, perche' un `overflow` diverso da `visible`
+		 * obbliga l'elemento a `transform-style: flat` - e scartato guardando
+		 * il fotogramma dell'incrocio: li' le due schede sono alla STESSA
+		 * profondita' e, siccome sono girate una verso l'altra, i loro piani
+		 * si intersecano. Il browser risolve l'intersezione tagliando i piani
+		 * lungo la linea in cui si incontrano, e in mezzo alle due schede
+		 * compare una cucitura verticale con dentro pezzi di testo dell'altra.
+		 * E' peggio dello scatto che doveva risolvere.
+		 *
+		 * Quindi si resta piatti, con `z-index`, e lo scatto si ammorbidisce
+		 * in un altro modo: con l'opacita'. Vedi `--emme-car-o` nello script.
+		 */
+
+		// Il trascinamento: il browser non deve interpretare lo scorrimento
+		// orizzontale come un gesto di navigazione.
+		touch-action: pan-y;
+		cursor: grab;
+	}
+
+	.emme-car-pista.emme-car-in-mano {
+		cursor: grabbing;
+		user-select: none;
+	}
+
+	.emme-car-diapositiva {
+		grid-area: 1 / 1;
+		width: var(--emme-car-larghezza, 60%);
+		justify-self: center;
+
+		transform: translateX( var( --emme-car-x, 0 ) ) translateZ( var( --emme-car-z, 0 ) )
+			rotateY( var( --emme-car-r, 0deg ) );
+		opacity: var(--emme-car-o, 1);
+		z-index: var(--emme-car-piano, 1);
+
+		transition: transform var(--emme-car-durata, 500ms) cubic-bezier(0.4, 0, 0.2, 1),
+			opacity var(--emme-car-durata, 500ms) linear;
+	}
+
+	// Mentre si trascina non c'e' transizione: la diapositiva deve stare
+	// sotto il dito, non inseguirlo con mezzo secondo di ritardo.
+	.emme-car-pista.emme-car-senza-tempo .emme-car-diapositiva {
+		transition: none;
+	}
+
+	// Quella troppo lontana non si vede e non si puo' nemmeno toccare.
+	.emme-car-diapositiva.emme-car-fuori {
+		pointer-events: none;
+	}
+
+	/*
+	 * Il puntatore dice dove si puo' cliccare.
+	 *
+	 * Di una diapositiva laterale si vede una striscia soltanto: il resto sta
+	 * dietro a quella centrale. Senza un segnale, l'utente clicca dove la
+	 * vede — cioe' sul riquadro centrale — e non succede niente. La manina
+	 * compare esattamente sulla striscia buona.
+	 */
+	.emme-car-diapositiva {
+		cursor: pointer;
+	}
+
+	.emme-car-diapositiva.emme-car-al-centro {
+		cursor: grab;
+	}
+}
+
+/* --- i comandi, costruiti dallo script -----------------------------------
+ *
+ * Stanno tutti in fila SOTTO il carosello: freccia, pallini, freccia. Prima
+ * le frecce erano appoggiate ai lati, sopra le diapositive, e coprivano
+ * proprio la striscia di quella laterale che si puo' cliccare. Vedi la nota
+ * dentro carosello.js, con i numeri misurati.
+ */
+
+.emme-car-comandi {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	margin-top: 1.25rem;
+}
+
+.emme-car-freccia {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+
+	color: inherit;
+	background: transparent;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	cursor: pointer;
+
+	transition: opacity 200ms, transform 200ms;
+}
+
+.emme-car-freccia:hover {
+	transform: scale(1.08);
+}
+
+.emme-car-freccia:active {
+	transform: scale(0.94);
+}
+
+.emme-car-freccia[disabled] {
+	opacity: 0.3;
+	cursor: default;
+	transform: none;
+}
+
+.emme-car-punti {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.emme-car-punto {
+	width: 0.6rem;
+	height: 0.6rem;
+	padding: 0;
+
+	background: currentColor;
+	border: 0;
+	border-radius: 50%;
+	opacity: 0.3;
+	cursor: pointer;
+
+	transition: opacity 200ms, transform 200ms;
+}
+
+.emme-car-punto--attivo {
+	opacity: 1;
+	transform: scale(1.3);
+}
+
+/*
+ * Chi ha chiesto meno movimento: le diapositive cambiano posto di colpo.
+ * Il carosello resta tutto usabile — frecce, pallini, tastiera — e l'avvio
+ * automatico non parte affatto (lo decide lo script).
+ */
+@media ( prefers-reduced-motion: reduce ) {
+	.emme-car-pronto .emme-car-diapositiva {
+		transition: none;
+	}
+}

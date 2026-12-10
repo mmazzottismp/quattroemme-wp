@@ -1,0 +1,21 @@
+{
+	"name": "emme-blocks",
+	"version": "0.1.0",
+	"description": "Blocchi di quattroemme per WordPress",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"prebuild": "node strumenti/versioni.mjs",
+		"build": "wp-scripts build --blocks-manifest",
+		"start": "wp-scripts start --blocks-manifest",
+		"format": "wp-scripts format",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"traduzioni": "node strumenti/traduzioni.mjs",
+		"manuale": "node strumenti/manuale.mjs",
+		"versioni": "node strumenti/versioni.mjs"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.0.0"
+	}
+}

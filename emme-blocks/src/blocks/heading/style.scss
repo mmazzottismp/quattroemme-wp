@@ -1,0 +1,135 @@
+/*
+ * Il titolo quattroemme, sul sito e nell'editor.
+ *
+ * LE SEI FORME LE DICHIARA IL TEMA, non questo foglio. Qui si legge soltanto
+ * `--wp--custom--titolo--<aspetto>--<proprieta>`, che WordPress costruisce da
+ * `settings.custom.titolo` dentro theme.json. Vuol dire che per cambiare come
+ * si vedono i titoli di un sito si tocca **il tema**, in un punto solo, e che
+ * una variante di stile del cliente puo' darsi le sue forme senza che nessuno
+ * apra il plugin.
+ *
+ * I ripieghi dopo la virgola servono per il caso in cui il nostro tema non
+ * ci sia: il blocco pretende quattroemme Theme, ma un titolo che esce senza
+ * dimensione sarebbe illeggibile invece che solo diverso.
+ */
+
+@use '../../styles/sfondo-animato';
+@use '../../styles/velo';
+
+.emme-titolo {
+	/*
+	 * `margin-block` E NON `margin`, e la differenza si vede.
+	 *
+	 * Qui si vogliono togliere i margini che il browser mette da solo a un
+	 * titolo, e quelli sono soltanto SOPRA e SOTTO. Scrivendo `margin: 0` si
+	 * azzeravano anche i due laterali, e quel `0` - che pesa 0,1,0 - batteva
+	 * il `margin-inline: auto` con cui il contenitore mette il contenuto in
+	 * mezzo, che pesa 0,0,0.
+	 *
+	 * Misurato sul sito vero di un sito vero il 21/11/2026, subito
+	 * dopo aver convertito la Home a una fascia sola: in cinque fasce
+	 * l'occhiello partiva da 24 px mentre la griglia sotto partiva da 174,
+	 * centocinquanta pixel di disallineamento su un monitor da 1440. Il
+	 * contenuto era largo giusto - 1092 - ma appoggiato a sinistra.
+	 */
+	margin-block: 0;
+
+	font-family: var(--emme-titolo-carattere, inherit);
+	font-size: var(--emme-titolo-dimensione, inherit);
+	font-weight: var(--emme-titolo-peso, inherit);
+	line-height: var(--emme-titolo-interlinea, 1.2);
+	letter-spacing: var(--emme-titolo-spaziatura, normal);
+	text-transform: var(--emme-titolo-maiuscolo, none);
+	color: var(--emme-titolo-colore, inherit);
+
+}
+
+/*
+ * A capo dove il senso lo permette: su un titolo corto il browser lascia
+ * volentieri una parola sola sull'ultima riga, e si vede.
+ *
+ * LA CLASSE SI RIPETE, e non e' un vezzo. Dal 21/11/2026 il tema porta il suo
+ * `style.css` anche dentro all'editor, e WordPress non lo copia: lo RISCRIVE,
+ * mettendo `.editor-styles-wrapper` davanti a ogni selettore. Cosi' la regola
+ * del tema `p { text-wrap: pretty }`, che sul sito pesa 0,0,1 e perde contro
+ * questa, nell'editor diventa `.editor-styles-wrapper p` e pesa 0,1,1: vince.
+ *
+ * Misurato quel giorno prima di aggiungere la riga al tema: dei 12 titoli
+ * scritti come paragrafo (l'aspetto occhiello) nella Home del Sottomarino,
+ * TUTTI passavano da `balance` a `pretty` - cioe' andavano a capo in un modo
+ * nell'editor e in un altro sul sito. Esattamente il contrario di quello che
+ * quel lavoro doveva ottenere.
+ *
+ * Ripetendo la classe si pesa 0,2,0 e si vince in tutti e due i posti.
+ */
+.emme-titolo.emme-titolo {
+	text-wrap: balance;
+}
+
+/*
+ * Ogni aspetto riempie le variabili qui sopra con quelle del tema.
+ *
+ * Si passa per due giri di variabili e non uno di proposito: cosi' i pannelli
+ * quattroemme, che scrivono sul singolo blocco, sovrascrivono la forma senza
+ * dover sapere da quale aspetto arriva.
+ */
+@each $aspetto, $ripiego-dim, $ripiego-peso in
+	(apertura, 3.5rem, 700),
+	(titolo, 2.5rem, 700),
+	(sezione, 2rem, 700),
+	(sottosezione, 1.5rem, 600),
+	(occhiello, 0.875rem, 600),
+	(sottotitolo, 1.125rem, 400)
+{
+	.emme-titolo--#{$aspetto} {
+		--emme-titolo-carattere: var(--wp--custom--titolo--#{$aspetto}--carattere, inherit);
+		--emme-titolo-dimensione: var(--wp--custom--titolo--#{$aspetto}--dimensione, #{$ripiego-dim});
+		--emme-titolo-peso: var(--wp--custom--titolo--#{$aspetto}--peso, #{$ripiego-peso});
+		--emme-titolo-interlinea: var(--wp--custom--titolo--#{$aspetto}--interlinea, 1.2);
+		--emme-titolo-spaziatura: var(--wp--custom--titolo--#{$aspetto}--spaziatura, normal);
+		--emme-titolo-maiuscolo: var(--wp--custom--titolo--#{$aspetto}--maiuscolo, none);
+		--emme-titolo-colore: var(--wp--custom--titolo--#{$aspetto}--colore, inherit);
+	}
+}
+
+/*
+ * Il peso forzato dal pannello non ha bisogno di una regola sua.
+ *
+ * Quando si sceglie un peso, il blocco scrive `--emme-titolo-peso` **sullo
+ * stile in riga** dell'elemento, e in CSS lo stile in riga batte sempre una
+ * classe: la variabile dell'aspetto viene sovrascritta da sola. E' anche il
+ * motivo per cui questo foglio passa per due giri di variabili invece di
+ * scrivere `font-weight` dentro a ogni aspetto.
+ */
+
+.emme-titolo--corsivo {
+	font-style: italic;
+}
+
+/*
+ * IL SOTTOLINEATO, e due scelte dentro.
+ *
+ * **Non e' `text-decoration: underline`**: quello passa sotto alle lettere
+ * discendenti - la g, la p, la q - e su un titolo grande si vede che le
+ * taglia. Con un bordo la riga sta sotto a tutto, e si puo' anche staccare.
+ *
+ * **Sta sullo span del testo, non sul titolo**: sul titolo la riga
+ * prenderebbe la larghezza del blocco, e dentro a un contenitore largo
+ * diventerebbe una riga lunghissima sotto a tre parole.
+ */
+.emme-titolo--sottolineato .emme-titolo__testo {
+	padding-bottom: 0.12em;
+	border-bottom: var(--emme-titolo-riga, 2px) solid currentColor;
+}
+
+.emme-titolo--left {
+	text-align: left;
+}
+
+.emme-titolo--center {
+	text-align: center;
+}
+
+.emme-titolo--right {
+	text-align: right;
+}

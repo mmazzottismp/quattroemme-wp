@@ -1,0 +1,116 @@
+/*
+ * Il mazzo dentro l'editor.
+ *
+ * Qui le carte stanno **gia' aperte e ferme**, nella posizione esatta in cui
+ * finiranno: e' l'unico modo per poterle scrivere tutte, e ha il pregio di
+ * mostrare la disposizione vera mentre la si sceglie. E' la stessa posizione
+ * che vede chi ha chiesto meno movimento.
+ *
+ * Il volo lo si guarda sul sito: nell'editor un'animazione che riparte a
+ * ogni modifica darebbe solo fastidio.
+ *
+ * Due cose pero' nell'editor **non** devono essere come sul sito, e sono
+ * tutte e due qui sotto: la carta sotto il puntatore viene davanti, e
+ * quella che si sta scrivendo si raddrizza. Sul sito il mucchio ordinato e
+ * le carte storte sono il punto; qui sono due cose che si mettono fra chi
+ * scrive e quello che vuole scrivere.
+ */
+
+.emme-mazzo-editor {
+	/*
+	 * Il pezzo che si clicca non c'e': nell'editor il clic serve a
+	 * selezionare i blocchi, e un'etichetta davanti a tutto se li
+	 * mangerebbe.
+	 *
+	 * Il movimento c'e', ma corto: raddrizzare una carta di scatto sembra
+	 * un difetto, raddrizzarla in un sesto di secondo si legge come una
+	 * risposta. Il volo vero - quello lungo, con la sua curva - si guarda
+	 * sul sito.
+	 */
+	.emme-mazzo__carta {
+		transition: transform 150ms ease;
+	}
+
+	/*
+	 * LA CARTA SOTTO IL PUNTATORE VIENE DAVANTI.
+	 *
+	 * Manuel, 12/11/2026: «come faccio a modificare il titolo di una
+	 * card?». La domanda sembrava sull'ovvio - ci si clicca dentro e si
+	 * scrive - e invece era su un difetto vero: le carte si **sovrappongono**,
+	 * la carta centrale sta sopra tutte, e il titolo di una carta sta in
+	 * cima, cioe' proprio nella striscia che finisce sotto a un'altra carta.
+	 * Cliccare li' selezionava la carta davanti.
+	 *
+	 * Sul sito il mucchio ordinato e' tutto il punto; nell'editor no, e
+	 * quello che si vede si deve poter prendere.
+	 */
+	.emme-mazzo__carta:hover {
+		z-index: 60;
+	}
+
+	/*
+	 * LA CARTA CHE SI STA SCRIVENDO SI RADDRIZZA.
+	 *
+	 * Scrivere su un testo storto si puo', ma si legge male e il cursore
+	 * sta dove non ci si aspetta. Mentre si scrive la carta torna dritta e
+	 * passa davanti a tutte; appena il fuoco se ne va, torna storta com'era.
+	 * Le altre restano storte, cosi' l'effetto si continua a vedere.
+	 *
+	 * Si usa `:focus-within` e non la classe «selezionato» dell'editor:
+	 * quella e' roba interna di WordPress e puo' cambiare, il fuoco no. E
+	 * `x` e `y` restano quelli, perche' la carta non deve **spostarsi**: si
+	 * deve solo raddrizzare, se no si perde di vista dov'era.
+	 */
+	.emme-mazzo__carta:focus-within {
+		z-index: 70;
+		transform: translate(var(--emme-mazzo-x, 0), var(--emme-mazzo-y, 0));
+	}
+}
+
+/*
+ * «METTILE IN FILA MENTRE LE SCRIVO».
+ *
+ * Un mazzo e' un mucchio, e dentro a un mucchio si scrive male: con le carte
+ * piene - un titolo su due righe, un paragrafo, una fotografia - le carte
+ * diventano alte, si sovrappongono per davvero, e prendere il pezzo giusto
+ * diventa una questione di mira. Misurato con l'editor vero di WordPress il
+ * 12/11/2026, dopo che Manuel ha segnalato che il titolo «non si modifica».
+ *
+ * Qui le carte escono dalla cella unica e si mettono una sotto l'altra,
+ * dritte, senza spostamenti e senza spazio riservato attorno. E' solo
+ * l'editor: la pagina non la tocca nessuno.
+ *
+ * Le regole della disposizione vera vengono da `:nth-child()`, che e' piu'
+ * specifico di una classe: per questo qui serve `!important`. E' l'unico
+ * posto del progetto dove ce n'e' uno, e la ragione e' questa.
+ */
+.emme-mazzo--in-fila {
+	.emme-mazzo__carte {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.emme-mazzo__carta {
+		grid-area: auto !important;
+		z-index: auto !important;
+		margin: 0 !important;
+		transform: none !important;
+	}
+
+	/*
+	 * Il pulsante per aggiungere una carta.
+	 *
+	 * E' l'unico figlio del mucchio che non sia una carta, e senza una riga
+	 * sua finirebbe nella cella delle carte, cioe' sotto al mucchio, dove
+	 * non si vedrebbe. Si riconosce per esclusione e non dal suo nome di
+	 * classe, che e' roba interna di WordPress e puo' cambiare.
+	 */
+	.emme-mazzo__carte > *:not(.emme-mazzo__carta) {
+		grid-row: 2;
+		grid-column: 1;
+		justify-self: center;
+		margin-block-start: 1.5rem;
+	}
+}

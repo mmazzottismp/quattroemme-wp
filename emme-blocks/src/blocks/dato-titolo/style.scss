@@ -1,0 +1,21 @@
+/*
+ * Il titolo dell'articolo non ha un foglio suo.
+ *
+ * Usa le stesse classi del titolo scritto a mano - `emme-titolo` e
+ * `emme-titolo--<aspetto>` - che stanno nel foglio di quel blocco. Due fogli
+ * per la stessa forma vorrebbe dire correggerne uno e dimenticare l'altro.
+ *
+ * Qui resta solo quello che riguarda il collegamento: dentro a una scheda il
+ * titolo e' quasi sempre cliccabile, e non deve sembrare un collegamento
+ * qualsiasi in mezzo al testo.
+ */
+
+.emme-titolo > a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.emme-titolo > a:hover,
+.emme-titolo > a:focus-visible {
+	text-decoration: underline;
+}

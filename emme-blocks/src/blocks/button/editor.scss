@@ -1,0 +1,16 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Un pulsante senza testo e senza icona nell'editor sarebbe un rettangolo
+// vuoto largo pochi pixel: impossibile da prendere. Questa larghezza minima
+// vale solo mentre lo si compone.
+.wp-block-emme-button .emme-button {
+	min-width: 2.5em;
+}
+
+// Il testo del pulsante si scrive dentro il pulsante stesso: il cursore deve
+// essere quello della scrittura, non la manina del collegamento.
+.wp-block-emme-button .emme-button__testo {
+	cursor: text;
+}

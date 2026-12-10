@@ -1,0 +1,71 @@
+{
+	"_descrizione": "Le animazioni di comparsa dei blocchi quattroemme. Questo file e la sola fonte: lo leggono il PHP che decide cosa scrivere in pagina, l'editor che costruisce il menu, e una prova che controlla che ogni tipo dichiarato qui abbia davvero i suoi fotogrammi in animazioni.css. Prima l'elenco era ripetuto in sei punti e aggiungerne una significava ricordarsene sei volte.",
+	"_comeAggiungerne": "Si aggiunge la voce qui e i fotogrammi in animazioni.css, con il nome emme-a-<chiave>. La prova in tests/prove-animazioni.php fallisce se si fa solo una delle due cose.",
+	"tipi": {
+		"fade": {
+			"gruppo": "dissolvenza"
+		},
+		"fade-up": {
+			"gruppo": "dissolvenza"
+		},
+		"fade-down": {
+			"gruppo": "dissolvenza"
+		},
+		"fade-left": {
+			"gruppo": "dissolvenza"
+		},
+		"fade-right": {
+			"gruppo": "dissolvenza"
+		},
+		"fade-up-blur": {
+			"gruppo": "dissolvenza"
+		},
+		"slide-up": {
+			"gruppo": "scorrimento"
+		},
+		"slide-down": {
+			"gruppo": "scorrimento"
+		},
+		"slide-left": {
+			"gruppo": "scorrimento"
+		},
+		"slide-right": {
+			"gruppo": "scorrimento"
+		},
+		"wipe-left": {
+			"gruppo": "scoprimento"
+		},
+		"wipe-right": {
+			"gruppo": "scoprimento"
+		},
+		"zoom-in": {
+			"gruppo": "zoom"
+		},
+		"zoom-out": {
+			"gruppo": "zoom"
+		},
+		"rotate-in": {
+			"gruppo": "rotazione"
+		},
+		"rotate-in-left": {
+			"gruppo": "rotazione"
+		},
+		"flip-up": {
+			"gruppo": "tridimensionale"
+		},
+		"flip-left": {
+			"gruppo": "tridimensionale"
+		},
+		"tilt-in": {
+			"gruppo": "tridimensionale"
+		}
+	},
+	"gruppi": [
+		"dissolvenza",
+		"scorrimento",
+		"scoprimento",
+		"zoom",
+		"rotazione",
+		"tridimensionale"
+	]
+}

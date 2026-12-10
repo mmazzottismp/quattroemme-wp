@@ -1,0 +1,27 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ *
+ * Nell'editor i pannelli stanno tutti a vista, uno sotto l'altro: la griglia
+ * a due righe qui non serve e darebbe fastidio, perche' impilerebbe i
+ * pannelli uno sopra l'altro rendendoli impossibili da scrivere.
+ */
+.wp-block-emme-schede.emme-sch-editor {
+	display: block;
+	min-height: 2em;
+}
+
+.emme-sch-editor .emme-sch__voce {
+	display: block;
+	margin-bottom: 1.2em;
+}
+
+.emme-sch-editor .emme-sch__corpo {
+	display: block;
+}
+
+// La linguetta nell'editor e' solo un'etichetta: non c'e' niente da
+// selezionare, perche' si vede gia' tutto.
+.emme-sch-editor .emme-sch__linguetta {
+	display: inline-block;
+	cursor: text;
+}

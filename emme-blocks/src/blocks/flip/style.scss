@@ -1,0 +1,272 @@
+/*
+ * Scheda a due facce: l'impalcatura.
+ *
+ * Due facce nello stesso posto, una girata di mezzo giro. Girando il perno,
+ * quella che prima guardava indietro arriva davanti. Tutto in CSS.
+ *
+ *
+ * PERCHE' IL VERSO E' UNA VARIABILE E NON QUATTRO SERIE DI REGOLE
+ *
+ * Il mezzo giro serve in due punti: sulla faccia di dietro, che parte girata,
+ * e sul perno quando la scheda si gira. I due devono essere lo STESSO mezzo
+ * giro, altrimenti invece di annullarsi si sommano e il retro arriva
+ * capovolto. Scrivendolo in una variabile per ogni verso, quel vincolo e'
+ * impossibile da rompere: il valore e' uno solo e lo leggono tutti e due.
+ * Con quattro versi e tre regole a testa sarebbero state dodici occasioni di
+ * sbagliarne una.
+ *
+ *
+ * PERCHE' LA PROSPETTIVA STA SUL PADRE E NON DENTRO IL TRANSFORM
+ *
+ * Nelle animazioni di comparsa la prospettiva sta dentro il transform del
+ * singolo blocco, perche' li' c'e' un elemento solo che si inclina. Qui gli
+ * elementi sono tre — il perno e le due facce — e devono vedere la scena
+ * dallo STESSO punto di vista, altrimenti la faccia davanti e quella dietro
+ * si deformano in modo diverso e il giro si vede storto. Una prospettiva
+ * dichiarata sul padre e' l'unico modo di condividerla.
+ *
+ *
+ * PERCHE' UNA GRIGLIA E NON POSIZIONI ASSOLUTE
+ *
+ * Il modo solito di sovrapporre le due facce e' mettere la seconda in
+ * posizione assoluta. Ma allora l'altezza la detta solo la prima, e se il
+ * retro ha piu' testo quel testo esce fuori. Mettendole nella stessa cella di
+ * una griglia, l'altezza viene da sola: e' quella della faccia piu' alta.
+ */
+
+/*
+ * I QUATTRO VERSI, E PERCHE' I SEGNI SONO QUELLI
+ *
+ * Il nome dice quale bordo VIENE AVANTI, verso chi guarda. Non si deduce dal
+ * segno: l'08/11/2026 l'avevo dedotto e avevo scritto il contrario in quattro
+ * nomi su quattro. Misurato proiettando i quattro angoli a meta' giro:
+ *
+ *   rotateY( +45deg ) -> viene avanti il bordo SINISTRO
+ *   rotateY( -45deg ) -> viene avanti il bordo DESTRO
+ *   rotateX( +45deg ) -> viene avanti il bordo BASSO
+ *   rotateX( -45deg ) -> viene avanti il bordo ALTO
+ */
+/*
+ * Le regole del giro stanno tutte sotto .emme-flip--giro, non sotto
+ * .emme-flip. Prima erano generali e la dissolvenza le annullava una per una
+ * — prospettiva, preserve-3d, backface, transform — cioe' due serie di regole
+ * che litigavano. Agganciandole alla loro classe i due effetti non si
+ * toccano piu': ognuno ha le sue, e nessuna va annullata. Cambiato il
+ * 09/11/2026, quando una prova ha fatto notare che la classe `giro` veniva
+ * scritta e non la leggeva nessuno.
+ */
+.emme-flip--giro {
+	perspective: 1200px;
+
+	// Il verso predefinito, se la classe non arrivasse.
+	--emme-flip-giro: rotateY(-180deg);
+}
+
+.emme-flip--destra {
+	--emme-flip-giro: rotateY(-180deg);
+}
+
+.emme-flip--sinistra {
+	--emme-flip-giro: rotateY(180deg);
+}
+
+.emme-flip--alto {
+	--emme-flip-giro: rotateX(-180deg);
+}
+
+.emme-flip--basso {
+	--emme-flip-giro: rotateX(180deg);
+}
+
+// La griglia e l'altezza valgono per tutti e due gli effetti: e' il modo in
+// cui le due facce stanno nello stesso posto senza tagliarsi a vicenda.
+.emme-flip-perno {
+	display: grid;
+
+	// Cosi' una min-height messa sulla scheda arriva anche alle facce.
+	min-height: inherit;
+}
+
+.emme-flip-perno > :nth-child(1),
+.emme-flip-perno > :nth-child(2) {
+	grid-area: 1 / 1;
+}
+
+// Da qui in giu' e' roba del giro soltanto.
+.emme-flip--giro .emme-flip-perno {
+	transform-style: preserve-3d;
+	transition: transform var(--emme-flip-durata, 700ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Le due facce si vedono solo di fronte.
+.emme-flip--giro .emme-flip-perno > :nth-child(1),
+.emme-flip--giro .emme-flip-perno > :nth-child(2) {
+	backface-visibility: hidden;
+}
+
+.emme-flip--giro .emme-flip-perno > :nth-child(2) {
+	transform: var(--emme-flip-giro);
+}
+
+/*
+ * QUANDO SI GIRA
+ *
+ * Tre cose la fanno girare, e sono volutamente diverse fra loro:
+ *
+ * 1. la classe emme-flip-girata, che mette lo script al clic o al tocco;
+ * 2. il fuoco sulla scheda stessa, ma SOLO se lo script non c'e' (vedi sotto);
+ * 3. il fuoco DENTRO LA FACCIA DI DIETRO: chi arriva con il tabulatore a un
+ *    collegamento sul retro deve vederlo.
+ *
+ * La terza regola guarda apposta solo la seconda faccia. Scritta con un
+ * :focus-within sulla scheda intera, mettere a fuoco un collegamento del
+ * FRONTE avrebbe girato la scheda, cioe' avrebbe nascosto proprio il
+ * collegamento su cui si e' appena arrivati.
+ */
+.emme-flip--giro.emme-flip-girata .emme-flip-perno,
+.emme-flip--giro:has( > .emme-flip-perno > :nth-child(2):focus-within ) .emme-flip-perno {
+	transform: var(--emme-flip-giro);
+}
+
+/*
+ * IL FUOCO GIRA LA SCHEDA SOLO SE LO SCRIPT NON SE NE STA GIA' OCCUPANDO
+ *
+ * La scheda e' raggiungibile con il tabulatore, e senza JavaScript il fuoco
+ * e' l'unico modo di girarla. Ma quando lo script c'e', le due cose si
+ * pestano i piedi, e Manuel l'ha visto subito: cliccando una scheda, il primo
+ * clic la girava, il secondo sembrava non fare niente, e serviva un terzo clic
+ * FUORI dal blocco per rigirarla. Succedeva perche' il clic da' anche il
+ * fuoco: lo script toglieva la sua classe ma il fuoco restava, e questa regola
+ * la teneva girata lo stesso.
+ *
+ * Lo script marca con emme-flip-guidata le schede di cui si occupa. Dove c'e'
+ * quella classe il comando e' uno solo — la classe emme-flip-girata — e non
+ * esistono piu' due padroni per la stessa cosa.
+ */
+.emme-flip--giro:not( .emme-flip-guidata ):focus .emme-flip-perno {
+	transform: var(--emme-flip-giro);
+}
+
+// Il passaggio del mouse solo dove un mouse c'e' davvero: su un telefono
+// "hover" resta appiccicato dopo il tocco, e la scheda non tornerebbe piu'.
+@media ( hover: hover ) {
+	.emme-flip--giro.emme-flip--mouse:hover .emme-flip-perno {
+		transform: var(--emme-flip-giro);
+	}
+}
+
+// La scheda si puo' mettere a fuoco, quindi deve dirlo.
+.emme-flip:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/*
+ * Chi ha chiesto meno movimento: la scheda si gira lo stesso, ma di colpo.
+ * Il contenuto resta tutto raggiungibile; quello che sparisce e' solo il
+ * mezzo giro, che e' esattamente il movimento che da' fastidio.
+ */
+@media ( prefers-reduced-motion: reduce ) {
+	.emme-flip--giro .emme-flip-perno {
+		transition: none;
+	}
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * LA DISSOLVENZA (09/11/2026, chiesta da Manuel)
+ *
+ * Una scheda che non si gira: il fronte svanisce e il retro compare al suo
+ * posto, tutto in dissolvenza. Serve dove il mezzo giro sarebbe di troppo —
+ * e quando le due facce hanno lo stesso sfondo si legge come un testo che
+ * cambia, che e' esattamente la richiesta.
+ *
+ *
+ * PERCHE' NON SI GUIDA CON UNA VARIABILE
+ *
+ * Sarebbe comodo tenere lo stato in una proprieta' personalizzata
+ * (--emme-flip-stato da 0 a 1) e calcolarci l'opacita'. Ma una proprieta'
+ * personalizzata non registrata con @property cambia DI COLPO: l'opacita'
+ * salterebbe invece di sfumare, cioe' proprio la cosa che qui serve. Si
+ * ripetono quindi i selettori dello stato "girata". L'elenco e' scritto una
+ * volta sola, in $stati-dissolti, perche' aggiungerne uno e dimenticarlo in
+ * un posto e' il difetto che l'08/11/2026 e' costato quattro giri.
+ *
+ *
+ * PERCHE' ANCHE LA VISIBILITA' E NON SOLO L'OPACITA'
+ *
+ * Una faccia a opacita' zero resta nel documento: la raggiunge il tabulatore
+ * e la legge un lettore di schermo, cioe' si sente il retro mentre si vede il
+ * fronte. Con `visibility: hidden` sparisce davvero. La visibilita' pero' non
+ * sfuma, quindi si fa scattare alla fine quando nasconde (ritardo pari alla
+ * durata) e subito quando mostra (ritardo zero): cosi' la faccia che se ne va
+ * resta visibile per tutta la dissolvenza, e quella che arriva c'e' da
+ * subito.
+ */
+$stati-dissolti:
+	'.emme-flip--dissolvenza.emme-flip-girata',
+	'.emme-flip--dissolvenza:has( > .emme-flip-perno > :nth-child(2):focus-within )',
+	'.emme-flip--dissolvenza:not( .emme-flip-guidata ):focus';
+
+.emme-flip--dissolvenza {
+	// Niente da annullare: le regole del giro stanno sotto la loro classe.
+	.emme-flip-perno > :nth-child(1),
+	.emme-flip-perno > :nth-child(2) {
+		transition:
+			opacity var(--emme-flip-durata, 700ms) cubic-bezier(0.4, 0, 0.2, 1),
+			visibility 0s linear var(--emme-flip-durata, 700ms);
+	}
+
+	.emme-flip-perno > :nth-child(1) {
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s, 0s;
+	}
+
+	.emme-flip-perno > :nth-child(2) {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+@each $stato in $stati-dissolti {
+	#{$stato} .emme-flip-perno > :nth-child(1) {
+		opacity: 0;
+		visibility: hidden;
+		transition-delay: 0s, var(--emme-flip-durata, 700ms);
+	}
+
+	#{$stato} .emme-flip-perno > :nth-child(2) {
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s, 0s;
+	}
+}
+
+// Il passaggio del mouse solo dove un mouse c'e' davvero, come per il giro.
+@media ( hover: hover ) {
+	.emme-flip--dissolvenza.emme-flip--mouse:hover .emme-flip-perno > :nth-child(1) {
+		opacity: 0;
+		visibility: hidden;
+		transition-delay: 0s, var(--emme-flip-durata, 700ms);
+	}
+
+	.emme-flip--dissolvenza.emme-flip--mouse:hover .emme-flip-perno > :nth-child(2) {
+		opacity: 1;
+		visibility: visible;
+		transition-delay: 0s, 0s;
+	}
+}
+
+/*
+ * Chi ha chiesto meno movimento: il cambio avviene lo stesso, ma di colpo.
+ * La visibilita' deve scattare subito in tutti e due i versi, altrimenti la
+ * faccia che se ne va resterebbe cliccabile per 700ms dopo essere sparita.
+ */
+@media ( prefers-reduced-motion: reduce ) {
+	.emme-flip--dissolvenza .emme-flip-perno > :nth-child(1),
+	.emme-flip--dissolvenza .emme-flip-perno > :nth-child(2) {
+		transition: none;
+		transition-delay: 0s;
+	}
+}

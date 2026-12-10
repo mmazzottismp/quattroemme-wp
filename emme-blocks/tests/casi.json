@@ -1,0 +1,722 @@
+{
+	"_descrizione": "Casi di prova per il confronto fra il generatore PHP e quello JavaScript. Devono produrre lo stesso CSS, carattere per carattere: se divergono, l'anteprima nell'editor mente. Aggiungere qui ogni caso nuovo che si incontra lavorando.",
+	"vuoto": {},
+	"griglia": {
+		"layout": {
+			"display": {
+				"desktop": "grid",
+				"mobile": "block"
+			},
+			"gap": {
+				"desktop": "var:preset|spacing|40",
+				"mobile": "var:preset|spacing|20"
+			}
+		}
+	},
+	"colonna": {
+		"layout": {
+			"span": {
+				"desktop": 4,
+				"tablet": 6,
+				"mobile": 12
+			}
+		}
+	},
+	"in-fila": {
+		"layout": {
+			"display": {
+				"desktop": "flex"
+			},
+			"direction": {
+				"desktop": "row",
+				"mobile": "column"
+			},
+			"wrap": {
+				"desktop": true
+			},
+			"justify": {
+				"desktop": "space-between"
+			},
+			"align": {
+				"desktop": "center"
+			}
+		}
+	},
+	"spaziature": {
+		"spacing": {
+			"padding": {
+				"desktop": {
+					"top": "var:preset|spacing|70",
+					"bottom": "var:preset|spacing|70"
+				},
+				"tablet": {
+					"top": "var:preset|spacing|60"
+				},
+				"mobile": {
+					"top": "var:preset|spacing|50",
+					"left": "1rem",
+					"right": "1rem"
+				}
+			},
+			"margin": {
+				"desktop": {
+					"bottom": "2rem"
+				}
+			}
+		}
+	},
+	"dimensioni-e-testo": {
+		"size": {
+			"width": {
+				"desktop": "100%"
+			},
+			"maxWidth": {
+				"desktop": "40rem"
+			},
+			"minHeight": {
+				"mobile": "50vh"
+			}
+		},
+		"typography": {
+			"fontSize": {
+				"desktop": "var:preset|font-size|x-large",
+				"mobile": "var:preset|font-size|large"
+			},
+			"fontWeight": {
+				"desktop": "600"
+			},
+			"lineHeight": {
+				"desktop": "1.3"
+			},
+			"textAlign": {
+				"desktop": "center"
+			},
+			"color": "var:preset|color|contrast"
+		}
+	},
+	"sfondo-con-velo": {
+		"background": {
+			"color": "var:preset|color|secondary",
+			"image": {
+				"url": "/wp-content/uploads/foto.jpg",
+				"size": "cover",
+				"position": "top center",
+				"repeat": "no-repeat"
+			},
+			"overlay": {
+				"color": "#000000",
+				"opacity": 0.45
+			}
+		}
+	},
+	"angoli-uguali": {
+		"border": {
+			"radius": "12px"
+		}
+	},
+	"angoli-diversi": {
+		"border": {
+			"width": {
+				"top": "2px",
+				"left": "2px"
+			},
+			"style": "solid",
+			"color": "var:preset|color|primary",
+			"radius": {
+				"topLeft": "50px",
+				"bottomRight": "50px"
+			},
+			"shadow": "var:preset|shadow|media"
+		}
+	},
+	"mouse": {
+		"hover": {
+			"background": "var:preset|color|primary",
+			"color": "var:preset|color|base",
+			"borderColor": "#123456",
+			"shadow": "var:preset|shadow|marcata",
+			"opacity": 0.9,
+			"lift": "4px",
+			"scale": 1.03,
+			"duration": 200
+		}
+	},
+	"griglia-a-tre-colonne": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			},
+			"colonne": {
+				"desktop": 3
+			},
+			"gap": {
+				"desktop": "30px"
+			}
+		}
+	},
+	"griglia-con-colonne-fuori-scala": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			},
+			"colonne": {
+				"desktop": 40
+			}
+		}
+	},
+	"griglia-che-cambia-colonne-sul-telefono": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			},
+			"colonne": {
+				"desktop": 3,
+				"mobile": 1
+			}
+		}
+	},
+	"mouse-sul-gruppo": {
+		"hover": {
+			"scale": 1.05,
+			"trigger": "gruppo",
+			"duration": 350
+		}
+	},
+	"mouse-sul-gruppo-ma-non-qui": {
+		"hover": {
+			"opacity": 0.7,
+			"trigger": "altri"
+		}
+	},
+	"gruppo-senza-nessun-effetto-proprio": {
+		"hover": {
+			"group": true
+		}
+	},
+	"gruppo-che-reagisce-anche-lui": {
+		"hover": {
+			"background": "var:preset|color|primary",
+			"group": true
+		}
+	},
+	"mouse-con-la-sua-curva": {
+		"hover": {
+			"background": "var:preset|color|primary",
+			"duration": 450,
+			"easing": "cubic-bezier(0.34, 1.3, 0.64, 1)"
+		}
+	},
+	"ombra-dedicata": {
+		"border": {
+			"shadow": "0 6px 18px 2px rgba(21, 24, 28, 0.18)"
+		},
+		"hover": {
+			"shadow": "0 12px 28px 4px rgba(21, 24, 28, 0.24)",
+			"easing": "linear"
+		}
+	},
+	"curva-da-rifiutare": {
+		"hover": {
+			"opacity": 0.5,
+			"easing": "ease; color: red"
+		}
+	},
+	"animazione": {
+		"animation": {
+			"type": "fade-up",
+			"duration": 900,
+			"delay": 150,
+			"once": false
+		}
+	},
+	"animazione-predefinita": {
+		"animation": {
+			"type": "zoom-in"
+		}
+	},
+	"visibilita": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			}
+		},
+		"visibility": {
+			"hideOn": [
+				"tablet",
+				"mobile"
+			]
+		}
+	},
+	"tutto-insieme": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			},
+			"gap": {
+				"desktop": "var:preset|spacing|40"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"desktop": {
+					"top": "var:preset|spacing|60"
+				},
+				"mobile": {
+					"top": "var:preset|spacing|40"
+				}
+			}
+		},
+		"size": {
+			"minHeight": {
+				"desktop": "40vh"
+			}
+		},
+		"typography": {
+			"textAlign": {
+				"desktop": "center"
+			},
+			"color": "var:preset|color|base"
+		},
+		"background": {
+			"color": "var:preset|color|secondary",
+			"overlay": {
+				"color": "#000000",
+				"opacity": 0.4
+			}
+		},
+		"border": {
+			"radius": {
+				"topLeft": "50px",
+				"bottomRight": "50px"
+			},
+			"shadow": "var:preset|shadow|media"
+		},
+		"hover": {
+			"background": "var:preset|color|primary",
+			"lift": "4px",
+			"duration": 250
+		},
+		"animation": {
+			"type": "fade-up",
+			"duration": 800,
+			"delay": 100
+		},
+		"visibility": {
+			"hideOn": [
+				"mobile"
+			]
+		}
+	},
+	"valori-da-rifiutare": {
+		"border": {
+			"radius": "12px;position:fixed"
+		},
+		"typography": {
+			"color": "red/*"
+		},
+		"size": {
+			"width": {
+				"desktop": "calc(100% - 2rem"
+			}
+		},
+		"background": {
+			"image": {
+				"url": "javascript:alert(1)"
+			}
+		}
+	},
+	"immagine-ritagliata": {
+		"size": {
+			"width": {
+				"desktop": "100%"
+			},
+			"aspectRatio": {
+				"desktop": "16/9",
+				"mobile": "1/1"
+			},
+			"objectFit": "cover",
+			"objectPosition": "50% 20%"
+		},
+		"border": {
+			"radius": "12px"
+		},
+		"hover": {
+			"scale": 1.04,
+			"duration": 250
+		}
+	},
+	"sfondo-con-immagine-e-animazione": {
+		"background": {
+			"image": {
+				"url": "/wp-content/uploads/2026/11/foto.jpg",
+				"size": "cover",
+				"position": "center center",
+				"repeat": "no-repeat"
+			}
+		},
+		"animation": {
+			"type": "fade-up",
+			"duration": 600,
+			"delay": 200
+		},
+		"hover": {
+			"background": "#101010",
+			"duration": 200
+		}
+	},
+	"filtri": {
+		"filters": {
+			"grayscale": 100,
+			"brightness": 90,
+			"blur": 2
+		},
+		"hover": {
+			"filters": {
+				"grayscale": 0,
+				"brightness": 100
+			},
+			"duration": 400
+		}
+	},
+	"filtri-annullati-dal-mouse": {
+		"filters": {
+			"grayscale": 100
+		},
+		"hover": {
+			"filters": {
+				"grayscale": 0
+			},
+			"duration": 350
+		}
+	},
+	"barra-appiccicata": {
+		"position": {
+			"type": "sticky",
+			"top": {
+				"desktop": "0px",
+				"mobile": "56px"
+			},
+			"zIndex": 20
+		},
+		"size": {
+			"minWidth": {
+				"desktop": "240px"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|display",
+			"letterSpacing": "0.08em",
+			"textTransform": "uppercase",
+			"textDecoration": "none"
+		}
+	},
+	"valori-fuori-elenco": {
+		"position": {
+			"type": "fixed",
+			"zIndex": 2147483647
+		},
+		"layout": {
+			"display": {
+				"desktop": "contents"
+			},
+			"justify": {
+				"desktop": "inventato"
+			}
+		},
+		"border": {
+			"style": "groove",
+			"width": {
+				"top": "2px"
+			}
+		},
+		"typography": {
+			"textAlign": {
+				"desktop": "justify"
+			},
+			"textTransform": "nessuno",
+			"fontWeight": {
+				"desktop": "150"
+			}
+		},
+		"size": {
+			"objectFit": "riempi",
+			"width": {
+				"desktop": "50%"
+			}
+		},
+		"animation": {
+			"type": "fade",
+			"duration": 99999
+		}
+	},
+	"mouse-tridimensionale": {
+		"hover": {
+			"lift": "4px",
+			"scale": 1.03,
+			"rotate": -2,
+			"tilt": 8,
+			"duration": 300
+		}
+	},
+	"animazione-tridimensionale": {
+		"animation": {
+			"type": "flip-up",
+			"duration": 700,
+			"delay": 100
+		}
+	},
+	"sfondo-animato": {
+		"background": {
+			"animato": {
+				"tipo": "aurora",
+				"colore1": "var:preset|color|base-2",
+				"colore2": "var:preset|color|primary",
+				"colore3": "#8f6639",
+				"velocita": 60,
+				"intensita": 140
+			}
+		}
+	},
+	"sfondo-animato-fuori-scala": {
+		"background": {
+			"animato": {
+				"tipo": "onde",
+				"velocita": 9000,
+				"intensita": -5
+			}
+		}
+	},
+	"allineamento-di-se-stesso": {
+		"layout": {
+			"alignSelf": {
+				"desktop": "end",
+				"mobile": "center"
+			}
+		}
+	},
+	"riga-con-un-figlio-in-fondo": {
+		"layout": {
+			"display": {
+				"desktop": "flex"
+			},
+			"direction": {
+				"desktop": "row"
+			},
+			"align": {
+				"desktop": "center"
+			},
+			"alignSelf": {
+				"desktop": "end"
+			}
+		}
+	},
+	"testata-ancorata-che-si-riduce": {
+		"scroll": {
+			"pin": {
+				"desktop": true,
+				"mobile": false
+			},
+			"minHeight": "60px",
+			"contentMin": 0.35,
+			"zIndex": 100,
+			"background": "var:preset|color|base",
+			"shadow": "var:preset|shadow|media",
+			"mode": "shrink"
+		}
+	},
+	"ancorata-senza-ridursi": {
+		"scroll": {
+			"pin": {
+				"desktop": true
+			},
+			"top": "32px"
+		}
+	},
+	"scorrimento-con-valori-fuori-scala": {
+		"scroll": {
+			"pin": {
+				"desktop": true
+			},
+			"contentMin": 9,
+			"zIndex": 5000
+		}
+	},
+	"ancorata-che-scivola": {
+		"scroll": {
+			"pin": {
+				"desktop": true
+			},
+			"mode": "slide",
+			"threshold": "300px",
+			"minHeight": "70px"
+		}
+	},
+	"figura-sovrapposta": {
+		"position": {
+			"type": "absolute",
+			"top": {
+				"desktop": "498px"
+			},
+			"left": {
+				"desktop": "-206px"
+			},
+			"bottom": {
+				"mobile": "0px"
+			},
+			"right": {
+				"tablet": "10%"
+			},
+			"zIndex": 10
+		},
+		"size": {
+			"width": {
+				"desktop": "390px"
+			}
+		}
+	},
+	"comparsa-che-arriva-da-lontano": {
+		"animation": {
+			"type": "fade-up",
+			"duration": 800,
+			"distance": "15%"
+		}
+	},
+	"titolo-sopra-la-fotografia": {
+		"typography": {
+			"fontSize": "58px",
+			"textShadow": "2px 2px 12px #ffffff"
+		},
+		"animation": {
+			"type": "wipe-left",
+			"distance": "30px"
+		}
+	},
+	"ordine-fascia-a-zig-zag": {
+		"layout": {
+			"display": {
+				"desktop": "grid",
+				"mobile": "flex"
+			},
+			"colonne": {
+				"desktop": 2
+			},
+			"ordineContenuto": {
+				"desktop": [
+					2,
+					1
+				],
+				"mobile": "naturale"
+			}
+		}
+	},
+	"ordine-quattro-pezzi-rimescolati": {
+		"layout": {
+			"display": {
+				"desktop": "flex"
+			},
+			"ordineContenuto": {
+				"desktop": [
+					3,
+					1,
+					4,
+					2
+				]
+			}
+		}
+	},
+	"ordine-numeri-assurdi-si-buttano": {
+		"layout": {
+			"ordineContenuto": {
+				"desktop": [
+					1,
+					0,
+					2,
+					99,
+					3
+				]
+			}
+		}
+	},
+	"fascia-che-ferma-il-contenuto-da-sola": {
+		"background": {
+			"color": "var:preset|color|primary"
+		},
+		"spacing": {
+			"padding": {
+				"desktop": {
+					"top": "72px",
+					"right": "24px",
+					"bottom": "72px",
+					"left": "24px"
+				}
+			}
+		},
+		"layout": {
+			"larghezzaContenuto": {
+				"desktop": "1240px"
+			}
+		}
+	},
+	"ferma-il-contenuto-dentro-a-una-griglia": {
+		"layout": {
+			"display": {
+				"desktop": "grid"
+			},
+			"colonne": {
+				"desktop": 3
+			},
+			"gap": {
+				"desktop": "var:preset|spacing|40"
+			},
+			"larghezzaContenuto": {
+				"desktop": "1140px",
+				"mobile": "100%"
+			}
+		}
+	},
+	"contenuto-alla-colonna-di-lettura-del-tema": {
+		"layout": {
+			"larghezzaContenuto": {
+				"desktop": "var:style|global|content-size"
+			}
+		}
+	},
+	"contenuto-in-dodicesimi-e-a-sinistra": {
+		"layout": {
+			"larghezzaContenuto": {
+				"desktop": "calc(100% * 8 / 12)"
+			},
+			"posizioneContenuto": {
+				"desktop": "start"
+			}
+		}
+	},
+	"la-posizione-cambia-sul-telefono-senza-la-larghezza": {
+		"layout": {
+			"larghezzaContenuto": {
+				"desktop": "var:style|global|wide-size"
+			},
+			"posizioneContenuto": {
+				"desktop": "end",
+				"mobile": "center"
+			}
+		}
+	},
+	"ferma-il-contenuto-e-rimescola-i-pezzi": {
+		"layout": {
+			"display": {
+				"desktop": "flex"
+			},
+			"larghezzaContenuto": {
+				"desktop": "var:preset|spacing|80"
+			},
+			"ordineContenuto": {
+				"desktop": [
+					2,
+					1
+				],
+				"mobile": "naturale"
+			}
+		}
+	}
+}

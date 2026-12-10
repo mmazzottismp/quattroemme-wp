@@ -1,0 +1,88 @@
+/*
+ * L'elenco delle icone dentro l'editor.
+ *
+ * Sta in un file a parte, e non dentro un blocco, perche' il selettore lo
+ * useranno anche gli altri blocchi che verranno: il pulsante e' solo il primo.
+ */
+
+// Le nostre icone sono disegnate a filo, non piene: l attributo fill="none" sta
+// gia sul disegno, ma WordPress lo scavalca con .components-button svg {
+// fill: currentColor }, e dentro i suoi pulsanti le icone diventano macchie
+// nere. Due classi battono una classe piu un elemento, quindi vince questa.
+.components-button .emme-icona {
+	fill: none;
+}
+
+.emme-selettore {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+// Il pulsante che apre l'elenco: mostra l'icona scelta e il suo nome.
+.emme-selettore__apri {
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	gap: 8px;
+
+	.emme-icona {
+		width: 20px;
+		height: 20px;
+		flex: 0 0 auto;
+	}
+}
+
+.emme-selettore__vuoto {
+	opacity: 0.6;
+}
+
+.emme-elenco-icone {
+	width: 280px;
+	max-height: 340px;
+	overflow-y: auto;
+	padding: 8px;
+}
+
+.emme-elenco-icone__gruppo {
+	margin: 12px 0 4px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	opacity: 0.7;
+
+	&:first-of-type {
+		margin-top: 8px;
+	}
+}
+
+.emme-elenco-icone__griglia {
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 2px;
+}
+
+// Il quadratino di ogni icona. Quella scelta resta evidenziata.
+.emme-elenco-icone__voce {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	padding: 0;
+
+	.emme-icona {
+		width: 20px;
+		height: 20px;
+	}
+
+	&.is-scelta {
+		background: var(--wp-admin-theme-color, #3858e9);
+		color: #fff;
+	}
+}
+
+.emme-elenco-icone__niente {
+	margin: 8px 0 0;
+	font-style: italic;
+	opacity: 0.7;
+}

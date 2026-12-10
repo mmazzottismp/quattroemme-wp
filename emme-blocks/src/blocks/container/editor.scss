@@ -1,0 +1,22 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+/*
+ * Un contenitore vuoto, senza sfondo né bordo, nell'editor sarebbe invisibile
+ * e impossibile da selezionare. Questa traccia leggera compare solo quando non
+ * ha figli, e sparisce appena si inserisce qualcosa dentro.
+ *
+ * `.emme-ha-forma` lo esclude: ci sono contenitori che sono vuoti per mestiere
+ * e che invisibili non sono — un pallino colorato dietro a un'icona, una
+ * striscia, una forma decorativa. Hanno già un colore, una misura o un bordo
+ * loro, e la traccia li deformava: il pallino giallo del Sottomarino usciva
+ * 20 × 48 invece di 20 × 20, sbiadito e tratteggiato. La classe la mette
+ * `edit.js`, dove c'è scritto il perché per esteso.
+ */
+.wp-block-emme-container:not(.emme-has-overlay):not(.emme-ha-forma):empty {
+	min-height: 3rem;
+	outline: 1px dashed currentColor;
+	outline-offset: -1px;
+	opacity: 0.4;
+}

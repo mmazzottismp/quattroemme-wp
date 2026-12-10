@@ -1,0 +1,138 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MImpact",
+	"description": "Per chi non vuole un sito sottovoce. Stessi caratteri delle altre varianti, ma colori saturi e titoli colorati invece che neri: lampone come colore guida, verde-azzurro come secondo colore, fondo rosato caldo. Pulsanti a pillola. Resta leggibile: ogni colore verifica almeno il livello AA.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "base-2",
+					"color": "#fdf4f0",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "base-3",
+					"color": "#e8dfdc",
+					"name": "Third background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#2b2229",
+					"name": "Text"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#6f6169",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "primary",
+					"color": "#b4345a",
+					"name": "Primary"
+				},
+				{
+					"slug": "secondary",
+					"color": "#9d2b4e",
+					"name": "Secondary"
+				},
+				{
+					"slug": "accent",
+					"color": "#17706b",
+					"name": "Accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#1e5554",
+					"name": "Second accent"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#77aaa7",
+					"name": "Third accent"
+				}
+			]
+		},
+		"custom": {
+			"raggio": {
+				"piccolo": "8px",
+				"medio": "16px",
+				"grande": "28px",
+				"tondo": "999px"
+			}
+		}
+	},
+	"styles": {
+		"typography": {
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "700",
+					"lineHeight": "1.14",
+					"letterSpacing": "-0.015em"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			},
+			"h3": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h4": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h5": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h6": {
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--primary)"
+					}
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--tondo)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.85rem",
+						"bottom": "0.85rem",
+						"left": "1.75rem",
+						"right": "1.75rem"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--grande)"
+				}
+			}
+		}
+	}
+}

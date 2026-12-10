@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-data",
+	"version": "0.41.3",
+	"title": "quattroemme Post date",
+	"category": "quattroemme",
+	"icon": "calendar-alt",
+	"description": "The date of the article being drawn. It follows the format set in the site settings, so changing it there changes it everywhere, and it can show the last change instead of the publication.",
+	"keywords": [ "4m", "post", "date", "loop", "archive" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"formato": { "type": "string", "default": "" },
+		"quale": { "type": "string", "default": "pubblicazione" },
+		"collegato": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

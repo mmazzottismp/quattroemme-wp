@@ -1,0 +1,311 @@
+/*
+ * Animazioni di comparsa dei blocchi quattroemme.
+ *
+ * Il principio: il blocco parte trasparente, e quando entra nello schermo gli
+ * viene aggiunta la classe emme-anim-visibile, che lo rende visibile e fa
+ * partire l'animazione. L'accorgersi che e' entrato lo fa animazioni.js.
+ * Nessuna libreria esterna.
+ *
+ *
+ * PERCHE' UN'ANIMAZIONE E NON UNA TRANSIZIONE
+ *
+ * La prima versione usava una transizione. Sbagliato: anche il passaggio del
+ * mouse usa le transizioni, e sono la stessa proprieta' CSS. Un blocco con
+ * tutti e due si ritrovava la comparsa rotta, perche' la regola del mouse
+ * sostituiva quella della comparsa e il blocco saltava in vista invece di
+ * dissolversi. Misurato il 04/11/2026: transition-property diceva
+ * "background-color, transform", senza opacity.
+ *
+ * Le animazioni sono una proprieta' diversa dalle transizioni, quindi le due
+ * cose non possono piu' pestarsi i piedi.
+ *
+ * I fotogrammi dichiarano solo il punto di PARTENZA, e il riempimento e'
+ * "backwards": finita l'animazione il blocco torna alle sue regole normali.
+ * Se dichiarassero anche l'arrivo, con riempimento "forwards", lo stato finale
+ * resterebbe congelato e vincerebbe sul passaggio del mouse, che quindi non
+ * funzionerebbe piu' sui blocchi animati.
+ *
+ *
+ * PERCHE' LA CLASSE .emme-anim-attive
+ *
+ * Le regole che NASCONDONO stanno tutte dentro quella classe, che viene messa
+ * da una riga di JavaScript in testa alla pagina. Senza JavaScript la classe
+ * non arriva e il contenuto si vede normalmente; se lo script delle animazioni
+ * non arrivasse, dopo tre secondi la classe si toglie da sola. Un contenuto
+ * che sparisce perche' uno script non ha caricato e' il difetto peggiore che
+ * questo genere di animazioni possa avere.
+ */
+
+.emme-anim-attive [data-emme-anim] {
+	opacity: 0;
+	will-change: opacity, transform;
+}
+
+/*
+ * Gli scorrimenti e gli scoprimenti partono gia' visibili: la dissolvenza
+ * non c'entra, e tenerli trasparenti li farebbe sfumare per sbaglio.
+ */
+.emme-anim-attive [data-emme-anim^="slide-"],
+.emme-anim-attive [data-emme-anim^="wipe-"] {
+	opacity: 1;
+}
+
+/*
+ * UNO SCOPRIMENTO DEVE PARTIRE GIA' COPERTO.
+ *
+ * Gli altri tipi si nascondono con la trasparenza, e quella basta. Uno
+ * scoprimento no: resta opaco, quindi finche' non entra nello schermo la
+ * fotografia si vede **intera**. Poi parte l'animazione, il primo fotogramma
+ * la copre, e si vede un lampo: appare, sparisce, si srotola. Manuel l'ha
+ * chiamato sfarfallio, ed e' esattamente quello.
+ *
+ * Il ritaglio di partenza va quindi messo qui, nella regola che nasconde, e
+ * non solo nei fotogrammi. Vive dentro `.emme-anim-attive` come gli altri:
+ * senza JavaScript la classe non arriva, e la fotografia si vede e basta.
+ */
+.emme-anim-attive [data-emme-anim="wipe-left"] {
+	clip-path: inset(0 0 0 100%);
+}
+
+.emme-anim-attive [data-emme-anim="wipe-right"] {
+	clip-path: inset(0 100% 0 0);
+}
+
+[data-emme-anim].emme-anim-visibile {
+	opacity: 1;
+	animation-duration: var(--emme-anim-durata, 800ms);
+
+	/*
+	 * UNA DOPO L'ALTRA, dentro a un elenco.
+	 *
+	 * Il ritardo e' uno solo per blocco, e dentro a un elenco la scheda e'
+	 * disegnata una volta sola e ripetuta: tutte le schede hanno quindi lo
+	 * stesso ritardo e compaiono **insieme**. Per farle comparire una dopo
+	 * l'altra serve che ognuna sappia il suo posto, e in CSS un figlio il
+	 * suo posto non lo sa.
+	 *
+	 * Glielo dice chi lo ripete: l'elenco scrive `--emme-anim-scalare` su
+	 * se' stesso - quanto passa fra una e l'altra - e `--emme-anim-posto`
+	 * su ogni voce, che e' il suo numero d'ordine. Tutte e due si
+	 * ereditano, quindi arrivano alla scheda anche se e' annidata.
+	 *
+	 * Senza elenco attorno valgono zero, e il conto torna al ritardo
+	 * semplice di prima: nessun blocco gia' costruito cambia comportamento.
+	 *
+	 * NON si fanno cinquanta regole `:nth-child`, che era l'altra strada:
+	 * un elenco puo' averne fino a cinquanta per pagina, e sarebbero
+	 * cinquanta regole in ogni pagina che contiene un elenco.
+	 */
+	animation-delay: calc(
+		var(--emme-anim-ritardo, 0ms) +
+			var(--emme-anim-posto, 0) * var(--emme-anim-scalare, 0ms)
+	);
+	/*
+	 * LA CURVA DEL TEMPO, regolabile.
+	 *
+	 * Quella predefinita parte svelta e rallenta in fondo: e' la curva che si
+	 * usa per le interfacce, dove si vuole che la cosa sia **gia' arrivata**.
+	 * A meta' tempo ha gia' fatto il 78% della strada, quindi un'animazione
+	 * lunga 800 ms ne sembra lunga 400.
+	 *
+	 * Per rifare un sito esistente serve poterla cambiare: ce n e uno
+	 * usa `cubic-bezier(0.42, 0, 0.58, 1)`, che e' una curva simmetrica - a
+	 * meta' tempo e' a meta' strada - e si legge molto piu' calma a parita'
+	 * di durata. Manuel l'ha detto senza misurare niente: «troppo rapido
+	 * rispetto all'originale».
+	 */
+	animation-timing-function: var(--emme-anim-curva, cubic-bezier(0.4, 0, 0.2, 1));
+	animation-fill-mode: backwards;
+}
+
+/* A scoprimento finito il ritaglio se ne va, se no resterebbe coperta. */
+[data-emme-anim^="wipe-"].emme-anim-visibile {
+	clip-path: none;
+}
+
+[data-emme-anim="fade"].emme-anim-visibile { animation-name: emme-a-fade; }
+[data-emme-anim="fade-up"].emme-anim-visibile { animation-name: emme-a-fade-up; }
+[data-emme-anim="fade-down"].emme-anim-visibile { animation-name: emme-a-fade-down; }
+[data-emme-anim="fade-left"].emme-anim-visibile { animation-name: emme-a-fade-left; }
+[data-emme-anim="fade-right"].emme-anim-visibile { animation-name: emme-a-fade-right; }
+[data-emme-anim="slide-up"].emme-anim-visibile { animation-name: emme-a-slide-up; }
+[data-emme-anim="slide-down"].emme-anim-visibile { animation-name: emme-a-slide-down; }
+[data-emme-anim="slide-left"].emme-anim-visibile { animation-name: emme-a-slide-left; }
+[data-emme-anim="slide-right"].emme-anim-visibile { animation-name: emme-a-slide-right; }
+[data-emme-anim="zoom-in"].emme-anim-visibile { animation-name: emme-a-zoom-in; }
+[data-emme-anim="zoom-out"].emme-anim-visibile { animation-name: emme-a-zoom-out; }
+[data-emme-anim="rotate-in"].emme-anim-visibile { animation-name: emme-a-rotate-in; }
+[data-emme-anim="rotate-in-left"].emme-anim-visibile { animation-name: emme-a-rotate-in-left; }
+[data-emme-anim="flip-up"].emme-anim-visibile { animation-name: emme-a-flip-up; }
+[data-emme-anim="flip-left"].emme-anim-visibile { animation-name: emme-a-flip-left; }
+[data-emme-anim="tilt-in"].emme-anim-visibile { animation-name: emme-a-tilt-in; }
+[data-emme-anim="fade-up-blur"].emme-anim-visibile { animation-name: emme-a-fade-up-blur; }
+[data-emme-anim="wipe-left"].emme-anim-visibile { animation-name: emme-a-wipe-left; }
+[data-emme-anim="wipe-right"].emme-anim-visibile { animation-name: emme-a-wipe-right; }
+
+/*
+ * DA QUANTO LONTANO ARRIVA
+ *
+ * La distanza e' una variabile e non un numero scritto, perche' due rem
+ * stanno bene a un titolo e sono niente per una scheda alta ottocento pixel.
+ * Si puo' dare in qualunque misura CSS, e una **percentuale** si conta
+ * sull'altezza del blocco stesso: `15%` fa arrivare una scheda alta 750 px da
+ * 112 px piu' in basso e una alta 300 da 45, cioe' in proporzione.
+ *
+ * Il valore predefinito resta 2rem: le pagine gia' fatte non cambiano.
+ *
+ * Misurato il 10/11/2026 su un sito vero, dove le schede di un elenco
+ * arrivano esattamente da 112,3, 115,3 e 124,2 px - cioe' il 15% di 749, 769
+ * e 828. Era una percentuale, non un numero.
+ */
+@keyframes emme-a-fade { from { opacity: 0; } }
+@keyframes emme-a-fade-up { from { opacity: 0; transform: translateY(var(--emme-anim-distanza, 2rem)); } }
+@keyframes emme-a-fade-down { from { opacity: 0; transform: translateY(calc(-1 * var(--emme-anim-distanza, 2rem))); } }
+@keyframes emme-a-fade-left { from { opacity: 0; transform: translateX(var(--emme-anim-distanza, 2rem)); } }
+@keyframes emme-a-fade-right { from { opacity: 0; transform: translateX(calc(-1 * var(--emme-anim-distanza, 2rem))); } }
+@keyframes emme-a-slide-up { from { transform: translateY(var(--emme-anim-distanza, 2rem)); } }
+@keyframes emme-a-slide-down { from { transform: translateY(calc(-1 * var(--emme-anim-distanza, 2rem))); } }
+@keyframes emme-a-slide-left { from { transform: translateX(var(--emme-anim-distanza, 2rem)); } }
+@keyframes emme-a-slide-right { from { transform: translateX(calc(-1 * var(--emme-anim-distanza, 2rem))); } }
+
+/*
+ * LA DISSOLVENZA SFOCATA
+ *
+ * Come la dissolvenza dal basso, ma il blocco arriva anche fuori fuoco e si
+ * mette a fuoco strada facendo. Costa piu' delle altre al browser - una
+ * sfocatura si ridisegna a ogni fotogramma - quindi sta bene su un titolo e
+ * male su dieci schede insieme.
+ */
+@keyframes emme-a-fade-up-blur {
+	from { opacity: 0; transform: translateY(var(--emme-anim-distanza, 2rem)); filter: blur(10px); }
+}
+
+/*
+ * I DUE SCOPRIMENTI
+ *
+ * Il blocco non si muove e non sfuma: viene scoperto da un lato all'altro,
+ * come una tenda che si apre, e intanto scivola di poco nella stessa
+ * direzione. E' l'effetto che sta bene alle fotografie, perche' la fotografia
+ * resta sempre a fuoco e piena: quello che cambia e' quanta se ne vede.
+ *
+ * «Si scopre da destra» vuol dire che il primo pezzo che appare e' quello di
+ * destra, e lo scoprimento cammina verso sinistra.
+ *
+ * Partono gia' visibili come gli scorrimenti: la dissolvenza qui non c'e'.
+ */
+/*
+ * QUI L'ARRIVO VA SCRITTO, e non e' una svista rispetto a tutti gli altri.
+ *
+ * Gli altri fotogrammi dichiarano solo la partenza, e l'arrivo e' lo stato
+ * normale del blocco. Con `clip-path` non si puo': lo stato normale e'
+ * `none`, e `inset(...)` verso `none` **non si interpola**. Quando due valori
+ * non si sanno interpolare il browser non sfuma: tiene il primo fino a meta'
+ * tempo e poi salta al secondo.
+ *
+ * Misurato il 10/11/2026 mettendo in pausa l'animazione e leggendola a mano a
+ * 0, 100, 200, 400, 600 e 799 ms: lo scorrimento scendeva liscio da 30 px a
+ * zero, mentre il ritaglio restava `inset(0 0 0 100%)` fino a 400 ms e poi
+ * diventava `none` di colpo. Risultato: la fotografia stava nascosta mezzo
+ * secondo e poi compariva tutta insieme. Manuel se n'e' accorto subito:
+ * «le foto appaiono come se si srotolassero» - sul suo sito - e da noi no.
+ *
+ * Scrivendo `to { clip-path: inset(0) }` i due valori sono della stessa
+ * forma e si interpolano. Il riempimento resta `backwards`, quindi a
+ * animazione finita il blocco torna alle sue regole e il ritaglio sparisce:
+ * `inset(0)` e nessun ritaglio si vedono uguali, quindi non c'e' nessun
+ * salto alla fine.
+ */
+@keyframes emme-a-wipe-left {
+	from { clip-path: inset(0 0 0 100%); transform: translateX(var(--emme-anim-distanza, 30px)); }
+	to { clip-path: inset(0); transform: translateX(0); }
+}
+
+@keyframes emme-a-wipe-right {
+	from { clip-path: inset(0 100% 0 0); transform: translateX(calc(-1 * var(--emme-anim-distanza, 30px))); }
+	to { clip-path: inset(0); transform: translateX(0); }
+}
+@keyframes emme-a-zoom-in { from { opacity: 0; transform: scale(0.92); } }
+@keyframes emme-a-zoom-out { from { opacity: 0; transform: scale(1.08); } }
+
+/*
+ * Rotazioni e tridimensionali.
+ *
+ * La prospettiva sta dentro il transform, non su un elemento genitore: cosi'
+ * ogni blocco porta la sua e non serve preparare niente attorno. Ottocento
+ * pixel e' una prospettiva ampia, che inclina senza deformare; piu' corta
+ * darebbe l'effetto grandangolo.
+ *
+ * backface-visibility non serve: i blocchi non girano oltre i novanta gradi,
+ * quindi il retro non si vede mai.
+ *
+ * Il verso conta, e si legge cosi': i fotogrammi dichiarano solo la PARTENZA,
+ * quindi il movimento va dal valore scritto qui a zero. rotate(-6deg) vuol
+ * dire che parte storta in senso antiorario e si raddrizza girando in senso
+ * ORARIO. Scrivere il contrario nel nome dell'animazione e' esattamente
+ * l'errore trovato l'08/11/2026.
+ */
+@keyframes emme-a-rotate-in { from { opacity: 0; transform: rotate(-6deg) scale(0.96); } }
+@keyframes emme-a-rotate-in-left { from { opacity: 0; transform: rotate(6deg) scale(0.96); } }
+
+/*
+ * PERCHE' IL transform-origin STA DENTRO I FOTOGRAMMI
+ *
+ * Prima stava in una regola a parte, su .emme-anim-visibile. Ma quella classe
+ * resta attaccata al blocco per sempre, anche a animazione finita: il perno
+ * spostato restava li' e se lo prendeva il passaggio del mouse, che quindi
+ * ingrandiva il blocco tirandolo verso il bordo invece che dal centro.
+ * Manuel l'ha visto sul "ribaltamento di lato" e l'ha chiamato "un effetto
+ * asimmetrico strano": era quello.
+ *
+ * Dentro i fotogrammi, con riempimento backwards, il perno vale solo mentre
+ * l'animazione gira. Misurato: transform-origin passa da 100px 60px a
+ * 0px 60px durante, e torna a 100px 60px alla fine. Va dichiarato in TUTTI E
+ * DUE i fotogrammi, altrimenti il perno stesso si anima scivolando al centro.
+ */
+@keyframes emme-a-flip-up {
+	from { opacity: 0; transform-origin: center bottom; transform: perspective(800px) rotateX(-75deg); }
+	to { transform-origin: center bottom; }
+}
+
+@keyframes emme-a-flip-left {
+	from { opacity: 0; transform-origin: left center; transform: perspective(800px) rotateY(-75deg); }
+	to { transform-origin: left center; }
+}
+/*
+ * "Arriva inclinata" ruota su DUE assi, e non e' un vezzo.
+ *
+ * La prima versione era perspective(800px) rotateX(18deg) translateZ(-60px),
+ * e Manuel ha detto che sembrava uno zoom normale. Aveva ragione, e si misura:
+ * proiettando i quattro angoli, il lato alto e quello basso differivano del
+ * 7%, contro il 22% di un ribaltamento vero. Sotto il dieci per cento l'occhio
+ * legge una scalatura, non un'inclinazione. E il translateZ faceva proprio
+ * quello: rimpiccioliva in modo uniforme, cioe' uno zoom.
+ *
+ * Questa gira su due assi insieme: 10% di distorsione in orizzontale e 22% in
+ * verticale. Nessuno dei due ribaltamenti fa questo — flip-up distorce solo in
+ * orizzontale, flip-left solo in verticale — quindi si riconosce da sola. E
+ * niente translateZ: la rimpicciolita la fa la rotazione, non un allontanamento.
+ *
+ * Attenzione a quelle percentuali: valgono per le schede della pagina di prova.
+ * La deformazione dipende da quanto e' grande il blocco rispetto alla
+ * prospettiva, quindi su un riquadro piu' piccolo scendono (su 200x120 sono
+ * 6,5% e 11,4%). Quello che NON cambia con la misura, ed e' il vero segno di
+ * riconoscimento, e' che qui gli assi che girano sono due.
+ */
+@keyframes emme-a-tilt-in { from { opacity: 0; transform: perspective(500px) rotateX(16deg) rotateY(-20deg); } }
+
+/*
+ * Chi ha chiesto al sistema operativo di ridurre le animazioni non ne vede
+ * nessuna: il blocco e' subito al suo posto. Non e' un vezzo, e' accessibilita':
+ * per alcune persone il movimento sullo schermo provoca nausea e vertigini.
+ */
+@media (prefers-reduced-motion: reduce) {
+	.emme-anim-attive [data-emme-anim] {
+		opacity: 1 !important;
+		will-change: auto;
+	}
+
+	[data-emme-anim].emme-anim-visibile {
+		animation: none !important;
+	}
+}

@@ -1,0 +1,9 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Un contatore appena inserito e' alto quanto una riga: senza un minimo,
+// cliccarlo per selezionarlo diventa un esercizio di mira.
+.wp-block-emme-contatore {
+	min-height: 1.2em;
+}

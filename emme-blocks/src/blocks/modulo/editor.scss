@@ -1,0 +1,10 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Il campo esca nell'editor non c'e': lo scrive render.php, e qui non
+// servirebbe a niente. Resta il modulo, che si compone come un contenitore
+// qualunque.
+.wp-block-emme-modulo .emme-modulo__modulo {
+	display: block;
+}

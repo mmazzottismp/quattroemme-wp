@@ -1,0 +1,158 @@
+/*
+ * Un campo del modulo, sul sito e nell'editor.
+ *
+ * Qui dentro c'e' solo l'impalcatura: come stanno l'etichetta, il comando,
+ * la spiegazione e l'errore uno sotto l'altro. Colori, bordi, caratteri e
+ * spaziature arrivano da due parti — il tema, con le sue variabili, e i
+ * pannelli quattroemme, che vengono stampati dopo e quindi vincono.
+ *
+ * Le misure sono scritte come variabili perche' chi tiene il sito possa
+ * cambiarle in un punto solo, dal theme.json di un cliente, senza riscrivere
+ * nessuna regola.
+ */
+
+.emme-campo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--emme-campo-stacco, 0.4em);
+	margin-block-end: var(--emme-campo-spazio, 1.2rem);
+	text-align: start;
+}
+
+/*
+ * L'interlinea NON si fissa: si eredita da quella del testo attorno.
+ *
+ * Misurata sul sito che stiamo ricostruendo, l'etichetta e' 15 px con
+ * interlinea 24,75 e il campo 16 px con 26,4: tutti e due 1,65, cioe'
+ * esattamente l'interlinea del testo del modulo. Fissandola a 1,3
+ * l'etichetta veniva cinque pixel piu' bassa, e su quattro campi erano venti
+ * pixel di differenza sull'altezza del modulo.
+ */
+.emme-campo__etichetta {
+	display: block;
+	font-size: var(--emme-campo-etichetta-dim, inherit);
+	font-weight: var(--emme-campo-peso, 600);
+}
+
+// L'asterisco dell'obbligatorio: si vede, ma non grida. Chi usa un lettore di
+// schermo non lo sente, perche' e' aria-hidden: li' a dirlo e' l'attributo
+// required del campo, che e' il modo giusto.
+.emme-campo__stella {
+	margin-inline-start: 0.25em;
+	color: var(--emme-campo-stella, currentColor);
+}
+
+.emme-campo__aiuto {
+	margin: 0;
+	font-size: var(--emme-campo-aiuto-dim, 0.875em);
+	opacity: 0.75;
+	line-height: 1.4;
+}
+
+.emme-campo__comando {
+	width: 100%;
+	box-sizing: border-box;
+	padding: var(--emme-campo-dentro, 0.7em 0.9em);
+
+	/*
+	 * Il bordo in tre pezzi, non nella forma breve: la LARGHEZZA e' una
+	 * variabile a se' perche' e' quella che decide la forma del campo. Con
+	 * «1px» e' un riquadro, con «0 0 1px» e' una riga sotto al testo, che e'
+	 * la forma dei moduli che non vogliono sembrare moduli. La sceglie il
+	 * pannello del modulo, una volta per tutti i campi.
+	 */
+	border-style: solid;
+	border-width: var(--emme-campo-bordo-misure, 1px);
+	border-radius: var(--emme-campo-raggio, 4px);
+	background: var(--emme-campo-sfondo, transparent);
+	color: inherit;
+	font: inherit;
+
+	/*
+	 * Il testo dentro al campo puo' essere diverso da quello attorno: sui
+	 * moduli ben fatti l'etichetta e' piccola e quello che si scrive e' un
+	 * po' piu' grande, perche' quello e' il testo che conta.
+	 *
+	 * E l'altezza minima: un campo alto quanto la sua riga si clicca male,
+	 * soprattutto con un dito.
+	 */
+	font-size: var(--emme-campo-dim, inherit);
+	font-weight: var(--emme-campo-peso-testo, inherit);
+	min-height: var(--emme-campo-altezza, auto);
+
+	// Il colore del bordo a riposo e' il testo scolorito: un bordo nero pieno
+	// attorno a ogni casella fa sembrare il modulo un modulo fiscale.
+	border-color: var(--emme-campo-bordo-colore, color-mix(in srgb, currentColor 35%, transparent));
+}
+
+// L'altezza di un messaggio la decide il numero di righe, che e' un campo
+// del pannello: qui si dice solo che si puo' allungare con il mouse.
+.emme-campo__comando--testo {
+	resize: vertical;
+}
+
+// Il fuoco si deve vedere: e' l'unica cosa che dice dove si sta scrivendo a
+// chi gira il modulo con il tabulatore.
+.emme-campo__comando:focus-visible,
+.emme-campo__scelta:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.emme-campo__scelte {
+	display: flex;
+	flex-direction: column;
+	gap: var(--emme-campo-stacco, 0.4em);
+}
+
+.emme-campo__voce {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6em;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+// La casella non si schiaccia quando il testo accanto va a capo, e sta
+// allineata con la prima riga e non con il centro del paragrafo.
+.emme-campo__scelta {
+	flex: 0 0 auto;
+	margin-block-start: 0.2em;
+}
+
+.emme-campo__gruppo {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--emme-campo-stacco, 0.4em);
+}
+
+/*
+ * IL COLORE DI UN ERRORE, con due ripieghi in fila.
+ *
+ * Prima il tema, che puo' dichiarare `settings.custom.colore.errore` e
+ * decidere per tutto il sito; poi un rosso che si legge su carta chiara.
+ * Il ripiego di prima era `currentColor`, e su un modulo tutto verde faceva
+ * diventare l'errore verde: qualcosa cambiava, ma non si capiva cosa.
+ */
+.emme-campo__errore {
+	margin: 0;
+	font-size: var(--emme-campo-aiuto-dim, 0.875em);
+	font-weight: 600;
+	color: var(--emme-campo-errore, var(--wp--custom--colore--errore, #b42318));
+}
+
+/*
+ * Un campo segnalato cambia il colore del bordo, e basta: la larghezza resta
+ * quella della forma scelta, se no un modulo a righe si riempirebbe di
+ * riquadri appena qualcosa non va.
+ *
+ * Il colore non e' l'unico segnale, e non potrebbe esserlo: sotto al campo
+ * c'e' il messaggio in grassetto, che viene anche letto appena compare, e il
+ * campo dichiara di essere sbagliato con aria-invalid.
+ */
+.emme-campo--sbagliato .emme-campo__comando {
+	border-color: var(--emme-campo-errore, var(--wp--custom--colore--errore, #b42318));
+}

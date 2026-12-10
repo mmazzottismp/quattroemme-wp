@@ -1,0 +1,166 @@
+/*
+ * La lightbox: l'immagine che si apre grande sopra la pagina.
+ *
+ * Il riquadro e' un <dialog> vero del browser, non un div travestito. Questo
+ * regala tre cose che altrimenti andrebbero scritte a mano e quasi sempre
+ * vengono scritte male: il fuoco della tastiera resta chiuso dentro, Esc
+ * chiude, e il resto della pagina viene nascosto ai lettori di schermo.
+ *
+ * Questo foglio viene scritto in pagina solo se c'e' almeno un'immagine
+ * ingrandibile, come succede per le animazioni.
+ */
+
+/*
+ * I colori della lightbox, in un posto solo.
+ *
+ * Segnalato da Hallmark l'08/11/2026: erano scritti a mano in cinque punti,
+ * e il progetto ha un principio — una sola fonte per il design — che qui non
+ * era rispettato.
+ *
+ * Restano scuri e neutri di proposito, e NON seguono la palette del tema:
+ * questo riquadro sta sopra una fotografia qualunque, e un velo che prende il
+ * colore del tema tingerebbe la foto. Un tema chiaro renderebbe il velo
+ * chiaro, e la foto non si vedrebbe piu'. Sono pero' variabili, quindi un
+ * cliente puo' cambiarle dal suo theme.json senza toccare questo file.
+ */
+:root {
+	--emme-lightbox-velo: rgba(0, 0, 0, 0.82);
+	--emme-lightbox-comandi: rgba(0, 0, 0, 0.55);
+	--emme-lightbox-comandi-attivi: rgba(0, 0, 0, 0.85);
+	--emme-lightbox-testo: #f7f6f4;
+}
+
+/* Il pulsante che avvolge l'immagine: deve sembrare l'immagine, non un pulsante. */
+.emme-lightbox {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: zoom-in;
+	font: inherit;
+	color: inherit;
+	max-width: 100%;
+}
+
+.emme-lightbox:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.emme-lightbox-finestra {
+	/* Il riquadro si stringe attorno alla foto invece di prendersi tutto lo
+	   schermo. Misurato con una foto verticale: con una larghezza fissa il
+	   riquadro veniva 960px per una foto di 393, e i comandi finivano a 284px
+	   dalla foto, come sospesi nel vuoto. Con fit-content stanno attaccati. */
+	width: fit-content;
+	max-width: 92vw;
+	max-height: 92vh;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	overflow: visible;
+}
+
+.emme-lightbox-finestra::backdrop {
+	background: var(--emme-lightbox-velo);
+}
+
+.emme-lightbox-finestra img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	max-height: 80vh;
+	margin: 0 auto;
+	border-radius: 4px;
+}
+
+.emme-lightbox-didascalia {
+	margin: 12px 0 0;
+	color: var(--emme-lightbox-testo);
+	font-size: 0.9rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
+.emme-lightbox-didascalia:empty {
+	display: none;
+}
+
+/* I comandi. Tondi e scuri, cosi' si vedono su qualunque foto. */
+.emme-lightbox-finestra button {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--emme-lightbox-comandi);
+	color: var(--emme-lightbox-testo);
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.emme-lightbox-finestra button:hover,
+.emme-lightbox-finestra button:focus-visible {
+	background: var(--emme-lightbox-comandi-attivi);
+}
+
+/* Premuto: il comando deve rispondere al dito, non solo al passaggio del
+   mouse. Su un telefono il passaggio del mouse non esiste, quindi senza
+   questo il pulsante non da' nessun segno di essere stato toccato. */
+.emme-lightbox-finestra button:active {
+	transform: scale(0.92);
+}
+
+.emme-lightbox-prec:active,
+.emme-lightbox-succ:active {
+	transform: translateY(-50%) scale(0.92);
+}
+
+.emme-lightbox-chiudi {
+	top: 8px;
+	right: 8px;
+}
+
+.emme-lightbox-prec {
+	top: 50%;
+	left: -56px;
+	transform: translateY(-50%);
+}
+
+.emme-lightbox-succ {
+	top: 50%;
+	right: -56px;
+	transform: translateY(-50%);
+}
+
+/* Su uno schermo stretto non c'e' posto ai lati: i comandi vanno sopra la foto. */
+@media (max-width: 767px) {
+	.emme-lightbox-prec {
+		left: 8px;
+	}
+
+	.emme-lightbox-succ {
+		right: 8px;
+	}
+
+}
+
+/* Chi ha chiesto meno animazioni non vede la comparsa. */
+@media (prefers-reduced-motion: no-preference) {
+	.emme-lightbox-finestra[open] {
+		animation: emme-lightbox-entra 200ms ease;
+	}
+}
+
+@keyframes emme-lightbox-entra {
+	from {
+		opacity: 0;
+		transform: scale(0.97);
+	}
+}

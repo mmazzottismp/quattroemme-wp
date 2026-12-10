@@ -1,0 +1,16 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Il segnaposto deve farsi leggere senza sembrare il titolo vero: il testo
+// del titolo ha gia' la sua forma, il segnaposto e' un'indicazione.
+.wp-block-emme-heading.emme-titolo[data-rich-text-placeholder]::after {
+	opacity: 0.45;
+}
+
+// Un titolo sottolineato, nell'editor, deve restare cliccabile per tutta la
+// sua riga: con `display: inline-block` il clic a destra del testo cadrebbe
+// fuori dal blocco e selezionerebbe quello dopo.
+.wp-block-emme-heading.emme-titolo--sottolineato {
+	min-width: 1em;
+}

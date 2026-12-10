@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MBusiness",
+	"slug": "colori-consulenza",
+	"description": "Inchiostro blu-nero, grigi freddi e un blu profondo.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#1b2430",
+					"name": "Text"
+				},
+				{
+					"slug": "primary",
+					"color": "#2a4a6b",
+					"name": "Primary"
+				},
+				{
+					"slug": "accent",
+					"color": "#0f766e",
+					"name": "Accent"
+				},
+				{
+					"slug": "base-2",
+					"color": "#eef1f4",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#5b6675",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "secondary",
+					"color": "#17304a",
+					"name": "Secondary"
+				}
+			]
+		}
+	}
+}

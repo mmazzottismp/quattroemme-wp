@@ -1,0 +1,29 @@
+/*
+ * La riga dentro l'editor.
+ *
+ * Qui non c'e' nessun `<details>`: si disegna un riquadro con la domanda
+ * sopra e la risposta sotto, tutte e due sempre visibili. Il foglio della
+ * fisarmonica da' gia' i bordi.
+ */
+
+.wp-block-emme-fisarmonica-voce .emme-fis__testa-editor {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	padding: 1.1em 0 0.6em;
+	font-weight: 600;
+}
+
+.wp-block-emme-fisarmonica-voce .emme-fis__titolo-editor {
+	flex: 1 1 auto;
+}
+
+// Il segno nell'editor e' fermo e scolorito: dice che li' ci sara' un segno,
+// senza far credere che si possa cliccare.
+.wp-block-emme-fisarmonica-voce .emme-fis__segno-editor {
+	flex: 0 0 auto;
+	opacity: 0.4;
+	font-size: 1.2em;
+	line-height: 1;
+}

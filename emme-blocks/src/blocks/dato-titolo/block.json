@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-titolo",
+	"version": "0.41.3",
+	"title": "quattroemme Title taken from the post",
+	"category": "quattroemme",
+	"icon": "admin-post",
+	"description": "You cannot type into this one: the text is the title of the article being drawn, and it changes on its own. Inside a list it changes at every turn; in the single post template it is the article being read. To change the words, edit the article. It carries the six looks the theme declares, like any quattroemme heading.",
+	"keywords": [ "4m", "post", "title", "loop", "archive", "automatic" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"aspetto": { "type": "string", "default": "sezione" },
+		"livello": { "type": "string", "default": "h3" },
+		"peso": { "type": "string", "default": "" },
+		"allineamento": { "type": "string", "default": "" },
+		"collegato": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

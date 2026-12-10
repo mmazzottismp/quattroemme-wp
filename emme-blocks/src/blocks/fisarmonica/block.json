@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/fisarmonica",
+	"version": "0.41.3",
+	"title": "quattroemme Accordion",
+	"category": "quattroemme",
+	"icon": "menu",
+	"description": "Questions that open and close. It is built on the browser's own disclosure element, so it works with no JavaScript at all and the keyboard handles it by itself. The group decides the look of all the rows and whether only one can stay open.",
+	"keywords": [ "4m", "accordion", "faq", "toggle", "collapse", "questions" ],
+	"textdomain": "emme-blocks",
+	"providesContext": {
+		"emme/fisarmonica": "emmeId",
+		"emme/fisarmonicaUno": "uno",
+		"emme/fisarmonicaSegno": "segno"
+	},
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"uno": { "type": "boolean", "default": true },
+		"segno": { "type": "string", "default": "piu" },
+		"segnoASinistra": { "type": "boolean", "default": false },
+		"tempo": { "type": "number", "default": 250 }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"align": [ "wide", "full" ],
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

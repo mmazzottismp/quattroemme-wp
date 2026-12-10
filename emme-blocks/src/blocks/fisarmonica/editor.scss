@@ -1,0 +1,10 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Nell'editor le righe stanno tutte aperte: una riga chiusa non si puo'
+// scrivere. Il `<details>` qui non c'e' proprio - si disegnano dei riquadri
+// normali - quindi non c'e' niente da forzare ad aprirsi.
+.wp-block-emme-fisarmonica.emme-fis-editor {
+	min-height: 2em;
+}

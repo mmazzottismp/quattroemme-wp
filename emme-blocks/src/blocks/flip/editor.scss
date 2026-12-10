@@ -1,0 +1,77 @@
+/*
+ * La scheda a due facce dentro l'editor.
+ *
+ * Nell'editor il giro e' SPENTO: mentre si compone il retro, una scheda che
+ * si rigira al passaggio del mouse sarebbe inutilizzabile. Si sceglie quale
+ * faccia guardare con i due pulsanti della barra, e la si mostra ferma.
+ *
+ * Spento vuol dire proprio spento: si annullano la prospettiva e il mezzo
+ * giro. Se restassero, la faccia di dietro resterebbe specchiata e il testo
+ * si leggerebbe al contrario.
+ */
+
+.emme-flip-editor {
+	perspective: none;
+
+	.emme-flip-perno {
+		transform: none !important;
+		transform-style: flat;
+	}
+
+	// Le due facce restano una sopra l'altra nella stessa cella, ma dritte:
+	// si nasconde quella che non si sta guardando.
+	.emme-flip-perno > :nth-child(1),
+	.emme-flip-perno > :nth-child(2) {
+		backface-visibility: visible;
+		transform: none !important;
+	}
+
+	.emme-flip-perno > :nth-child(2) {
+		visibility: hidden;
+	}
+
+	&.emme-flip-editor--retro {
+		.emme-flip-perno > :nth-child(1) {
+			visibility: hidden;
+		}
+
+		.emme-flip-perno > :nth-child(2) {
+			visibility: visible;
+		}
+	}
+}
+
+/*
+ * La dissolvenza, nell'editor (09/11/2026).
+ *
+ * Le regole del sito mettono la faccia di dietro a opacita' zero. Qui serve
+ * annullarle, altrimenti scegliendo "Retro" dalla barra si vedrebbe un
+ * riquadro vuoto: la visibilita' tornerebbe, l'opacita' no. Si annulla anche
+ * la transizione, perche' nell'editor si passa da una faccia all'altra con un
+ * pulsante e una dissolvenza di mezzo secondo e' solo un'attesa.
+ */
+.emme-flip-editor.emme-flip--dissolvenza {
+	.emme-flip-perno > :nth-child(1),
+	.emme-flip-perno > :nth-child(2) {
+		transition: none !important;
+	}
+
+	.emme-flip-perno > :nth-child(1) {
+		opacity: 1;
+	}
+
+	.emme-flip-perno > :nth-child(2) {
+		opacity: 0;
+	}
+
+	&.emme-flip-editor--retro {
+		.emme-flip-perno > :nth-child(1) {
+			opacity: 0;
+		}
+
+		.emme-flip-perno > :nth-child(2) {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+}

@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/modulo",
+	"version": "0.41.3",
+	"title": "quattroemme Contact form",
+	"category": "quattroemme",
+	"icon": "feedback",
+	"description": "A form made of blocks: the fields are added, removed and moved like any other block, and they can be laid out in columns with a quattroemme container. Messages are saved in the site and sent by email. It works without JavaScript and calls no outside server.",
+	"keywords": [
+		"4m",
+		"form",
+		"contact",
+		"email",
+		"message",
+		"enquiry"
+	],
+	"textdomain": "emme-blocks",
+	"providesContext": {
+		"emme/modulo": "emmeId"
+	},
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"destinatario": {
+			"type": "string",
+			"default": ""
+		},
+		"oggetto": {
+			"type": "string",
+			"default": ""
+		},
+		"messaggioOk": {
+			"type": "string",
+			"default": ""
+		},
+		"ricevuta": {
+			"type": "string",
+			"default": ""
+		},
+		"salva": {
+			"type": "boolean",
+			"default": true
+		},
+		"conservazione": {
+			"type": "number",
+			"default": 0
+		},
+		"bloccaInvio": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

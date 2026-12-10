@@ -1,0 +1,188 @@
+# Traduzione italiana di quattroemme Theme.
+# Prodotto da strumenti/traduzioni.mjs: la fonte e languages/it_IT.json.
+msgid ""
+msgstr ""
+"domain: emme-theme\n"
+"language: it_IT\n"
+"plural-forms: nplurals=2; plural=(n != 1);\n"
+"x-generator: strumenti/traduzioni.mjs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Accento"
+
+msgctxt "Color name"
+msgid "Alternate background"
+msgstr "Sfondo alternativo"
+
+msgctxt "Color name"
+msgid "Background"
+msgstr "Sfondo"
+
+msgctxt "Color name"
+msgid "Coral"
+msgstr "Corallo"
+
+msgctxt "Color name"
+msgid "Dark accent"
+msgstr "Accento scuro"
+
+msgctxt "Color name"
+msgid "Dark green"
+msgstr "Verde scuro"
+
+msgctxt "Color name"
+msgid "Deep green"
+msgstr "Verde profondo"
+
+msgctxt "Color name"
+msgid "Leaf green"
+msgstr "Verde foglia"
+
+msgctxt "Color name"
+msgid "Light sage"
+msgstr "Salvia chiaro"
+
+msgctxt "Color name"
+msgid "Olive"
+msgstr "Oliva"
+
+msgctxt "Color name"
+msgid "Olive accent"
+msgstr "Accento oliva"
+
+msgctxt "Color name"
+msgid "Paper"
+msgstr "Carta"
+
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Primario"
+
+msgctxt "Color name"
+msgid "Sage"
+msgstr "Salvia"
+
+msgctxt "Color name"
+msgid "Second accent"
+msgstr "Secondo accento"
+
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Secondario"
+
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr "Testo secondario"
+
+msgctxt "Color name"
+msgid "Text"
+msgstr "Testo"
+
+msgctxt "Color name"
+msgid "Third accent"
+msgstr "Terzo accento"
+
+msgctxt "Color name"
+msgid "Third background"
+msgstr "Terzo sfondo"
+
+msgctxt "Custom template name"
+msgid "Full page, no title"
+msgstr "Pagina intera, senza titolo"
+
+msgctxt "Font family name"
+msgid "Headings"
+msgstr "Titoli"
+
+msgctxt "Font family name"
+msgid "Text"
+msgstr "Testo"
+
+msgctxt "Font size name"
+msgid "Heading"
+msgstr "Titolo"
+
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "Font size name"
+msgid "Large heading"
+msgstr "Titolo grande"
+
+msgctxt "Font size name"
+msgid "Normal"
+msgstr "Normale"
+
+msgctxt "Font size name"
+msgid "Opening"
+msgstr "Apertura"
+
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Piccolo"
+
+msgctxt "Font size name"
+msgid "Very large"
+msgstr "Molto grande"
+
+msgctxt "Shadow name"
+msgid "Light"
+msgstr "Leggera"
+
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr "Media"
+
+msgctxt "Shadow name"
+msgid "Raised"
+msgstr "Sollevata"
+
+msgctxt "Shadow name"
+msgid "Strong"
+msgstr "Marcata"
+
+msgctxt "Space size name"
+msgid "1 - smallest"
+msgstr "1 - minima"
+
+msgctxt "Space size name"
+msgid "2 - small"
+msgstr "2 - piccola"
+
+msgctxt "Space size name"
+msgid "3 - normal"
+msgstr "3 - normale"
+
+msgctxt "Space size name"
+msgid "4 - medium"
+msgstr "4 - media"
+
+msgctxt "Space size name"
+msgid "5 - wide"
+msgstr "5 - ampia"
+
+msgctxt "Space size name"
+msgid "6 - section"
+msgstr "6 - sezione"
+
+msgctxt "Space size name"
+msgid "7 - wide section"
+msgstr "7 - sezione ampia"
+
+msgctxt "Space size name"
+msgid "8 - largest"
+msgstr "8 - massima"
+
+msgid "The downloaded package has a size we do not expect, so it was not installed."
+msgstr "Il pacchetto scaricato ha una dimensione che non ci aspettiamo, quindi non è stato installato."
+
+msgid "The signature of this quattroemme package does not match, so it was not installed. Either the file arrived damaged, or it is not the one we published."
+msgstr "La firma di questo pacchetto quattroemme non corrisponde, quindi non è stato installato. O il file è arrivato rovinato, o non è quello che abbiamo pubblicato noi."
+
+msgid "This quattroemme package has no signature, so it was not installed. A package without a signature cannot be told apart from one put there by somebody else."
+msgstr "Questo pacchetto quattroemme non ha nessuna firma, quindi non è stato installato: un pacchetto senza firma non si distingue da uno messo lì da qualcun altro."

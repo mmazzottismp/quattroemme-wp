@@ -1,0 +1,64 @@
+/*
+ * Il velo colorato sopra lo sfondo: le regole che non cambiano da un blocco
+ * all'altro.
+ *
+ * Il velo e' un rettangolo di colore steso **fra lo sfondo e il contenuto**.
+ * Serve a una cosa sola: far leggere del testo sopra a una fotografia o sopra
+ * a uno sfondo che si muove. Colore e trasparenza li scrive il generatore
+ * sullo `::before` del blocco; qui c'e' solo l'impalcatura che lo tiene in
+ * posizione, ed e' quella che senza questo file manca.
+ *
+ * Come la parte dello sfondo animato, questo file e' una **parte condivisa**:
+ * lo tira dentro con `@use` ogni blocco che sa stendere il velo, e la sua CSS
+ * finisce nel foglio di quel blocco - anche quello che carica l'editor, dove
+ * il velo si deve vedere com'e'.
+ *
+ * Fino al 12/11/2026 queste regole stavano dentro al foglio del contenitore,
+ * e infatti il contenitore era l'unico blocco in cui il velo si vedesse,
+ * mentre il pannello lo offriva ovunque ci fosse una fotografia di sfondo.
+ */
+
+.emme-has-overlay {
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		border-radius: inherit;
+	}
+
+	// Tutti i figli tranne la tela dello sfondo animato: quella deve restare
+	// assoluta e dietro. Senza l'eccezione, questa riga le dava position
+	// relative e la faceva rientrare nel flusso, dove occupava il posto di un
+	// paragrafo invece di stare dietro al contenuto. Misurato l'08/11/2026:
+	// 760x380 dentro una scheda di 840x688, con il testo spinto sotto.
+	> *:not(.emme-sfondo-animato) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+/*
+ * Sfondo animato e velo insieme: il velo deve stare SOPRA la tela.
+ *
+ * Senza questa regola non succede. Il velo e' uno pseudo-elemento `::before`,
+ * che vale come primo figlio: a parita' di z-index vince chi viene dopo nel
+ * documento, e dopo c'e' la tela. Il velo finirebbe quindi SOTTO lo sfondo
+ * animato e non servirebbe a niente - cioe' proprio nel caso in cui serve di
+ * piu', un testo da far leggere sopra un disegno che si muove.
+ *
+ * Qui i tre piani si dichiarano per esteso: tela 0, velo 1, contenuto 2.
+ */
+.emme-has-sfondo.emme-has-overlay {
+	&::before {
+		z-index: 1;
+	}
+
+	> *:not(.emme-sfondo-animato) {
+		z-index: 2;
+	}
+}

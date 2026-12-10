@@ -1,0 +1,28 @@
+/*
+ * Nell'editor si vede UNA scheda, e la riga sotto dice cosa succedera' sul
+ * sito. Quella riga non e' contenuto: non deve sembrare parte della scheda.
+ */
+
+.emme-elenco--editor {
+	display: block;
+}
+
+.emme-elenco__nota {
+	margin: 0.75em 0 0;
+	padding-top: 0.6em;
+	border-top: 1px dashed currentColor;
+	opacity: 0.55;
+	font-size: 0.85em;
+	font-style: italic;
+}
+
+/*
+ * La riga delle pagine segue quella che dice quante schede usciranno: sono
+ * due frasi dello stesso discorso, e una seconda riga tratteggiata le
+ * separerebbe come se fossero due cose diverse.
+ */
+.emme-elenco__nota--pagine {
+	margin-top: 0.15em;
+	padding-top: 0;
+	border-top: 0;
+}

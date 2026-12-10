@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/schede-voce",
+	"version": "0.41.3",
+	"title": "Tab",
+	"category": "quattroemme",
+	"icon": "index-card",
+	"description": "One tab and the panel behind it. Inside it goes anything: text, images, a form. It only works inside quattroemme Tabs.",
+	"keywords": [ "4m", "tab", "panel" ],
+	"textdomain": "emme-blocks",
+	"parent": [ "emme/schede" ],
+	"usesContext": [ "emme/schede", "emme/schedeAspetto" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"titolo": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php"
+}

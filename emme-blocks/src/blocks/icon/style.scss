@@ -1,0 +1,38 @@
+/*
+ * L'icona, sul sito e nell'editor.
+ *
+ * Qui c'e' solo l'impalcatura. Colore, sfondo, spazio interno e raggio li
+ * scrive il generatore dai pannelli quattroemme: il cerchio colorato dietro
+ * l'icona non e' un comando in piu', sono tre comandi che esistono gia'.
+ */
+
+.emme-icon-wrap {
+	&.emme-icon-wrap--left {
+		text-align: left;
+	}
+
+	&.emme-icon-wrap--center {
+		text-align: center;
+	}
+
+	&.emme-icon-wrap--right {
+		text-align: right;
+	}
+}
+
+// inline-flex, non block: il riquadro si stringe attorno all'icona, cosi' uno
+// sfondo colorato non diventa una fascia larga quanto la colonna.
+.emme-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 0;
+}
+
+// L'icona cresce con il testo a meno che non le si dia una misura sua.
+// flex: 0 0 auto perche' non deve mai schiacciarsi.
+.emme-icon .emme-icona {
+	width: var(--emme-icona-dim, 2em);
+	height: var(--emme-icona-dim, 2em);
+	flex: 0 0 auto;
+}

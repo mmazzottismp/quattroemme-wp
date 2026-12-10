@@ -1,0 +1,6 @@
+# I file di testo vengono salvati con fine riga LF (lo standard dei server Linux)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary

@@ -1,0 +1,80 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/carosello",
+	"version": "0.41.3",
+	"title": "quattroemme Carousel in depth",
+	"category": "quattroemme",
+	"icon": "images-alt2",
+	"description": "Slides in a row through space: the one in the centre is straight and in front, the others step back and turn towards the centre. You turn it by clicking a slide AT THE SIDE, by dragging, with the arrows or with the keyboard; the one in the centre does not react to clicks because that is where the content lives. Every slide is a quattroemme container, so it has all of its panels. Without JavaScript it stays a readable stack.",
+	"keywords": [ "4m", "slideshow", "carousel", "slider", "slides", "3d", "coverflow" ],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"larghezza": {
+			"type": "number",
+			"default": 60
+		},
+		"passo": {
+			"type": "number",
+			"default": 62
+		},
+		"profondita": {
+			"type": "number",
+			"default": 180
+		},
+		"giro": {
+			"type": "number",
+			"default": 25
+		},
+		"visibili": {
+			"type": "number",
+			"default": 2
+		},
+		"durata": {
+			"type": "number",
+			"default": 500
+		},
+		"intervallo": {
+			"type": "number",
+			"default": 5000
+		},
+		"adatta": {
+			"type": "boolean",
+			"default": false
+		},
+		"anello": {
+			"type": "boolean",
+			"default": true
+		},
+		"automatico": {
+			"type": "boolean",
+			"default": false
+		},
+		"etichetta": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

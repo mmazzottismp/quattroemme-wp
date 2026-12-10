@@ -1,0 +1,17 @@
+/*
+ * La data e un pezzo di testo come un altro: l aspetto arriva dai pannelli.
+ */
+
+.emme-dato-data {
+	display: block;
+}
+
+.emme-dato-data > a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.emme-dato-data > a:hover,
+.emme-dato-data > a:focus-visible {
+	text-decoration: underline;
+}

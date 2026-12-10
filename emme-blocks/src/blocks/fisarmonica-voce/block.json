@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/fisarmonica-voce",
+	"version": "0.41.3",
+	"title": "Accordion row",
+	"category": "quattroemme",
+	"icon": "plus-alt2",
+	"description": "One question and its answer. Inside it goes anything: text, images, a form. It only works inside a quattroemme Accordion.",
+	"keywords": [ "4m", "accordion", "row", "question", "answer" ],
+	"textdomain": "emme-blocks",
+	"parent": [ "emme/fisarmonica" ],
+	"usesContext": [ "emme/fisarmonica", "emme/fisarmonicaUno", "emme/fisarmonicaSegno" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"titolo": { "type": "string", "default": "" },
+		"aperta": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php"
+}

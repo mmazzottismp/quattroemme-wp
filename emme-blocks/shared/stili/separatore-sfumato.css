@@ -1,0 +1,40 @@
+/*
+ * Separatore sfumato ai lati.
+ *
+ * La linea che Manuel usa davvero: misurata sui suoi siti, dieci volte, e
+ * sempre la stessa — una riga orizzontale che sfuma ai due capi invece di
+ * tagliarsi di netto.
+ *
+ * Non serviva un blocco nostro: il separatore di WordPress fa gia' tutto il
+ * resto (allineamento, larghezza, spazio sopra e sotto, colore), e quello che
+ * mancava era solo questo aspetto. Un blocco in piu' che duplica uno che
+ * c'e' gia' si paga per sempre in manutenzione.
+ *
+ * currentColor e non un colore fisso: cosi' la linea segue il colore del
+ * testo e cambia insieme alla variante di stile scelta per il sito.
+ */
+.wp-block-separator.is-style-emme-sfumato {
+	height: var(--emme-separatore-spessore, 1px);
+	border: 0;
+	/* Due volte la stessa sfumatura, di proposito. La prima e' il ripiego per
+	   i browser che non conoscono color-mix: prendono quella e hanno una
+	   linea piena, che va benissimo. I browser moderni leggono anche la
+	   seconda e la ammorbidiscono.
+
+	   Senza il ripiego, un browser che non capisce color-mix butterebbe via
+	   tutta la dichiarazione e la linea sparirebbe: meglio una linea un po'
+	   piu' marcata che nessuna linea. */
+	background: linear-gradient(to right, transparent, currentColor 20%, currentColor 80%, transparent);
+	background: linear-gradient(
+		to right,
+		transparent,
+		color-mix(in srgb, currentColor var(--emme-separatore-intensita, 45%), transparent) 20%,
+		color-mix(in srgb, currentColor var(--emme-separatore-intensita, 45%), transparent) 80%,
+		transparent
+	);
+
+	/* Il separatore del core nasce stretto: questo va da bordo a bordo del
+	   contenitore, che e' il modo in cui lo si usa per separare due sezioni. */
+	width: 100%;
+	max-width: none;
+}

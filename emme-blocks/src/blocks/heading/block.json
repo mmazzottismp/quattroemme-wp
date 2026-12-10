@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/heading",
+	"version": "0.41.3",
+	"title": "quattroemme Heading",
+	"category": "quattroemme",
+	"icon": "heading",
+	"description": "A heading where the look and the level are two separate choices. The look comes from six shapes the theme declares, so they stay the same across the whole site; the level is the structure of the document, and it follows what the page needs, not how big the text should be.",
+	"keywords": [ "4m", "heading", "title", "headline", "eyebrow", "subtitle" ],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"testo": { "type": "string", "default": "" },
+		"aspetto": { "type": "string", "default": "sezione" },
+		"livello": { "type": "string", "default": "h2" },
+		"peso": { "type": "string", "default": "" },
+		"corsivo": { "type": "boolean", "default": false },
+		"sottolineato": { "type": "boolean", "default": false },
+		"allineamento": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

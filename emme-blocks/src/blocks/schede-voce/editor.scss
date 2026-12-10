@@ -1,0 +1,11 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ *
+ * Il pulsante di scelta nell'editor non c'e' proprio: non ci sarebbe niente
+ * da scegliere, perche' i pannelli si vedono tutti.
+ */
+.emme-sch-editor .emme-sch__linguetta {
+	font-weight: 600;
+	padding: 0.4em 0;
+	border-bottom: 1px solid #ddd;
+}

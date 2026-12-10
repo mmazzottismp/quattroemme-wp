@@ -1,0 +1,107 @@
+/*
+ * La «i» che apre la spiegazione, e la riga di una misura.
+ *
+ * Due cose piccole che stanno insieme perche' si vedono insieme: la riga
+ * «numero + unita'» e il segno che apre il testo.
+ */
+
+// La «i» non deve pesare: sta accanto all'etichetta e si nota solo se la si
+// cerca. Il colore e' quello del testo scolorito, come gli altri segni
+// secondari dell'ispettore.
+.emme-aiuto {
+	display: inline-flex;
+	vertical-align: middle;
+}
+
+.emme-aiuto__segno.emme-aiuto__segno {
+	min-width: 24px;
+	height: 24px;
+	padding: 0;
+	color: #757575;
+
+	&:hover,
+	&[aria-expanded="true"] {
+		color: #1e1e1e;
+	}
+}
+
+/*
+ * LA LARGHEZZA DEL RIQUADRO, dichiarata sul riquadro e non sul testo.
+ *
+ * Scriverla sul paragrafo non bastava: a stringere era il `Popover`, che di
+ * sua natura si rimpicciolisce per entrare nello spazio disponibile, e
+ * dentro all'ispettore quello spazio e' una colonna da 280 px. Usciva una
+ * parola per riga. Il rimpicciolimento si spegne nel JavaScript
+ * (`resize: false`), e qui si dice quanto dev'essere largo.
+ *
+ * Diciotto parole per riga non si leggono e tre nemmeno: 240 px su un testo
+ * da 12 px stanno intorno alle otto, che e' la misura giusta per una nota.
+ */
+.emme-aiuto__tip .components-popover__content {
+	min-width: 240px;
+	max-width: 280px;
+}
+
+.emme-aiuto__testo {
+	padding: 12px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #1e1e1e;
+
+	// Le spiegazioni sono frasi distinte e si devono vedere distinte: due
+	// frasi attaccate si leggono come una sola e una delle due sembra
+	// sgrammaticata. Succedeva davvero, prima che diventassero paragrafi.
+	p {
+		margin: 0;
+	}
+
+	p + p {
+		margin-top: 8px;
+	}
+}
+
+/*
+ * LA RIGA DI UNA MISURA
+ *
+ * Numero e unita' stanno sulla stessa riga e allineati **in basso**, cioe'
+ * sulla base delle due caselle. Prima la tendina finiva piu' in basso della
+ * casella perche' sotto alla casella c'era la didascalia, che le faceva da
+ * zeppa: si vedeva nello scatto che Manuel ha mandato il 12/11/2026. Tolta la
+ * didascalia e nascosta l'etichetta della tendina, le due basi combaciano.
+ */
+.emme-etichetta,
+.emme-misura__intestazione {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px;
+	margin-bottom: 8px;
+}
+
+.emme-misura__riga {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.emme-misura__numero {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+// La tendina dell'unita' sta stretta: ci stanno dentro due o tre caratteri,
+// e piu' larga ruberebbe spazio al numero, che e' quello che si legge.
+.emme-misura__unita {
+	flex: 0 0 auto;
+	width: 72px;
+}
+
+// I due comandi non devono portarsi dietro il margine che hanno di loro:
+// la riga lo mette una volta sola, in fondo.
+.emme-misura__riga .components-base-control {
+	margin-bottom: 0;
+}
+
+.emme-misura {
+	margin-bottom: 16px;
+}

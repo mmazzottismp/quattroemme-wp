@@ -1,0 +1,16 @@
+/*
+ * Aggiunte visibili solo dentro l'editor.
+ */
+
+// Un'icona non ancora scelta sarebbe un blocco invisibile e impossibile da
+// riprendere: questo segnaposto compare solo finche' manca.
+.wp-block-emme-icon .emme-icon-vuota {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	opacity: 0.6;
+	font-size: 13px;
+}

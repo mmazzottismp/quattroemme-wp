@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-termini",
+	"version": "0.41.3",
+	"title": "quattroemme Post terms",
+	"category": "quattroemme",
+	"icon": "category",
+	"description": "The categories, the tags, or any other grouping of the article being drawn. It is the little pill you see on a card. The pill look comes from the Background, Inner space and Border panels, like on any other block.",
+	"keywords": [ "4m", "post", "terms", "category", "tag", "taxonomy", "loop" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"tassonomia": { "type": "string", "default": "category" },
+		"separatore": { "type": "string", "default": ", " },
+		"quanti": { "type": "number", "default": 0 },
+		"collegati": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,23 @@
+/*
+ * Il gruppo dei pezzi di un'ombra.
+ *
+ * Quattro campi che insieme fanno una cosa sola: se stanno sciolti in mezzo
+ * agli altri non si capisce piu' dove comincia l'ombra e dove finisce. Una
+ * riga verticale a sinistra basta a tenerli insieme senza fare un riquadro,
+ * che in una colonna da 280 px ruberebbe larghezza al contenuto.
+ */
+.emme-ombra {
+	margin-bottom: 16px;
+}
+
+.emme-ombra__pezzi {
+	padding-left: 12px;
+	border-left: 2px solid #e0e0e0;
+
+	// L'ultimo campo non si porta dietro il suo margine: lo spazio sotto al
+	// gruppo lo mette il gruppo, una volta sola.
+	> .components-base-control:last-child,
+	> .emme-misura:last-child {
+		margin-bottom: 0;
+	}
+}

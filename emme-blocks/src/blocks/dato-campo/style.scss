@@ -1,0 +1,13 @@
+/*
+ * Un campo personalizzato non ha un aspetto suo: e un pezzo di testo, e
+ * prende quello che gli si da dai pannelli. Qui c e solo il minimo perche
+ * non si attacchi a quello che ha attorno.
+ */
+
+.emme-dato-campo {
+	display: block;
+}
+
+.emme-dato-campo--in-riga {
+	display: inline;
+}

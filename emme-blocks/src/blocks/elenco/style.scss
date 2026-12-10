@@ -1,0 +1,103 @@
+/*
+ * L'elenco: una lista, non un mucchio di riquadri.
+ *
+ * E una lista vera - `ul` e `li` - perche' lo e': chi usa un lettore di
+ * schermo si sente dire «elenco di sei voci» e sa quanto e lungo prima di
+ * cominciare. I pallini si tolgono, la semantica resta.
+ *
+ * La disposizione - a griglia, in riga, quante colonne - non sta qui: la
+ * scrive il generatore dal pannello Layout, come su qualunque contenitore.
+ */
+
+.emme-elenco {
+	list-style: none;
+	/*
+	 * `margin-block` e non `margin`: di suo un elenco ha margini solo sopra
+	 * e sotto, e il rientro lo fa il `padding`. Azzerando anche i laterali
+	 * si batteva il `margin-inline: auto` con cui un contenitore mette il
+	 * contenuto in mezzo - stesso difetto visto sul titolo il 21/11/2026.
+	 */
+	margin-block: 0;
+	padding: 0;
+}
+
+.emme-elenco__voce {
+	// Senza questo, una voce a griglia dentro a un elenco non si restringe
+	// e la colonna sborda. Stessa ragione del contenitore.
+	min-width: 0;
+}
+
+.emme-elenco__niente {
+	margin: 0;
+}
+
+/*
+ * I NUMERI DELLE PAGINE.
+ *
+ * Sono un fratello della lista, non un figlio: le regole del pannello Layout
+ * stanno sulla lista, e un figlio in piu' sarebbe diventato una casella
+ * della griglia. Vedi la nota in fondo a `render.php`.
+ *
+ * I colori e il carattere arrivano dal tema per eredita': qui si decide solo
+ * la disposizione e lo spazio da toccare. Un elenco impaginato dentro a un
+ * tema diverso dal nostro deve restare leggibile.
+ */
+.emme-elenco__pagine {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25em;
+	margin-block-start: var(--wp--style--block-gap, 1.5rem);
+
+	.page-numbers {
+		// Un bersaglio da toccare col dito: sotto i 44 px si sbaglia voce.
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.5em;
+		border-radius: var(--wp--custom--border-radius, 0.375rem);
+		text-decoration: none;
+		line-height: 1;
+	}
+
+	// La pagina che si sta guardando non e' un collegamento: il nucleo la
+	// stampa come `<span class="page-numbers current">`.
+	.current {
+		font-weight: 600;
+		// `currentColor` e non un colore scelto: cosi' si vede su qualunque
+		// fondo, compreso un tema scuro.
+		box-shadow: inset 0 0 0 1px currentColor;
+	}
+
+	a.page-numbers:hover,
+	a.page-numbers:focus-visible {
+		text-decoration: underline;
+	}
+
+	// I puntini fra un gruppo di numeri e l'altro non si toccano.
+	.dots {
+		min-width: 1.5rem;
+	}
+}
+
+/*
+ * SOLO FRECCE: una a sinistra e una a destra, lontane.
+ *
+ * Quando c'e' una sola delle due - prima pagina, oppure ultima - resta al
+ * suo posto invece di spostarsi in mezzo: se saltasse da una parte all'altra
+ * passando di pagina, il dito la cercherebbe ogni volta.
+ */
+.emme-elenco__pagine--frecce {
+	justify-content: space-between;
+
+	.prev {
+		margin-inline-end: auto;
+	}
+
+	.next {
+		margin-inline-start: auto;
+	}
+}

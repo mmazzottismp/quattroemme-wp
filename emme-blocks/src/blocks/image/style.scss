@@ -1,0 +1,94 @@
+/*
+ * L'immagine, sul sito e nell'editor.
+ *
+ * Qui c'e' solo l'impalcatura. Bordi, angoli, ombra, rapporto e ritaglio li
+ * scrive il generatore dai pannelli quattroemme, per ogni singolo blocco.
+ */
+
+// Il contenitore serve solo a posizionare l'immagine nella riga.
+.emme-image-wrap {
+	&.emme-image-wrap--left {
+		text-align: left;
+	}
+
+	&.emme-image-wrap--center {
+		text-align: center;
+	}
+
+	&.emme-image-wrap--right {
+		text-align: right;
+	}
+}
+
+.emme-image {
+	// display:block toglie i due o tre pixel di spazio che il browser lascia
+	// sotto un'immagine, trattandola come se fosse una lettera.
+	display: block;
+	max-width: 100%;
+	height: auto;
+
+}
+
+// Con un contenitore che allinea a destra o al centro, l'immagine deve potersi
+// spostare: display:block da sola resterebbe incollata a sinistra.
+//
+// Il :where() attorno alla classe serve a tenere bassa la forza di queste due
+// regole. Senza, "due classi" batterebbero la regola che il generatore scrive
+// per il singolo blocco, e chi imposta un margine dal pannello Spazio esterno
+// non vedrebbe succedere niente.
+.emme-image-wrap--center :where(.emme-image) {
+	margin-inline: auto;
+}
+
+.emme-image-wrap--right :where(.emme-image) {
+	margin-inline-start: auto;
+}
+
+// Il collegamento attorno all'immagine non deve aggiungere spazio proprio.
+//
+// `block` e non `inline-block`: da inline il collegamento resta una «lettera»
+// dentro il suo contenitore, che continua a riservargli lo spazio sotto la
+// riga di base anche con line-height a zero. Misurato il 10/11/2026 sul logo
+// di un sito vero: il contenitore veniva 127,86 contro i 119,76
+// dell'immagine, e quegli 8,1 px spostavano l'intera pagina su coordinate a
+// meta' pixel - alla giunzione fra l'apertura e la fascia verde compariva una
+// riga chiara larga un pixel, che Manuel ha visto e la mia misura no, perche'
+// arrotondava.
+//
+// `fit-content` perche' un collegamento largo quanto la riga sarebbe
+// cliccabile anche dove l'immagine non c'e'.
+.emme-image-link {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	line-height: 0;
+}
+
+// Con il collegamento, a spostarsi dev'essere lui: l'immagine dentro occupa
+// gia' tutta la sua larghezza.
+.emme-image-wrap--center :where(.emme-image-link) {
+	margin-inline: auto;
+}
+
+.emme-image-wrap--right :where(.emme-image-link) {
+	margin-inline-start: auto;
+}
+
+// La didascalia. Il carattere e il colore arrivano dal tema: qui c'e' solo
+// la distanza dall'immagine e la misura un po' piu' piccola del testo normale,
+// che e' quello che distingue una didascalia da un paragrafo.
+.emme-image__didascalia {
+	margin: 0.75em 0 0;
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	line-height: 1.5;
+	color: var(--wp--preset--color--contrast-2, inherit);
+}
+
+// Il contenitore allinea anche la didascalia, non solo l'immagine.
+.emme-image-wrap--center .emme-image__didascalia {
+	text-align: center;
+}
+
+.emme-image-wrap--right .emme-image__didascalia {
+	text-align: right;
+}

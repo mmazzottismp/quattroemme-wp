@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/button",
+	"version": "0.41.3",
+	"title": "quattroemme Button",
+	"category": "quattroemme",
+	"icon": "button",
+	"description": "A button with the icon next to the text, or the icon alone. Shape, colours and spacing come from the theme and change with the chosen style; the quattroemme panels are there for the exceptions.",
+	"keywords": [ "4m", "button", "cta", "icon", "anchor", "link", "action" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "emme/modulo" ],
+	"attributes": {
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"testo": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"apriNuovaScheda": {
+			"type": "boolean",
+			"default": false
+		},
+		"nofollow": {
+			"type": "boolean",
+			"default": false
+		},
+		"icona": {
+			"type": "string",
+			"default": ""
+		},
+		"posizioneIcona": {
+			"type": "string",
+			"default": "prima"
+		},
+		"dimensioneIcona": {
+			"type": "string",
+			"default": ""
+		},
+		"allineamento": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

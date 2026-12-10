@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-riassunto",
+	"version": "0.41.3",
+	"title": "quattroemme Post excerpt",
+	"category": "quattroemme",
+	"icon": "excerpt-view",
+	"description": "A few lines of the article being drawn: the summary written by hand if there is one, otherwise the beginning of the text, cut at a whole word. You choose how many words and what the link after it says.",
+	"keywords": [ "4m", "post", "excerpt", "summary", "loop", "archive" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"parole": { "type": "number", "default": 25 },
+		"oltre": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

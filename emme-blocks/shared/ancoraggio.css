@@ -1,0 +1,220 @@
+/*
+ * LA BARRA CHE RESTA IN CIMA E SI RIDUCE.
+ *
+ * PERCHE' STA QUI E NON DENTRO AL FOGLIO DI UN BLOCCO
+ *
+ * Fino al 12/11/2026 queste regole stavano nel foglio del contenitore,
+ * attaccate alla sua classe: `.emme-container[data-emme-anc]`. Il pannello
+ * «Scorrimento» pero' e' offerto da tutti i blocchi, e su tutti gli altri non
+ * succedeva niente - il marcatore mancava, e anche mettendocelo non c'era una
+ * riga di CSS che lo guardasse. Manuel l'ha trovato sulla fisarmonica.
+ *
+ * Qui il selettore e' il solo `[data-emme-anc]`: vale per qualunque blocco lo
+ * porti. Il foglio si carica da `Output::use_ancoraggio()`, cioe' **solo
+ * nelle pagine dove qualcosa si ancora davvero**, insieme allo script. Non si
+ * duplica in ogni blocco come fanno lo sfondo animato e il velo, e per una
+ * ragione precisa: quelli si devono vedere anche nell'editor, questo no -
+ * nell'editor non si scorre una pagina vera e non c'e' niente da ancorare.
+ *
+ * Tutte le misure arrivano da variabili: il generatore scrive quelle fisse
+ * (dove si ferma, quanto resta del contenuto, quanto sta sopra), e
+ * `shared/testata-ancorata.js` aggiorna la sola `--emme-anc-s` mentre si
+ * scorre, da 1 a 0. Qui non c'e' nessun numero deciso a priori.
+ */
+
+/*
+ * Il segnaposto tiene il posto che il blocco lascia quando si stacca: senza,
+ * il contenuto sotto salterebbe su di colpo.
+ *
+ * L'altezza la scrive il JavaScript dopo aver misurato il blocco a riposo.
+ * Finche' non arriva, il segnaposto e' alto quanto il suo contenuto, che e'
+ * esattamente il blocco: nessun salto nemmeno in quel momento.
+ */
+.emme-anc-posto {
+	position: relative;
+}
+
+[data-emme-anc] {
+	/*
+	 * 1 = tutto aperto, 0 = tutto ridotto. Il ripiego serve se lo script non
+	 * arriva: il blocco resta grande e fermo, come un tempo.
+	 */
+	--emme-anc-s: 1;
+
+	/*
+	 * Solo sfondo e ombra hanno una durata: l'altezza no, perche' e' legata
+	 * al dito che scorre ed e' il motivo per cui l'effetto non si nota.
+	 */
+	transition:
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+[data-emme-anc].is-ancorata {
+	position: fixed;
+	top: var(--emme-anc-top, 0);
+
+	/*
+	 * DOVE STA E QUANTO E' LARGO: i due numeri li misura lo script sul
+	 * segnaposto, che e' rimasto nel flusso e quindi sa dov'era il blocco.
+	 *
+	 * Qui c'era `left: 0; right: 0`, che e' giusto per una testata - una
+	 * barra occupa tutta la pagina per definizione - e sbagliato per
+	 * qualunque altro blocco: una fisarmonica ancorata, salendo in cima, si
+	 * allargava da un bordo all'altro dello schermo. Per una testata i due
+	 * numeri danno comunque tutta la larghezza, quindi non cambia niente.
+	 *
+	 * I ripieghi valgono se lo script non arriva a scriverli.
+	 */
+	left: var(--emme-anc-left, 0);
+	width: var(--emme-anc-w, 100%);
+
+	/*
+	 * La larghezza misurata comprende bordo e riempimento: il riquadro va
+	 * contato allo stesso modo, se no il blocco cresce di quei due.
+	 */
+	box-sizing: border-box;
+
+	z-index: var(--emme-anc-z, 100);
+
+	/*
+	 * Massimo fra il minimo e il minimo piu' la parte che resta: e' la stessa
+	 * riga di aritmetica dello script, scritta in CSS.
+	 */
+	min-height: calc(
+		var(--emme-anc-hmin, 0px) +
+		(var(--emme-anc-h0, 0px) - var(--emme-anc-hmin, 0px)) * var(--emme-anc-s)
+	);
+	height: calc(
+		var(--emme-anc-hmin, 0px) +
+		(var(--emme-anc-h0, 0px) - var(--emme-anc-hmin, 0px)) * var(--emme-anc-s)
+	);
+
+	/*
+	 * Lo spazio sopra e sotto si stringe come il contenuto. Senza, in una
+	 * barra ridotta a 60 un pulsante alto 55 con 20 di spazio attorno non ci
+	 * sta e sborda sotto il bordo: visto sulla testata di un sito vero il
+	 * 10/11/2026.
+	 */
+	padding-top: calc(
+		var(--emme-anc-pt, 0px) *
+		(var(--emme-anc-pmin, 1) + (1 - var(--emme-anc-pmin, 1)) * var(--emme-anc-s))
+	);
+	padding-bottom: calc(
+		var(--emme-anc-pb, 0px) *
+		(var(--emme-anc-pmin, 1) + (1 - var(--emme-anc-pmin, 1)) * var(--emme-anc-s))
+	);
+}
+
+/*
+ * QUELLO CHE NON CI STA PIU' DENTRO, NON DEVE USCIRE.
+ *
+ * Manuel, 12/11/2026: «la fisarmonica quando viene compattata in alto posta
+ * la scritta del secondo elemento a destra». Era la seconda volta che lo
+ * segnalava, e stavolta l'ho misurato: una fisarmonica con tre righe alte 54
+ * ridotta a 64 pixel ha dentro 162 pixel di contenuto. Le righe che non ci
+ * stanno **escono dal riquadro** e finiscono sopra alla pagina che scorre -
+ * e dove vanno a finire dipende dal blocco, per questo da lui si vedevano
+ * spostate di lato.
+ *
+ * Su una testata non si notava: una barra ha una riga sola di contenuto, e
+ * quello che si stringe sono gli spazi. Su un blocco con **piu' righe** il
+ * conto non torna piu', e nessuna altezza minima lo puo' far tornare.
+ *
+ * Il ritaglio vale solo mentre il blocco e' davvero ancorato e solo dove si
+ * e' chiesto che si rimpicciolisca: quando sta nel flusso, o quando si
+ * limita a restare in cima intero, niente viene tagliato.
+ */
+[data-emme-anc~='shrink'].is-ancorata {
+	overflow: hidden;
+}
+
+/*
+ * Le immagini si rimpiccioliscono nella stessa proporzione dell'altezza, fino
+ * alla loro quota minima: a 0,3 un logo alto 100 arriva a 30.
+ *
+ * L'altezza naturale la misura lo script e la scrive sulla singola immagine
+ * (`--emme-anc-ih`): indovinarla non si puo', e senza quel numero il calcolo
+ * non vale niente - il browser lo butta e l'immagine resta come sta, che e'
+ * il ripiego giusto.
+ */
+[data-emme-anc].is-ancorata :where(img) {
+	height: calc(
+		var(--emme-anc-ih) *
+		(var(--emme-anc-pmin, 1) + (1 - var(--emme-anc-pmin, 1)) * var(--emme-anc-s))
+	);
+	width: auto;
+}
+
+/*
+ * Anche i pulsanti si assottigliano, ma solo nello spazio: il testo resta
+ * della sua misura, perche' un testo scalato si legge peggio e si vede che
+ * e' stato stirato. Si stringe quello che sta sopra e sotto le lettere.
+ *
+ * Sul suo sito la pillola resta alta 50 in una barra di 70. Senza questa
+ * regola la nostra ne occupava 56 su 70, e in una barra piu' bassa sarebbe
+ * sbordata.
+ */
+[data-emme-anc].is-ancorata :where(.wp-element-button, .emme-button) {
+	padding-top: calc(
+		var(--emme-anc-bpt, 0px) *
+		(var(--emme-anc-pmin, 1) + (1 - var(--emme-anc-pmin, 1)) * var(--emme-anc-s))
+	);
+	padding-bottom: calc(
+		var(--emme-anc-bpt, 0px) *
+		(var(--emme-anc-pmin, 1) + (1 - var(--emme-anc-pmin, 1)) * var(--emme-anc-s))
+	);
+}
+
+/*
+ * «Scivola»: il blocco non si accorcia strada facendo, compare gia' ridotto
+ * dopo la soglia. L'unica cosa animata e' l'ingresso, perche' qui non c'e'
+ * nessun dito da seguire: o c'e' o non c'e'.
+ */
+@keyframes emme-anc-scivola {
+	from {
+		transform: translateY(-100%);
+	}
+
+	to {
+		transform: translateY(0);
+	}
+}
+
+[data-emme-anc~="slide"].is-ancorata {
+	animation: emme-anc-scivola 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-emme-anc~="slide"].is-ancorata {
+		animation: none;
+	}
+}
+
+/*
+ * Si nasconde scendendo e torna salendo. La traslazione e' l'unica cosa che
+ * si anima a tempo, perche' qui non c'e' nessun dito da seguire: o c'e' o non
+ * c'e'.
+ */
+[data-emme-anc].is-ancorata.is-nascosta {
+	transform: translateY(-100%);
+	transition:
+		transform 0.25s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+[data-emme-anc].is-ancorata:not(.is-nascosta) {
+	transform: translateY(0);
+	transition:
+		transform 0.25s ease,
+		background-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-emme-anc].is-ancorata,
+	[data-emme-anc].is-ancorata.is-nascosta {
+		transition: none;
+	}
+}

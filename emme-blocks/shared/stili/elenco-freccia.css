@@ -1,0 +1,49 @@
+/*
+ * Elenco con frecce.
+ *
+ * Sostituisce il pallino con un'icona della nostra libreria. Il disegno e'
+ * scritto qui dentro come maschera e non come immagine: la maschera ritaglia
+ * il colore di sfondo, che e' currentColor, quindi il segno prende il colore
+ * del testo e cambia insieme a lui. Un'icona messa come immagine avrebbe il
+ * colore cucito dentro.
+ *
+ * Questo foglio lo carica WordPress solo nelle pagine dove lo stile e' usato
+ * davvero: e' il motivo per cui si registra con inline_style.
+ *
+ * Resta un elenco vero, <ul> con <li> dentro: chi usa un lettore di schermo
+ * sente "elenco di cinque voci". Chi lo costruisce con dei div perde quella
+ * informazione si perde.
+ */
+.is-style-emme-freccia {
+	list-style: none;
+	padding-left: 0;
+}
+
+.is-style-emme-freccia li {
+	position: relative;
+	padding-left: var(--emme-elenco-rientro, 1.9em);
+}
+
+.is-style-emme-freccia li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	/* Allineato alla prima riga di testo, non al centro della voce: una voce
+	   lunga due righe deve avere il segno accanto alla prima. */
+	top: 0.15em;
+	width: var(--emme-elenco-segno, 1.1em);
+	height: var(--emme-elenco-segno, 1.1em);
+	background-color: var(--emme-elenco-colore, currentColor);
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14' /%3E%3Cpath d='m12 5 7 7-7 7' /%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14' /%3E%3Cpath d='m12 5 7 7-7 7' /%3E%3C/svg%3E");
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+}
+
+/* Un elenco annidato riparte dal rientro suo, senza sommarsi a quello sopra. */
+.is-style-emme-freccia ul,
+.is-style-emme-freccia ol {
+	padding-left: var(--emme-elenco-rientro, 1.9em);
+}

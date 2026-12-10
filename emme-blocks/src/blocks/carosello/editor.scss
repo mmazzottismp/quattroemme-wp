@@ -1,0 +1,20 @@
+/*
+ * Il carosello dentro l'editor.
+ *
+ * Non gira, e non e' una mancanza: un carosello che si muove mentre si
+ * compone la terza diapositiva la rende irraggiungibile. Le diapositive
+ * restano impilate, esattamente come sarebbero senza JavaScript, e si
+ * lavorano tutte.
+ */
+
+.emme-car-editor .emme-car-pista > * + * {
+	margin-top: 1.5rem;
+}
+
+// Un segno leggero per capire dove finisce una diapositiva e comincia l'altra,
+// visto che qui non c'e' la profondita' a distinguerle.
+.emme-car-editor .emme-car-pista > * {
+	outline: 1px dashed currentColor;
+	outline-offset: 6px;
+	opacity: 0.97;
+}

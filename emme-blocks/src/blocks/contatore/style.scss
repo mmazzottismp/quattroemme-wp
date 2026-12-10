@@ -1,0 +1,55 @@
+/*
+ * Il contatore, sul sito e nell'editor.
+ *
+ * E' TESTO, NON UN LAYOUT, e per un po' non lo e' stato.
+ *
+ * Fino al 19/11/2026 questo era un contenitore `flex` con
+ * `justify-content: var(--emme-cont-allinea, flex-start)`. Due difetti in uno.
+ *
+ * Il primo: quella variabile non la scriveva nessuno. Nessun render, nessun
+ * pannello, nessun attributo - era una possibilita' che esisteva nel foglio
+ * di stile e che non si poteva usare, come il riempimento della fisarmonica
+ * prima del 19/11.
+ *
+ * Il secondo, peggiore: su un contenitore flex il `text-align` che il
+ * pannello Tipografia offre NON FA NIENTE, perche' li' l'allineamento
+ * orizzontale lo decide `justify-content`. Il generatore scriveva
+ * `text-align: center`, il numero restava a sinistra, e chi lo usava vedeva
+ * un comando che prometteva e non manteneva. Segnalato da Manuel con uno
+ * scatto della fascia delle cifre: quattro numeri a sinistra e quattro
+ * etichette al centro.
+ *
+ * Un numero con quello che gli sta prima e dopo e' una riga di testo, e del
+ * testo si allinea con `text-align`. Gli elementi in linea stanno sulla base
+ * PER NATURA - e' il loro comportamento di fabbrica, non c'e' niente da
+ * chiedere - quindi il «+» piccolo accanto a un numero grande non galleggia
+ * a meta' altezza, che era la ragione per cui il flex era stato scelto.
+ */
+.emme-cont {
+	line-height: 1.05;
+}
+
+/*
+ * Lo stacco fra il numero e quello che lo accompagna. Era il `gap` del flex;
+ * fra elementi in linea si fa con un margine, e il valore e' lo stesso.
+ */
+.emme-cont__prima {
+	margin-inline-end: var(--emme-cont-stacco, 0.12em);
+}
+
+.emme-cont__dopo {
+	margin-inline-start: var(--emme-cont-stacco, 0.12em);
+}
+
+.emme-cont__numero {
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--emme-cont-peso, 700);
+	font-size: var(--emme-cont-dim, inherit);
+}
+
+.emme-cont__prima,
+.emme-cont__dopo {
+	font-weight: var(--emme-cont-peso-contorno, inherit);
+	font-size: var(--emme-cont-dim-contorno, inherit);
+	opacity: var(--emme-cont-opacita-contorno, 1);
+}

@@ -1,0 +1,58 @@
+/*
+ * Struttura del contenitore. Qui dentro va SOLO quello che non cambia da blocco
+ * a blocco: tutto il resto lo scrive il generatore, per ogni singolo blocco.
+ */
+
+@use '../../styles/sfondo-animato';
+@use '../../styles/velo';
+
+.emme-container {
+	/*
+	 * UN CONTENITORE CHE E' UN COLLEGAMENTO RESTA UN BLOCCO.
+	 *
+	 * Un `<a>` di suo e' in linea: senza questa riga, scegliendo il tag
+	 * collegamento la scheda si accartoccia alla larghezza del testo, e la
+	 * fotografia dentro esce dal riquadro. Non e' un errore di nessuno, e'
+	 * come nasce quel tag.
+	 *
+	 * Non da' fastidio agli altri: la forza qui e' 0,1,0 e il generatore
+	 * scrive la sua `display` a 0,2,0, quindi chi sceglie righe o griglia
+	 * dal pannello vince comunque.
+	 */
+	display: block;
+
+	// Senza questo, un contenitore a griglia dentro un altro non si allunga
+	// per occupare le colonne che ha dichiarato.
+	min-width: 0;
+
+	/*
+	 * La larghezza comprende bordo e padding.
+	 *
+	 * Senza, un contenitore con larghezza 100% e del padding esce dal suo
+	 * contenitore: 1250 px di larghezza piu' 40 di padding per lato fanno
+	 * 1330, e la scheda sborda di 40 px da ogni parte. Misurato sulla Home
+	 * di un sito vero il 09/11/2026 - la scheda del richiamo finale partiva
+	 * da 83 invece che da 123.
+	 *
+	 * Chi imposta una larghezza si aspetta quella larghezza: il padding deve
+	 * mangiare lo spazio dentro, non aggiungersi fuori.
+	 */
+	box-sizing: border-box;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+/*
+ * LA BARRA CHE RESTA IN CIMA E SI RIDUCE: non sta piu' qui.
+ *
+ * Stava qui, attaccata alla classe del contenitore, e per questo nessun
+ * altro blocco riusciva ad ancorarsi pur offrendo lo stesso pannello. Dal
+ * 12/11/2026 le regole stanno in `shared/ancoraggio.css`, con il solo
+ * `[data-emme-anc]` come selettore, e si caricano da
+ * `Output::use_ancoraggio()` soltanto nelle pagine in cui qualcosa si
+ * ancora davvero.
+ */

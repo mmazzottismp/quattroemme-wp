@@ -1,0 +1,116 @@
+{
+	"_descrizione": "I tipi di campo del modulo contatti quattroemme. Questo file e la sola fonte: lo legge il PHP che disegna il campo in pagina e che controlla quello che arriva, e lo legge l'editor che costruisce il menu. Qui sta solo il COMPORTAMENTO di ogni tipo; il nome che si legge nel pannello sta in src/controls/PannelloCampo.js, marcato per la traduzione, e una prova controlla che i due elenchi combacino.",
+	"_comeAggiungerne": "Si aggiunge la voce qui, il nome tradotto in PannelloCampo.js e, se serve, un controllo nuovo in inc/Moduli/Campi.php. La prova in tests/prove-moduli.php fallisce se si fa solo una parte.",
+	"_contratto": "Le chiavi di questo elenco finiscono scritte nelle pagine dei clienti come valore dell'attributo tipo. Dal primo rilascio non si rinominano piu: vedi la sezione 14 del documento di progetto.",
+	"gruppi": {
+		"testo": "Testo",
+		"scelta": "Scelta",
+		"speciali": "Speciali"
+	},
+	"tipi": {
+		"testo": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "text",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "testo"
+		},
+		"email": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "email",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "email"
+		},
+		"telefono": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "tel",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "telefono"
+		},
+		"numero": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "number",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "numero"
+		},
+		"url": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "url",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "url"
+		},
+		"data": {
+			"gruppo": "testo",
+			"elemento": "input",
+			"html": "date",
+			"opzioni": false,
+			"segnaposto": false,
+			"controllo": "data"
+		},
+		"paragrafo": {
+			"gruppo": "testo",
+			"elemento": "textarea",
+			"html": "",
+			"opzioni": false,
+			"segnaposto": true,
+			"controllo": "testoLungo"
+		},
+		"tendina": {
+			"gruppo": "scelta",
+			"elemento": "select",
+			"html": "",
+			"opzioni": true,
+			"segnaposto": true,
+			"controllo": "unaOpzione"
+		},
+		"scelta": {
+			"gruppo": "scelta",
+			"elemento": "radio",
+			"html": "radio",
+			"opzioni": true,
+			"segnaposto": false,
+			"controllo": "unaOpzione"
+		},
+		"caselle": {
+			"gruppo": "scelta",
+			"elemento": "checkbox",
+			"html": "checkbox",
+			"opzioni": true,
+			"segnaposto": false,
+			"controllo": "piuOpzioni"
+		},
+		"consenso": {
+			"gruppo": "speciali",
+			"elemento": "consenso",
+			"html": "checkbox",
+			"opzioni": false,
+			"segnaposto": false,
+			"controllo": "spunta"
+		}
+	},
+	"_autocompletamento": "I valori ammessi per «Cosa chiede questo campo». Sono i nomi che lo standard HTML da ai dati di una persona: dichiarandoli, il browser offre da solo quello che ha gia memorizzato, e chi compila moduli di continuo risparmia tempo. Elenco in https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill",
+	"autocompletamento": [
+		"name",
+		"given-name",
+		"family-name",
+		"email",
+		"tel",
+		"organization",
+		"street-address",
+		"address-level2",
+		"address-level1",
+		"postal-code",
+		"country-name",
+		"bday",
+		"url"
+	]
+}

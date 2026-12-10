@@ -1,0 +1,22 @@
+{
+	"_descrizione": "Gli sfondi animati dei contenitori quattroemme. Stessa regola delle animazioni di comparsa: questo file e la sola fonte. Lo leggono il PHP che decide cosa scrivere in pagina, l'editor che costruisce il menu, e una prova che controlla che ogni tipo dichiarato qui abbia davvero il suo disegno dentro sfondo-animato.js.",
+	"_comeFunziona": "Non e' un'immagine e non e' un video: e' un disegno che la scheda grafica rifa' sessanta volte al secondo a partire da una formula. Pesa quanto il testo che lo descrive, non cambia mai di peso se lo sfondo e' grande, e i colori arrivano dalla tavolozza del tema, quindi cambiano da soli passando da una variante all'altra.",
+	"_comeAggiungerne": "Si aggiunge la voce qui e il pezzo di disegno in sfondo-animato.js, dentro DISEGNI, con la stessa chiave. La prova in tests/prove-sfondi.php fallisce se si fa solo una delle due cose.",
+	"tipi": {
+		"onde": {
+			"gruppo": "morbidi"
+		},
+		"aurora": {
+			"gruppo": "morbidi",
+			"misura": true
+		},
+		"nebbia": {
+			"gruppo": "morbidi",
+			"misura": true
+		}
+	},
+	"gruppi": [
+		"morbidi"
+	],
+	"_laMisura": "Un disegno con \"misura\": true cambia grana quando il riquadro cambia altezza, perche la sua unita di misura e il riquadro stesso. Su quei disegni il blocco offre la scelta: stirarsi con il riquadro (come e sempre stato) oppure tenere la propria misura e scoprirne di piu. Le onde non ce lhanno: sono una sfumatura dall alto al basso, e una sfumatura deve coprire il blocco per definizione."
+}

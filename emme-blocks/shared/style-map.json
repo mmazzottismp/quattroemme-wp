@@ -1,0 +1,378 @@
+{
+	"_descrizione": "Dice quale regola CSS produce ogni proprieta di emmeStyle. Lo leggono sia il PHP del sito sia il JavaScript dell'editor: fanno lo stesso calcolo a partire da questa tabella, ed e il motivo per cui l'anteprima e la pagina vera restano uguali. Le chiavi che iniziano con l'underscore sono note, non regole.",
+	"_chiavi": {
+		"css": "nome della proprieta CSS da scrivere",
+		"box": "modello per i quattro lati, dove {side} diventa top, right, bottom o left",
+		"format": "modello del valore, dove {v} e il valore",
+		"map": "tabella di traduzione dei valori, per i casi in cui il nome nell'editor non coincide con quello CSS",
+		"extra": "altre regole da aggiungere quando il valore e quello indicato"
+	},
+	"_casiParticolari": "Non tutto si esprime come proprieta uguale valore, e questi casi stanno nel generatore, non qui: lo sfondo immagine (piu proprieta da un oggetto solo), il velo colorato (vuole uno pseudo-elemento), la visibilita (produce display none dentro il punto di rottura giusto, ed e sempre l'ultima regola scritta cosi vince sulle altre) e le animazioni (non sono regole CSS ma classi e attributi sul blocco). E lo scorrimento (il gruppo scroll): non e una proprieta che diventa una regola, e un comportamento - il generatore scrive le variabili e il selettore della barra ancorata, il resto lo fa shared/testata-ancorata.js. E l'ordine del contenuto (layout.ordineContenuto): non e' una proprieta che diventa una regola ma una regola PER OGNI FIGLIO, scritta dal gruppo con :nth-child, perche' un pezzo non puo' sapere di essere il terzo. E la larghezza del contenuto con la sua posizione (layout.larghezzaContenuto e layout.posizioneContenuto, che escono insieme dalla stessa funzione): sono una regola sui figli e non sul contenitore, perche' il contenitore deve restare largo - il suo colore arriva ai bordi dello schermo - mentre quello che ha dentro si ferma e si mette dove gli si dice, con i margini laterali automatici.",
+	"layout.display": {
+		"css": "display",
+		"valori": [
+			"block",
+			"flex",
+			"grid"
+		],
+		"extra": {
+			"grid": {
+				"grid-template-columns": "repeat(12, 1fr)"
+			}
+		}
+	},
+	"layout.colonne": {
+		"css": "grid-template-columns",
+		"format": "repeat({v}, minmax(0, 1fr))",
+		"minimo": 1,
+		"massimo": 12,
+		"_nota": "Scritta DOPO layout.display apposta: display grid scrive repeat(12, 1fr), e questa deve coprirla. Le dichiarazioni si fondono per chiave, quindi vince chi scrive per ultimo, e la tabella si legge nell ordine in cui e scritta.",
+		"_perche": "Dentro a emme/elenco il figlio della griglia e il <li>, che non ha emmeStyle: lo span sulla scheda non lo tocca. Qui la griglia dichiara quante colonne vuole, e i figli non devono dire niente."
+	},
+	"layout.direction": {
+		"css": "flex-direction",
+		"valori": [
+			"row",
+			"column"
+		]
+	},
+	"layout.wrap": {
+		"css": "flex-wrap",
+		"map": {
+			"true": "wrap",
+			"false": "nowrap"
+		}
+	},
+	"layout.justify": {
+		"css": "justify-content",
+		"valori": [
+			"start",
+			"center",
+			"end",
+			"space-between",
+			"space-around",
+			"space-evenly"
+		],
+		"map": {
+			"start": "flex-start",
+			"end": "flex-end"
+		}
+	},
+	"layout.align": {
+		"css": "align-items",
+		"valori": [
+			"start",
+			"center",
+			"end",
+			"stretch"
+		],
+		"map": {
+			"start": "flex-start",
+			"end": "flex-end"
+		}
+	},
+	"layout.gap": {
+		"css": "gap"
+	},
+	"layout.span": {
+		"css": "grid-column",
+		"format": "span {v}",
+		"minimo": 1,
+		"massimo": 12
+	},
+	"layout.alignSelf": {
+		"css": "align-self",
+		"valori": [
+			"start",
+			"center",
+			"end",
+			"stretch",
+			"baseline"
+		],
+		"map": {
+			"start": "flex-start",
+			"end": "flex-end"
+		}
+	},
+	"spacing.padding": {
+		"box": "padding-{side}"
+	},
+	"spacing.margin": {
+		"box": "margin-{side}"
+	},
+	"size.width": {
+		"css": "width"
+	},
+	"size.maxWidth": {
+		"css": "max-width"
+	},
+	"size.minHeight": {
+		"css": "min-height"
+	},
+	"size.minWidth": {
+		"css": "min-width"
+	},
+	"size.aspectRatio": {
+		"css": "aspect-ratio"
+	},
+	"size.objectFit": {
+		"css": "object-fit",
+		"valori": [
+			"cover",
+			"contain",
+			"fill",
+			"none",
+			"scale-down"
+		]
+	},
+	"size.objectPosition": {
+		"css": "object-position"
+	},
+	"typography.fontSize": {
+		"css": "font-size"
+	},
+	"typography.lineHeight": {
+		"css": "line-height"
+	},
+	"typography.fontWeight": {
+		"css": "font-weight",
+		"valori": [
+			"300",
+			"400",
+			"500",
+			"600",
+			"700",
+			"800",
+			"900"
+		]
+	},
+	"typography.textAlign": {
+		"css": "text-align",
+		"valori": [
+			"left",
+			"center",
+			"right"
+		]
+	},
+	"typography.color": {
+		"css": "color"
+	},
+	"typography.fontFamily": {
+		"css": "font-family"
+	},
+	"typography.letterSpacing": {
+		"css": "letter-spacing"
+	},
+	"typography.textTransform": {
+		"css": "text-transform",
+		"valori": [
+			"none",
+			"uppercase",
+			"lowercase",
+			"capitalize"
+		]
+	},
+	"typography.textDecoration": {
+		"css": "text-decoration",
+		"valori": [
+			"none",
+			"underline",
+			"line-through"
+		]
+	},
+	"typography.textShadow": {
+		"css": "text-shadow"
+	},
+	"background.color": {
+		"css": "background-color"
+	},
+	"background.gradient": {
+		"css": "background-image"
+	},
+	"background.animato.colore1": {
+		"css": "--emme-sfondo-c1"
+	},
+	"background.animato.colore2": {
+		"css": "--emme-sfondo-c2"
+	},
+	"background.animato.colore3": {
+		"css": "--emme-sfondo-c3"
+	},
+	"background.animato.velocita": {
+		"css": "--emme-sfondo-velocita",
+		"minimo": 10,
+		"massimo": 300
+	},
+	"background.animato.intensita": {
+		"css": "--emme-sfondo-intensita",
+		"minimo": 10,
+		"massimo": 200
+	},
+	"background.animato.misura": {
+		"css": "--emme-sfondo-misura",
+		"valori": [
+			"riquadro",
+			"larghezza"
+		]
+	},
+	"position.type": {
+		"css": "position",
+		"valori": [
+			"relative",
+			"absolute",
+			"fixed",
+			"sticky"
+		]
+	},
+	"position.top": {
+		"css": "top"
+	},
+	"position.right": {
+		"css": "right"
+	},
+	"position.bottom": {
+		"css": "bottom"
+	},
+	"position.left": {
+		"css": "left"
+	},
+	"position.zIndex": {
+		"css": "z-index",
+		"minimo": -1,
+		"massimo": 999
+	},
+	"animation.duration": {
+		"css": "--emme-anim-durata",
+		"format": "{v}ms",
+		"minimo": 100,
+		"massimo": 2000
+	},
+	"animation.delay": {
+		"css": "--emme-anim-ritardo",
+		"format": "{v}ms",
+		"minimo": 0,
+		"massimo": 2000
+	},
+	"animation.distance": {
+		"css": "--emme-anim-distanza"
+	},
+	"animation.easing": {
+		"css": "--emme-anim-curva"
+	},
+	"border.width": {
+		"box": "border-{side}-width"
+	},
+	"border.style": {
+		"css": "border-style",
+		"valori": [
+			"solid",
+			"dashed",
+			"dotted",
+			"none"
+		]
+	},
+	"border.color": {
+		"css": "border-color"
+	},
+	"border.radius": {
+		"css": "border-radius",
+		"corners": "border-{corner}-radius"
+	},
+	"border.shadow": {
+		"css": "box-shadow"
+	},
+	"hover.background": {
+		"css": "background-color",
+		"stato": "hover"
+	},
+	"hover.color": {
+		"css": "color",
+		"stato": "hover"
+	},
+	"hover.borderColor": {
+		"css": "border-color",
+		"stato": "hover"
+	},
+	"hover.shadow": {
+		"css": "box-shadow",
+		"stato": "hover"
+	},
+	"hover.opacity": {
+		"css": "opacity",
+		"stato": "hover"
+	},
+	"hover.duration": {
+		"css": "--emme-hover-durata",
+		"format": "{v}ms",
+		"minimo": 0,
+		"massimo": 1000
+	},
+	"fields.shape": {
+		"css": "--emme-campo-bordo-misure",
+		"valori": [
+			"box",
+			"line",
+			"none"
+		],
+		"map": {
+			"box": "1px",
+			"line": "0 0 1px",
+			"none": "0"
+		}
+	},
+	"fields.borderColor": {
+		"css": "--emme-campo-bordo-colore"
+	},
+	"fields.radius": {
+		"css": "--emme-campo-raggio"
+	},
+	"fields.background": {
+		"css": "--emme-campo-sfondo"
+	},
+	"fields.padding": {
+		"css": "--emme-campo-dentro"
+	},
+	"fields.gap": {
+		"css": "--emme-campo-spazio"
+	},
+	"fields.labelSize": {
+		"css": "--emme-campo-etichetta-dim"
+	},
+	"fields.labelWeight": {
+		"css": "--emme-campo-peso",
+		"valori": [
+			"300",
+			"400",
+			"500",
+			"600",
+			"700",
+			"800"
+		]
+	},
+	"fields.labelGap": {
+		"css": "--emme-campo-stacco"
+	},
+	"fields.fontSize": {
+		"css": "--emme-campo-dim"
+	},
+	"fields.fontWeight": {
+		"css": "--emme-campo-peso-testo",
+		"valori": [
+			"300",
+			"400",
+			"500",
+			"600",
+			"700",
+			"800"
+		]
+	},
+	"fields.height": {
+		"css": "--emme-campo-altezza"
+	},
+	"fields.errorColor": {
+		"css": "--emme-campo-errore"
+	},
+	"accordion.padding": {
+		"css": "--emme-fis-dentro"
+	}
+}

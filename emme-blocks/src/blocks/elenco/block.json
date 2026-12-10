@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/elenco",
+	"version": "0.41.3",
+	"title": "quattroemme List",
+	"category": "quattroemme",
+	"icon": "grid-view",
+	"description": "Goes and fetches the articles of the site and repeats one card for each. You draw the card once, inside; it fills it with a different article every time. In an archive template it takes what to fetch from the address being opened.",
+	"keywords": [ "4m", "list", "loop", "query", "posts", "archive", "news" ],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"eredita": { "type": "boolean", "default": false },
+		"tipo": { "type": "string", "default": "post" },
+		"quanti": { "type": "number", "default": 6 },
+		"salta": { "type": "number", "default": 0 },
+		"ordine": { "type": "string", "default": "recenti" },
+		"tassonomia": { "type": "string", "default": "" },
+		"termini": { "type": "array", "default": [], "items": { "type": "number" } },
+		"escludiCorrente": { "type": "boolean", "default": true },
+		"paginazione": { "type": "string", "default": "niente" },
+		"scalare": { "type": "number", "default": 0 },
+		"niente": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

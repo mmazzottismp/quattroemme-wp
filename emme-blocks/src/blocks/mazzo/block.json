@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/mazzo",
+	"version": "0.41.3",
+	"title": "quattroemme Deck",
+	"category": "quattroemme",
+	"icon": "images-alt2",
+	"description": "One card that opens into many. At rest the cards sit in a pile, each one peeking out from under the first; on hover or on click they fly out around it, like cards thrown on a table. Where each one lands is worked out when the page is written, and the flight is pure CSS: no JavaScript at all.",
+	"keywords": [ "4m", "deck", "cards", "fan", "explode", "scatter", "pile" ],
+	"textdomain": "emme-blocks",
+	"providesContext": {
+		"emme/mazzo": "emmeId"
+	},
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"apertura": { "type": "string", "default": "passaggio" },
+		"disposizione": { "type": "string", "default": "cerchio" },
+		"distanza": { "type": "number", "default": 240 },
+		"girate": { "type": "string", "default": "storte" },
+		"angolo": { "type": "number", "default": 12 },
+		"angoloPerno": { "type": "number", "default": 0 },
+		"tempo": { "type": "number", "default": 600 },
+		"curva": { "type": "string", "default": "cubic-bezier(0.34, 1.3, 0.64, 1)" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"align": [ "wide", "full" ],
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

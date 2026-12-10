@@ -1,0 +1,50 @@
+/*
+ * Nell'editor il segnaposto non deve prendersi mezza pagina quando il blocco
+ * sta dentro a una scheda stretta.
+ */
+
+.wp-block-emme-dato-titolo .components-placeholder {
+	min-height: 0;
+	padding: 1em;
+}
+
+/*
+ * IL CARTELLINO «il testo arriva dall'articolo».
+ *
+ * Appare solo quando il blocco è quello scelto, appeso sopra al titolo come
+ * fanno le etichette dell'editor. Deve rifare da capo tutto quello che il
+ * titolo gli passerebbe per eredità — misura, peso, maiuscole, spaziatura —
+ * perché altrimenti un cartellino di servizio uscirebbe grande come un
+ * titolo di apertura.
+ *
+ * `position: relative` si accende solo da scelto: il blocco non ha il
+ * pannello «scorrimento», quindi nessuno gli scrive un `position` suo e non
+ * c'è niente da sovrascrivere.
+ */
+
+.wp-block-emme-dato-titolo.is-selected {
+	position: relative;
+}
+
+.emme-cartellino-dato {
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: calc(100% + 6px);
+	z-index: 10;
+	max-width: 100%;
+	padding: 3px 8px;
+	border-radius: 3px;
+	background: var(--wp-admin-theme-color, #3858e9);
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.4;
+	text-align: start;
+	text-decoration: none;
+	text-transform: none;
+	white-space: normal;
+	pointer-events: none;
+}

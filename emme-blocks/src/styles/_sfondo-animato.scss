@@ -1,0 +1,69 @@
+/*
+ * Lo sfondo animato: le regole che non cambiano da un blocco all'altro.
+ *
+ * La tela sta dietro al contenuto; colori, velocita' e intensita' li scrive
+ * il generatore come variabili sul blocco, e li legge shared/sfondo-animato.js.
+ *
+ * Questo file e' una **parte condivisa**, non un foglio a se': lo tira dentro
+ * con `@use` ogni blocco che sa disegnare la tela, e la sua CSS finisce nel
+ * foglio di quel blocco. Si fa cosi' e non con un foglio unico inserito in
+ * pagina perche' quello lo vedrebbe solo il sito: l'**editor** carica i fogli
+ * dichiarati dai blocchi, e senza queste regole li' dentro l'anteprima della
+ * sfumatura ferma non si vedrebbe.
+ *
+ * Fino all'11/11/2026 stavano dentro al foglio del contenitore, e infatti il
+ * contenitore era l'unico blocco che sapesse disegnarla - mentre il pannello
+ * la offriva su sette blocchi.
+ */
+
+/*
+ * Il blocco che ospita una tela: la tela e' assoluta e dietro, tutto il resto
+ * sta davanti.
+ *
+ * L'eccezione sulla tela serve davvero. Senza, la riga che da' `position:
+ * relative` ai figli la faceva rientrare nel flusso, dove occupava il posto
+ * di un paragrafo invece di stare dietro al contenuto. Misurato l'08/11/2026:
+ * 760x380 dentro una scheda di 840x688, con il testo spinto sotto.
+ */
+.emme-has-sfondo {
+	position: relative;
+	isolation: isolate;
+
+	> *:not(.emme-sfondo-animato) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+.emme-sfondo-animato {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	display: block;
+
+	// La tela copre tutto il blocco anche quando il disegno dentro e' piu'
+	// piccolo: si disegna a risoluzione ridotta e si lascia ingrandire, perche'
+	// sono sfumature morbide e la differenza non si vede.
+	width: 100%;
+	height: 100%;
+
+	// E resta larga anche quando il contenitore ferma il contenuto a una
+	// colonna. Quella regola stringe i figli - `:where(.x) > *` - e la tela
+	// e' un figlio come gli altri: senza questa riga lo sfondo animato
+	// diventerebbe una striscia in mezzo invece di coprire la fascia. Pesa
+	// 0,1,0 contro 0,0,0 e vince sempre.
+	max-width: none;
+
+	border-radius: inherit;
+	pointer-events: none;
+
+	// Quello che si vede se WebGL non c'e', nell'editor, e nel fotogramma in
+	// cui la scheda grafica perde e riprende il contesto. Non e' un ripiego
+	// triste: sono gli stessi tre colori, fermi.
+	background-image: linear-gradient(
+		135deg,
+		var(--emme-sfondo-c1, #efefec) 0%,
+		var(--emme-sfondo-c2, #d8dad7) 55%,
+		var(--emme-sfondo-c3, #485b4c) 100%
+	);
+}

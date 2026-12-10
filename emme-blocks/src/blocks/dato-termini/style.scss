@@ -1,0 +1,25 @@
+/*
+ * I termini: le categorie, le etichette, o una tassonomia propria.
+ *
+ * Di fabbrica sono una riga di parole separate da una virgola. La pillola -
+ * sfondo colorato, angoli tondi - si fa con i pannelli Sfondo, Spazio
+ * interno e Bordo, come su qualunque altro blocco: qui non si decide
+ * nessun aspetto, se no ce ne sarebbero due da imparare.
+ */
+
+.emme-dato-termini {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.emme-dato-termini a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.emme-dato-termini a:hover,
+.emme-dato-termini a:focus-visible {
+	text-decoration: underline;
+}

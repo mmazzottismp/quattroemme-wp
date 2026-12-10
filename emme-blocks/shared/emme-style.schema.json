@@ -1,0 +1,1130 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://mmazzottismp.github.io/quattroemme-updates/schema/emme-style.schema.json",
+	"title": "emmeStyle",
+	"description": "Le impostazioni di aspetto condivise da tutti i blocchi quattroemme. Questo file e la sola fonte: lo leggono l'editor, il PHP che genera la pagina e, piu avanti, il generatore di siti. Nessuno dei tre puo usare una proprieta che non sia dichiarata qui.",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"layout": {
+			"$ref": "#/$defs/layout"
+		},
+		"spacing": {
+			"$ref": "#/$defs/spacing"
+		},
+		"size": {
+			"$ref": "#/$defs/size"
+		},
+		"typography": {
+			"$ref": "#/$defs/typography"
+		},
+		"background": {
+			"$ref": "#/$defs/background"
+		},
+		"filters": {
+			"$ref": "#/$defs/filtri"
+		},
+		"border": {
+			"$ref": "#/$defs/border"
+		},
+		"hover": {
+			"$ref": "#/$defs/hover"
+		},
+		"visibility": {
+			"$ref": "#/$defs/visibility"
+		},
+		"position": {
+			"$ref": "#/$defs/posizione"
+		},
+		"scroll": {
+			"$ref": "#/$defs/scroll"
+		},
+		"animation": {
+			"$ref": "#/$defs/animation"
+		},
+		"fields": {
+			"$ref": "#/$defs/fields"
+		},
+		"accordion": {
+			"$ref": "#/$defs/fisarmonica"
+		}
+	},
+	"$defs": {
+		"lunghezza": {
+			"description": "Una misura CSS (16px, 2rem, 50%, clamp(...)) oppure un riferimento a un preset del tema nella forma var:preset|spacing|40.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 120
+		},
+		"filtri": {
+			"description": "I filtri grafici. Diventano una sola proprieta CSS, filter, che prende un elenco di funzioni: per questo il generatore li compone a mano invece di leggerli dalla tabella. I valori che non fanno niente (bianco e nero a 0, luminosita a 100) non vengono scritti.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"grayscale": {
+					"description": "Quanto bianco e nero, da 0 (colori veri) a 100 (tutto grigio).",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 100
+				},
+				"brightness": {
+					"description": "Luminosita in percentuale. 100 e l originale, meno scurisce, piu schiarisce.",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 200
+				},
+				"contrast": {
+					"description": "Contrasto in percentuale. 100 e l originale.",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 200
+				},
+				"saturate": {
+					"description": "Intensita dei colori in percentuale. 100 e l originale.",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 200
+				},
+				"blur": {
+					"description": "Sfocatura in pixel. 0 e nitido.",
+					"type": "number",
+					"minimum": 0,
+					"maximum": 20
+				}
+			}
+		},
+		"colore": {
+			"description": "Un colore CSS (#0f766e, rgba(...)) oppure un riferimento a un preset nella forma var:preset|color|primary.",
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 120
+		},
+		"lati": {
+			"description": "I quattro lati di un riquadro. I lati non indicati non producono nessuna regola.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"top": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"right": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"bottom": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"left": {
+					"$ref": "#/$defs/lunghezza"
+				}
+			}
+		},
+		"responsivoLunghezza": {
+			"description": "Un valore per schermo. Il desktop e la base; tablet e telefono lo sovrascrivono solo se indicati.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"desktop": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"tablet": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"mobile": {
+					"$ref": "#/$defs/lunghezza"
+				}
+			}
+		},
+		"responsivoLati": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"desktop": {
+					"$ref": "#/$defs/lati"
+				},
+				"tablet": {
+					"$ref": "#/$defs/lati"
+				},
+				"mobile": {
+					"$ref": "#/$defs/lati"
+				}
+			}
+		},
+		"responsivoColonne": {
+			"description": "Quante colonne su dodici occupa questo contenitore dentro un contenitore a griglia.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"desktop": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 12
+				},
+				"tablet": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 12
+				},
+				"mobile": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 12
+				}
+			}
+		},
+		"layout": {
+			"description": "Come il contenitore dispone quello che ha dentro, e quanto spazio occupa in quello che lo contiene.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"display": {
+					"description": "block: uno sotto l'altro. flex: in fila, con allineamenti. grid: griglia a dodici colonne, dove ogni figlio dichiara quante ne occupa.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"block",
+								"flex",
+								"grid"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"block",
+								"flex",
+								"grid"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"block",
+								"flex",
+								"grid"
+							]
+						}
+					}
+				},
+				"direction": {
+					"description": "Solo con display flex: in riga o in colonna.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"row",
+								"column"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"row",
+								"column"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"row",
+								"column"
+							]
+						}
+					}
+				},
+				"wrap": {
+					"description": "Solo con display flex: se gli elementi vanno a capo quando non ci stanno.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"type": "boolean"
+						},
+						"tablet": {
+							"type": "boolean"
+						},
+						"mobile": {
+							"type": "boolean"
+						}
+					}
+				},
+				"justify": {
+					"description": "Allineamento lungo la direzione principale.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"space-between",
+								"space-around",
+								"space-evenly"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"space-between",
+								"space-around",
+								"space-evenly"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"space-between",
+								"space-around",
+								"space-evenly"
+							]
+						}
+					}
+				},
+				"align": {
+					"description": "Allineamento lungo la direzione trasversale.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch"
+							]
+						}
+					}
+				},
+				"gap": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"larghezzaContenuto": {
+					"description": "Quanto e largo quello che sta DENTRO a questo contenitore. Il contenitore resta largo quanto e, cosi il suo colore e la sua fotografia arrivano ai bordi dello schermo, ma i pezzi che ha dentro si fermano a questa larghezza. E quello che permette a una fascia di fare da sola il lavoro che prima voleva un contenitore dentro a un contenitore. Vuoto vuol dire «come il contenitore». Le due colonne dichiarate dal tema si scrivono var:style|global|content-size e var:style|global|wide-size, cosi cambiando il tema cambiano anche le fasce; i dodicesimi del contenitore si scrivono calc(100% * N / 12). Non tocca i pezzi che hanno gia una larghezza massima loro.",
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"posizioneContenuto": {
+					"description": "Dove sta il contenuto dentro al contenitore, quando e piu stretto di lui. Vale solo insieme a larghezzaContenuto: se il contenuto e largo quanto il contenitore non c e niente da spostare. Senza indicazione sta in mezzo.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [ "start", "center", "end" ]
+						},
+						"tablet": {
+							"enum": [ "start", "center", "end" ]
+						},
+						"mobile": {
+							"enum": [ "start", "center", "end" ]
+						}
+					}
+				},
+				"colonne": {
+					"description": "In quante colonne uguali si divide questa griglia. Vale solo con la disposizione a griglia, e fa a meno dello span sui figli: dicendo 3 qui, i figli vanno tre per riga senza doverlo dichiarare uno per uno. E l unico modo di disporre un elenco di articoli, dove le caselle le scrive il blocco e non si possono toccare una per una.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 12
+						},
+						"tablet": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 12
+						},
+						"mobile": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 12
+						}
+					}
+				},
+				"span": {
+					"$ref": "#/$defs/responsivoColonne"
+				},
+				"alignSelf": {
+					"description": "Come QUESTO blocco si allinea dentro il contenitore che lo contiene, lungo la direzione trasversale. E' il contrario di `align`, che riguarda i figli: serve quando in una riga un solo elemento deve stare in fondo o in cima e gli altri no.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch",
+								"baseline"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch",
+								"baseline"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"start",
+								"center",
+								"end",
+								"stretch",
+								"baseline"
+							]
+						}
+					}
+				},
+				"ordineContenuto": {
+					"description": "In che ordine si leggono i pezzi dentro a questo contenitore, schermo per schermo. Serve quando gli stessi pezzi devono stare in un ordine a monitor e in un altro sul telefono: la fotografia a destra dove c'e' spazio, e sopra al testo quando le colonne si impilano. L'ordine lo dichiara il CONTENITORE e non i pezzi, perche' un pezzo non puo' sapere di essere il terzo.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"description": "Come si leggono i pezzi dentro a questo contenitore su questo schermo. «naturale» vuol dire nell'ordine in cui sono stati messi; un elenco di numeri dice quale pezzo va per primo, quale per secondo e cosi via, contando i pezzi come stanno nel contenitore.",
+							"oneOf": [
+								{
+									"const": "naturale"
+								},
+								{
+									"type": "array",
+									"items": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 50
+									},
+									"minItems": 1,
+									"maxItems": 50
+								}
+							]
+						},
+						"tablet": {
+							"description": "Come si leggono i pezzi dentro a questo contenitore su questo schermo. «naturale» vuol dire nell'ordine in cui sono stati messi; un elenco di numeri dice quale pezzo va per primo, quale per secondo e cosi via, contando i pezzi come stanno nel contenitore.",
+							"oneOf": [
+								{
+									"const": "naturale"
+								},
+								{
+									"type": "array",
+									"items": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 50
+									},
+									"minItems": 1,
+									"maxItems": 50
+								}
+							]
+						},
+						"mobile": {
+							"description": "Come si leggono i pezzi dentro a questo contenitore su questo schermo. «naturale» vuol dire nell'ordine in cui sono stati messi; un elenco di numeri dice quale pezzo va per primo, quale per secondo e cosi via, contando i pezzi come stanno nel contenitore.",
+							"oneOf": [
+								{
+									"const": "naturale"
+								},
+								{
+									"type": "array",
+									"items": {
+										"type": "integer",
+										"minimum": 1,
+										"maximum": 50
+									},
+									"minItems": 1,
+									"maxItems": 50
+								}
+							]
+						}
+					}
+				}
+			}
+		},
+		"spacing": {
+			"description": "Spazio interno (padding) e spazio esterno (margin), lato per lato.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"padding": {
+					"$ref": "#/$defs/responsivoLati"
+				},
+				"margin": {
+					"$ref": "#/$defs/responsivoLati"
+				}
+			}
+		},
+		"size": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"width": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"maxWidth": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"minHeight": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"minWidth": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"aspectRatio": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"objectFit": {
+					"description": "Come l immagine riempie il riquadro quando ha un rapporto imposto. Vale solo sulle immagini e sui video.",
+					"type": "string",
+					"enum": [
+						"cover",
+						"contain",
+						"fill",
+						"none",
+						"scale-down"
+					]
+				},
+				"objectPosition": {
+					"description": "Quale parte dell immagine resta visibile quando viene ritagliata. Per esempio: center, top, 50% 20%.",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 40
+				}
+			}
+		},
+		"typography": {
+			"description": "Il colore del testo non e responsive di proposito: non e mai servito e un controllo in piu confonde.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"fontSize": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"lineHeight": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"fontWeight": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"300",
+								"400",
+								"500",
+								"600",
+								"700",
+								"800",
+								"900"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"300",
+								"400",
+								"500",
+								"600",
+								"700",
+								"800",
+								"900"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"300",
+								"400",
+								"500",
+								"600",
+								"700",
+								"800",
+								"900"
+							]
+						}
+					}
+				},
+				"textAlign": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"enum": [
+								"left",
+								"center",
+								"right"
+							]
+						},
+						"tablet": {
+							"enum": [
+								"left",
+								"center",
+								"right"
+							]
+						},
+						"mobile": {
+							"enum": [
+								"left",
+								"center",
+								"right"
+							]
+						}
+					}
+				},
+				"color": {
+					"$ref": "#/$defs/colore"
+				},
+				"fontFamily": {
+					"description": "Il carattere, preso dai set dichiarati nel tema: var:preset|font-family|display. Serve a dare a una sezione un carattere diverso dal resto senza toccare il tema.",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 120
+				},
+				"letterSpacing": {
+					"description": "Spazio fra le lettere, per esempio 0.08em. Negativo stringe. Sui titoli grandi un valore negativo appena percettibile fa molto.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"textTransform": {
+					"description": "Maiuscole, minuscole o iniziali maiuscole. Da usare insieme a letterSpacing: il maiuscolo senza spaziatura si legge male.",
+					"enum": [
+						"none",
+						"uppercase",
+						"lowercase",
+						"capitalize"
+					]
+				},
+				"textDecoration": {
+					"description": "Sottolineatura o barratura. Serve soprattutto a togliere la sottolineatura dai collegamenti dentro un blocco.",
+					"enum": [
+						"none",
+						"underline",
+						"line-through"
+					]
+				},
+				"textShadow": {
+					"description": "Un alone dietro al testo, per esempio \"0 0 12px #ffffff\". Serve quando il testo sta sopra una fotografia: un alone del colore della pagina lo stacca dallo sfondo senza coprirlo, e funziona anche dove la fotografia cambia colore.",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 120
+				}
+			}
+		},
+		"background": {
+			"description": "Sfondo del contenitore. Non e responsive: un'immagine di sfondo diversa per telefono si fa, quando serve, con la visibilita su due contenitori.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"color": {
+					"$ref": "#/$defs/colore"
+				},
+				"gradient": {
+					"type": "string",
+					"maxLength": 400
+				},
+				"image": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"id": {
+							"type": "integer",
+							"minimum": 1
+						},
+						"url": {
+							"type": "string",
+							"maxLength": 600
+						},
+						"size": {
+							"description": "cover, contain, auto, oppure una misura: `768px auto`, `110% auto`, `80%`.",
+							"type": "string",
+							"maxLength": 40
+						},
+						"position": {
+							"type": "string",
+							"maxLength": 40
+						},
+						"repeat": {
+							"enum": [
+								"no-repeat",
+								"repeat",
+								"repeat-x",
+								"repeat-y"
+							]
+						},
+						"attachment": {
+							"enum": [
+								"scroll",
+								"fixed"
+							]
+						}
+					}
+				},
+				"overlay": {
+					"description": "Velo colorato sopra l'immagine, per far risaltare il testo.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"color": {
+							"$ref": "#/$defs/colore"
+						},
+						"opacity": {
+							"type": "number",
+							"minimum": 0,
+							"maximum": 1
+						}
+					}
+				},
+				"animato": {
+					"description": "Sfondo animato disegnato dalla scheda grafica. L'elenco dei tipi e la sola fonte e sta in shared/sfondi.json: una prova tiene allineato l'elenco qui sotto. I tre colori arrivano dalla tavolozza del tema, quindi cambiano da soli passando da una variante all'altra. Velocita e intensita sono percentuali: 100 e il valore normale.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"tipo": {
+							"enum": [
+								"none",
+								"onde",
+								"aurora",
+								"nebbia"
+							]
+						},
+						"misura": {
+							"description": "Che cosa fa il disegno quando il blocco cambia altezza. Con \"riquadro\" il disegno e incollato ai bordi e si stira: aprendo una riga di fisarmonica sembra che zoomi. Con \"larghezza\" il disegno tiene la propria misura e crescendo se ne scopre di piu. Vale solo per i disegni che in shared/sfondi.json dichiarano misura: true - le onde sono una sfumatura e si stirano per definizione.",
+							"enum": [
+								"riquadro",
+								"larghezza"
+							]
+						},
+						"colore1": {
+							"$ref": "#/$defs/colore"
+						},
+						"colore2": {
+							"$ref": "#/$defs/colore"
+						},
+						"colore3": {
+							"$ref": "#/$defs/colore"
+						},
+						"velocita": {
+							"type": "integer",
+							"minimum": 10,
+							"maximum": 300
+						},
+						"intensita": {
+							"type": "integer",
+							"minimum": 10,
+							"maximum": 200
+						}
+					}
+				}
+			}
+		},
+		"angoli": {
+			"description": "I quattro angoli, quando devono essere diversi fra loro. Gli angoli non indicati restano squadrati.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"topLeft": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"topRight": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"bottomRight": {
+					"$ref": "#/$defs/lunghezza"
+				},
+				"bottomLeft": {
+					"$ref": "#/$defs/lunghezza"
+				}
+			}
+		},
+		"border": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"width": {
+					"$ref": "#/$defs/lati"
+				},
+				"style": {
+					"enum": [
+						"solid",
+						"dashed",
+						"dotted",
+						"none"
+					]
+				},
+				"color": {
+					"$ref": "#/$defs/colore"
+				},
+				"radius": {
+					"description": "Un valore solo per tutti e quattro gli angoli, oppure un oggetto con i quattro angoli separati. Sui siti esistenti di Manuel la forma con due angoli arrotondati e due squadrati compare 132 volte: serve davvero.",
+					"oneOf": [
+						{
+							"$ref": "#/$defs/lunghezza"
+						},
+						{
+							"$ref": "#/$defs/angoli"
+						}
+					]
+				},
+				"shadow": {
+					"description": "Ombra presa dai preset del tema, nella forma var:preset|shadow|media.",
+					"type": "string",
+					"maxLength": 120
+				}
+			}
+		},
+		"hover": {
+			"description": "Come cambia il blocco quando ci si passa sopra con il mouse. Misurato sui siti esistenti: cambiano soprattutto colore di sfondo (68 volte), ombra (61) e colore del testo (30). Sul telefono non esiste il passaggio del mouse: queste impostazioni semplicemente non si attivano.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"background": {
+					"$ref": "#/$defs/colore"
+				},
+				"color": {
+					"$ref": "#/$defs/colore"
+				},
+				"borderColor": {
+					"$ref": "#/$defs/colore"
+				},
+				"shadow": {
+					"type": "string",
+					"maxLength": 120
+				},
+				"opacity": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				},
+				"lift": {
+					"description": "Di quanto si solleva, per esempio 4px. Il classico effetto della scheda che si stacca dalla pagina.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"scale": {
+					"description": "Di quanto si ingrandisce. 1.03 e un ingrandimento appena percettibile, che e quello che funziona.",
+					"type": "number",
+					"minimum": 0.5,
+					"maximum": 1.5
+				},
+				"rotate": {
+					"description": "Di quanti gradi gira al passaggio del mouse. Due o tre bastano: una rotazione che si nota e una rotazione che da fastidio.",
+					"type": "number",
+					"minimum": -15,
+					"maximum": 15
+				},
+				"tilt": {
+					"description": "Di quanti gradi si inclina nello spazio, come una carta che si alza verso chi guarda. Porta con se la prospettiva.",
+					"type": "number",
+					"minimum": -20,
+					"maximum": 20
+				},
+				"filters": {
+					"description": "I filtri grafici da applicare al passaggio del mouse. L uso classico e la foto in bianco e nero che torna a colori: si mette grayscale 100 nei filtri normali e grayscale 0 qui.",
+					"$ref": "#/$defs/filtri"
+				},
+				"duration": {
+					"description": "Durata del passaggio, in millesimi di secondo.",
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 1000
+				},
+				"easing": {
+					"description": "La curva del tempo del passaggio del mouse: come si distribuisce il cambiamento dall inizio alla fine. Senza, e morbida (ease). Le voci offerte sono le stesse della comparsa, per non avere due vocabolari.",
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 60
+				},
+				"trigger": {
+					"description": "Chi deve stare sotto il mouse perche l effetto scatti. Senza, questo blocco. Con gruppo, il blocco contenitore che si e dichiarato gruppo: e cosi che una scheda ingrandisce la sua fotografia mentre il mouse sta sulla scheda. Con altri, scatta sul gruppo ma si ferma quando il mouse arriva proprio qui: serve a spegnere i fratelli lasciando acceso quello puntato.",
+					"enum": [
+						"gruppo",
+						"altri"
+					]
+				},
+				"group": {
+					"description": "Dichiara questo blocco un gruppo: i blocchi dentro possono reagire al mouse che passa su di lui, scegliendo gruppo o altri nel loro campo trigger. Da solo non cambia niente di come si vede il blocco.",
+					"type": "boolean"
+				}
+			}
+		},
+		"visibility": {
+			"description": "Nasconde il blocco su certi schermi. Resta nel codice della pagina: serve a variare il layout, non a nascondere contenuti riservati.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"hideOn": {
+					"type": "array",
+					"uniqueItems": true,
+					"maxItems": 3,
+					"items": {
+						"enum": [
+							"desktop",
+							"tablet",
+							"mobile"
+						]
+					}
+				}
+			}
+		},
+		"posizione": {
+			"description": "Dove sta il blocco rispetto al flusso della pagina. Appiccicato (sticky) significa che scorre insieme alla pagina finche non arriva alla distanza indicata dal bordo, e li si ferma: e il modo in cui si fa una barra o una colonna che resta in vista. Sovrapposto (absolute) toglie il blocco dal flusso e lo mette alle distanze indicate dai bordi del contenitore che lo contiene, passando sopra a quello che trova: serve a far sconfinare una figura su una fotografia. Attenzione: appiccicato smette di funzionare se un contenitore piu esterno taglia quello che esce; sovrapposto ha bisogno che il contenitore che lo contiene sia a sua volta Relativo, se no le distanze si contano dalla pagina intera. Le distanze accettano anche valori negativi, per uscire dal contenitore. Fisso (fixed) sta sempre nello stesso punto dello schermo e la pagina gli scorre sotto: e come sono fatte quasi tutte le testate che restano in vista. Diverso da appiccicato, perche esce dal flusso e la pagina non gli tiene piu il posto, quindi la prima fascia sotto deve avere un riempimento alto quanto la barra.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"type": {
+					"enum": [
+						"relative",
+						"absolute",
+						"fixed",
+						"sticky"
+					]
+				},
+				"top": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"right": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"bottom": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"left": {
+					"$ref": "#/$defs/responsivoLunghezza"
+				},
+				"zIndex": {
+					"type": "integer",
+					"minimum": -1,
+					"maximum": 999
+				}
+			}
+		},
+		"animation": {
+			"description": "Comparsa del blocco quando entra nello schermo. Nessuna rotazione, per scelta. Chi ha chiesto al sistema operativo di ridurre le animazioni non ne vede nessuna.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"type": {
+					"description": "L elenco vero sta in shared/animazioni.json, che lo leggono anche il PHP e l editor. Qui e' ricopiato perche' lo schema deve poter essere letto da solo, e una prova controlla che i due restino uguali.",
+					"enum": [
+						"none",
+						"fade",
+						"fade-up",
+						"fade-down",
+						"fade-left",
+						"fade-right",
+						"fade-up-blur",
+						"slide-up",
+						"slide-down",
+						"slide-left",
+						"slide-right",
+						"wipe-left",
+						"wipe-right",
+						"zoom-in",
+						"zoom-out",
+						"rotate-in",
+						"rotate-in-left",
+						"flip-up",
+						"flip-left",
+						"tilt-in"
+					]
+				},
+				"distance": {
+					"description": "Da quanto lontano arriva il blocco. Accetta qualunque misura CSS; una percentuale si conta sull altezza del blocco stesso, quindi 15% fa arrivare una scheda alta da piu lontano di una bassa, in proporzione. Senza, sono 2rem per le dissolvenze e gli scorrimenti e 30px per gli scoprimenti.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"easing": {
+					"description": "La curva del tempo: come si distribuisce il movimento dall inizio alla fine. Senza, parte svelta e rallenta in fondo, che e la curva delle interfacce. Una curva simmetrica come ease-in-out, o cubic-bezier(0.42, 0, 0.58, 1), si legge piu calma a parita di durata.",
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 60
+				},
+				"duration": {
+					"description": "Durata in millesimi di secondo.",
+					"type": "integer",
+					"minimum": 100,
+					"maximum": 2000
+				},
+				"delay": {
+					"description": "Ritardo prima di partire, in millesimi di secondo.",
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 2000
+				},
+				"once": {
+					"description": "Se vera, l'animazione avviene una volta sola e non si ripete tornando indietro.",
+					"type": "boolean"
+				}
+			}
+		},
+		"scroll": {
+			"description": "Come il blocco si comporta mentre la pagina scorre. E' l'unico gruppo che descrive un COMPORTAMENTO e non uno stato: lo stato lo scrive il CSS una volta e vale sempre, qui invece qualcosa deve guardare lo scorrimento mentre succede. Serve soprattutto alle testate. Osservato in un browser su una pagina pubblica il 10/11/2026 e riscritto da zero: l'altezza e' il massimo fra il minimo e l'altezza a riposo meno quanto si e' scorso, senza nessuna animazione a tempo - e' legata al dito, ed e' il motivo per cui l'effetto non si nota.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"pin": {
+					"description": "Resta in cima mentre la pagina scorre. E la sola proprieta responsive del gruppo: una testata ancorata su telefono mangia schermo, e spesso si spegne.",
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"desktop": {
+							"type": "boolean"
+						},
+						"tablet": {
+							"type": "boolean"
+						},
+						"mobile": {
+							"type": "boolean"
+						}
+					}
+				},
+				"mode": {
+					"description": "Come si comporta mentre resta in cima. `shrink`: si accorcia di un pixel per ogni pixel scorso, fino al minimo, e non si nota perche' segue il dito. `slide`: resta intera finche' non si supera la soglia, poi compare gia' ridotta scivolando dall'alto. Senza, resta ancorata alla sua altezza.",
+					"enum": [
+						"shrink",
+						"slide"
+					]
+				},
+				"threshold": {
+					"description": "Solo con `slide`: dopo quanto scorrimento la barra compare. Senza, compare quando la pagina ha scorso quanto e alta la barra.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"minHeight": {
+					"description": "Dove si ferma mentre si riduce.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"contentMin": {
+					"description": "Quanto resta del contenuto quando e tutta ridotta, da 0,1 a 1. A 0,3 un logo alto 100 arriva a 30.",
+					"type": "number",
+					"minimum": 0.1,
+					"maximum": 1
+				},
+				"top": {
+					"description": "Distanza dalla cima quando e ancorata, per lasciare spazio a una barra di amministrazione o a un avviso.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"zIndex": {
+					"description": "Quanto sta sopra al resto. Senza, il contenuto le passa davanti.",
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 999
+				},
+				"background": {
+					"description": "Lo sfondo da ancorata, che puo essere diverso da quello a riposo: `transparent` e un valore ammesso.",
+					"$ref": "#/$defs/colore"
+				},
+				"shadow": {
+					"description": "L'ombra da ancorata, nella forma var:preset|shadow|media. Serve a staccarla dal contenuto che le scorre sotto.",
+					"type": "string",
+					"maxLength": 120
+				},
+				"hideDown": {
+					"description": "Si nasconde quando si scende e torna quando si risale. Si puo usare anche senza la riduzione.",
+					"type": "boolean"
+				}
+			}
+		},
+		"fields": {
+			"description": "L'aspetto dei campi di un modulo, deciso una volta per tutto il modulo e non campo per campo. Sta qui e non nei pannelli soliti perche' quelli agiscono sul riquadro che tiene il campo, non sul campo: un bordo impostato li' disegnerebbe una cornice attorno all'etichetta. Viaggia come variabili CSS, quindi si eredita: messo sul modulo vale per tutti i campi, messo su un campo solo vale per quello. Su un blocco che non ha campi dentro non fa niente.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"shape": {
+					"description": "La forma di un campo: riquadro con il bordo tutto attorno, una riga sola sotto al testo, oppure niente. La riga sola e' la forma dei moduli che non vogliono sembrare moduli.",
+					"enum": [
+						"box",
+						"line",
+						"none"
+					]
+				},
+				"borderColor": {
+					"description": "Il colore del bordo o della riga. Senza, e' il colore del testo scolorito.",
+					"$ref": "#/$defs/colore"
+				},
+				"radius": {
+					"description": "Quanto sono arrotondati gli angoli di un campo.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"background": {
+					"description": "Lo sfondo dentro al campo. Senza, e' trasparente.",
+					"$ref": "#/$defs/colore"
+				},
+				"padding": {
+					"description": "Lo spazio fra il bordo del campo e quello che ci si scrive dentro. Accetta anche la forma a due valori, per esempio 0.7em 0.9em.",
+					"type": "string",
+					"minLength": 1,
+					"maxLength": 60
+				},
+				"gap": {
+					"description": "Lo stacco fra un campo e il successivo.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"labelSize": {
+					"description": "La dimensione dell'etichetta sopra al campo.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"labelWeight": {
+					"description": "Il peso dell'etichetta: 400 normale, 600 semigrassetto, 700 grassetto.",
+					"enum": [
+						"300",
+						"400",
+						"500",
+						"600",
+						"700",
+						"800"
+					]
+				},
+				"labelGap": {
+					"description": "Lo stacco fra l'etichetta e il campo. Senza, e' 0.4em.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"fontSize": {
+					"description": "La dimensione di quello che si scrive dentro al campo. Senza, e' quella del testo attorno.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"fontWeight": {
+					"description": "Il peso di quello che si scrive dentro al campo.",
+					"enum": [
+						"300",
+						"400",
+						"500",
+						"600",
+						"700",
+						"800"
+					]
+				},
+				"height": {
+					"description": "L'altezza minima di un campo di una riga. Un campo basso si clicca male: sotto i 40 px diventa un bersaglio scomodo su un telefono.",
+					"$ref": "#/$defs/lunghezza"
+				},
+				"errorColor": {
+					"description": "Il colore di un campo segnalato come sbagliato. Senza, e' un rosso che si legge su carta chiara.",
+					"$ref": "#/$defs/colore"
+				}
+			}
+		},
+		"fisarmonica": {
+			"description": "Quello che riguarda la fisarmonica e non si esprime con le altre proprieta. Per ora solo il riempimento della riga del titolo: vuoto lascia 1.1em sopra e sotto, zero fa una riga che e solo una riga di testo - come un «leggi tutto» in fondo a una scheda.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"padding": {
+					"description": "Sopra e sotto al titolo della riga.",
+					"type": "string"
+				}
+			}
+		}
+	}
+}

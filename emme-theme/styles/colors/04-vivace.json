@@ -1,0 +1,82 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MImpact",
+	"slug": "colori-vivace",
+	"description": "Lampone come colore guida, verde-azzurro come secondo, fondo rosato. Titoli colorati.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#2b2229",
+					"name": "Text"
+				},
+				{
+					"slug": "primary",
+					"color": "#b4345a",
+					"name": "Primary"
+				},
+				{
+					"slug": "accent",
+					"color": "#17706b",
+					"name": "Accent"
+				},
+				{
+					"slug": "base-2",
+					"color": "#fdf4f0",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#6f6169",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "secondary",
+					"color": "#9d2b4e",
+					"name": "Secondary"
+				}
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			},
+			"h3": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h4": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h5": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--accent)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--primary)"
+					}
+				}
+			}
+		}
+	}
+}

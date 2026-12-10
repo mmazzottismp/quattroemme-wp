@@ -1,0 +1,72 @@
+{
+	"nota": "Le coppie testo/sfondo che il tema usa davvero: sono prese da theme.json, non immaginate. Ogni variazione di stile deve rispettarle, altrimenti cambiare palette produce un sito illeggibile. La prova sta in tests/prove-contrasto.php. Soglia: il livello AA delle WCAG 2.1, cioe' 4,5:1 per il testo normale (https://www.w3.org/TR/WCAG21/#contrast-minimum).",
+	"soglie": {
+		"aa": 4.5,
+		"aa_grande": 3,
+		"aaa": 7
+	},
+	"testo_predefinito": "contrast",
+	"sfondo_predefinito": "base",
+	"coppie": [
+		{
+			"testo": "contrast",
+			"sfondo": "base",
+			"dove": "il testo del corpo sullo sfondo della pagina",
+			"soglia": "aa"
+		},
+		{
+			"testo": "contrast",
+			"sfondo": "base-2",
+			"dove": "il testo su una fascia di sfondo alternativo",
+			"soglia": "aa"
+		},
+		{
+			"testo": "contrast-2",
+			"sfondo": "base",
+			"dove": "il testo secondario, didascalie e note",
+			"soglia": "aa"
+		},
+		{
+			"testo": "contrast-2",
+			"sfondo": "base-2",
+			"dove": "il testo secondario su sfondo alternativo",
+			"soglia": "aa"
+		},
+		{
+			"testo": "primary",
+			"sfondo": "base",
+			"dove": "i collegamenti nel testo",
+			"soglia": "aa"
+		},
+		{
+			"testo": "primary",
+			"sfondo": "base-2",
+			"dove": "i collegamenti su sfondo alternativo",
+			"soglia": "aa"
+		},
+		{
+			"testo": "secondary",
+			"sfondo": "base",
+			"dove": "il collegamento sotto il mouse",
+			"soglia": "aa"
+		},
+		{
+			"testo": "base",
+			"sfondo": "primary",
+			"dove": "il testo dentro il pulsante",
+			"soglia": "aa"
+		},
+		{
+			"testo": "base",
+			"sfondo": "secondary",
+			"dove": "il pulsante sotto il mouse e col fuoco",
+			"soglia": "aa"
+		},
+		{
+			"testo": "base",
+			"sfondo": "accent",
+			"dove": "il testo su una fascia del colore d'accento",
+			"soglia": "aa"
+		}
+	]
+}

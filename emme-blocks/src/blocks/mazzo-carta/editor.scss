@@ -1,0 +1,16 @@
+/*
+ * Una carta del mazzo dentro l'editor.
+ *
+ * L'aspetto - la larghezza, il fondo, l'ombra, gli angoli - sta nel foglio
+ * del gruppo, che l'editor carica insieme a quello del sito: una carta si
+ * deve vedere nell'editor com'e' sul sito, e scriverlo due volte vorrebbe
+ * dire vederlo divergere.
+ *
+ * Qui resta solo quello che e' vero soltanto nell'editor.
+ */
+
+.emme-mazzo-editor .emme-mazzo__carta {
+	// Senza, una carta vuota appena aggiunta sarebbe una striscia alta pochi
+	// pixel, difficile da prendere con il mouse.
+	min-block-size: 6rem;
+}

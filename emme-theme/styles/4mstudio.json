@@ -1,0 +1,150 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MStudio",
+	"description": "Quasi monocroma e calda: carta color sabbia, inchiostro bruno, e un solo colore d accento in due profondita — terracotta per gli occhielli e i pulsanti, bruno piu scuro per le fasce. Nata per il sito vetrina di quattroemme, dove la calma e la leggerezza sono l argomento. Ogni coppia testo/sfondo verifica almeno il livello AA, misurata e non giudicata a occhio.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#faf7f2",
+					"name": "Background"
+				},
+				{
+					"slug": "base-2",
+					"color": "#f0eae1",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "base-3",
+					"color": "#dbd5cd",
+					"name": "Third background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#191714",
+					"name": "Text"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#6a6259",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "primary",
+					"color": "#a84a19",
+					"name": "Primary"
+				},
+				{
+					"slug": "secondary",
+					"color": "#2a2621",
+					"name": "Secondary"
+				},
+				{
+					"slug": "accent",
+					"color": "#8a3c13",
+					"name": "Accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#622f13",
+					"name": "Second accent"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#b98b71",
+					"name": "Third accent"
+				}
+			]
+		},
+		"custom": {
+			"raggio": {
+				"piccolo": "6px",
+				"medio": "12px",
+				"grande": "20px",
+				"tondo": "999px"
+			}
+		}
+	},
+	"styles": {
+		"typography": {
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--display)",
+					"fontWeight": "600",
+					"lineHeight": "1.08",
+					"letterSpacing": "-0.025em"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				}
+			},
+			"h1": {
+				"typography": {
+					"lineHeight": "0.95",
+					"letterSpacing": "-0.03em"
+				}
+			},
+			"h6": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontSize": "var(--wp--preset--font-size--small)",
+					"fontWeight": "600",
+					"letterSpacing": "0.18em",
+					"textTransform": "uppercase"
+				},
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--secondary)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"border": {
+					"radius": "var(--wp--custom--raggio--tondo)"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.75rem",
+						"bottom": "0.75rem",
+						"left": "1.5rem",
+						"right": "1.5rem"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--secondary)"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var(--wp--preset--color--secondary)"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--grande)"
+				}
+			}
+		}
+	}
+}

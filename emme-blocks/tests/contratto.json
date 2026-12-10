@@ -1,0 +1,133 @@
+{
+	"nota": "Il contratto pubblico: i nomi che finiscono scritti dentro il contenuto delle pagine dei clienti. Rinominarne uno non rompe il nostro codice, rompe i siti gia' consegnati, dove quel nome e' scritto nel database e nessuno lo andra' a cambiare. Le prove in prove-contratto.php confrontano questo file con quello che c'e' davvero. Si modifica solo di proposito, insieme a una migrazione: vedi la sezione 14 di PROGETTO_4M.md.",
+	"congelato_dal": "2026-11-09",
+	"esclusi": {
+		"emme/prova": "Blocco di prova della Fase 0, non va in nessun sito: non e' nel contratto perche' deve poter sparire."
+	},
+	"blocchi": {
+		"emme/button": [
+			"allineamento",
+			"apriNuovaScheda",
+			"dimensioneIcona",
+			"emmeId",
+			"emmeStyle",
+			"icona",
+			"nofollow",
+			"posizioneIcona",
+			"testo",
+			"url"
+		],
+		"emme/campo": [
+			"autocompletamento",
+			"descrizione",
+			"emmeId",
+			"emmeStyle",
+			"etichetta",
+			"nome",
+			"obbligatorio",
+			"opzioni",
+			"righe",
+			"segnaposto",
+			"tipo"
+		],
+		"emme/carosello": [
+			"anello",
+			"automatico",
+			"durata",
+			"emmeId",
+			"emmeStyle",
+			"etichetta",
+			"giro",
+			"intervallo",
+			"larghezza",
+			"passo",
+			"profondita",
+			"visibili"
+		],
+		"emme/container": [
+			"emmeId",
+			"emmeStyle",
+			"tagName"
+		],
+		"emme/flip": [
+			"durata",
+			"effetto",
+			"emmeId",
+			"emmeStyle",
+			"etichetta",
+			"innesco",
+			"verso"
+		],
+		"emme/icon": [
+			"allineamento",
+			"descrizione",
+			"dimensione",
+			"emmeId",
+			"emmeStyle",
+			"icona",
+			"spessore"
+		],
+		"emme/image": [
+			"allineamento",
+			"alt",
+			"apriNuovaScheda",
+			"decorativa",
+			"didascalia",
+			"dimensione",
+			"emmeId",
+			"emmeStyle",
+			"gruppoLightbox",
+			"href",
+			"id",
+			"lightbox",
+			"nofollow",
+			"priorita",
+			"url"
+		],
+		"emme/modulo": [
+			"bloccaInvio",
+			"conservazione",
+			"destinatario",
+			"emmeId",
+			"emmeStyle",
+			"messaggioOk",
+			"oggetto",
+			"ricevuta",
+			"salva"
+		]
+	},
+	"preset": {
+		"colori": [
+			"accent",
+			"base",
+			"base-2",
+			"contrast",
+			"contrast-2",
+			"primary",
+			"secondary"
+		],
+		"spaziature": [
+			"10",
+			"20",
+			"30",
+			"40",
+			"50",
+			"60",
+			"70",
+			"80"
+		],
+		"corpi": [
+			"display",
+			"large",
+			"medium",
+			"small",
+			"x-large",
+			"xx-large",
+			"xxx-large"
+		],
+		"caratteri": [
+			"display",
+			"sans"
+		]
+	}
+}

@@ -1,0 +1,60 @@
+/*
+ * La griglia a nove caselle per dire dove sta il contenuto.
+ */
+
+.emme-posizione {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: fit-content;
+	margin-bottom: 12px;
+	padding: 2px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+}
+
+.emme-posizione__riga {
+	display: flex;
+	gap: 2px;
+}
+
+// Ogni casella e' un quadrato con un pallino in mezzo. Il pallino cresce
+// quando la casella e' scelta: si vede a colpo d'occhio dove si e' cliccato.
+.emme-posizione__casella {
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	min-width: 30px;
+	height: 30px;
+	padding: 0 !important;
+	border-radius: 3px;
+
+	&:hover .emme-posizione__punto {
+		background: currentColor;
+		opacity: 0.6;
+	}
+
+	// Lo sfondo scuro della casella scelta NON si scrive qui: lo mette gia'
+	// WordPress, perche' il pulsante e' premuto (aria-pressed) e il suo
+	// .components-button.is-pressed vince comunque. Misurato nell'editor:
+	// la nostra regola veniva scavalcata. Meglio adottare il suo, che e'
+	// anche quello che l'utente vede dappertutto nell'amministrazione.
+	&.is-scelta {
+		.emme-posizione__punto {
+			width: 10px;
+			height: 10px;
+			background: #fff;
+			opacity: 1;
+		}
+	}
+}
+
+.emme-posizione__punto {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.35;
+	transition: width 120ms ease, height 120ms ease, opacity 120ms ease;
+}

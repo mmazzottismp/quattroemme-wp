@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/dato-campo",
+	"version": "0.41.3",
+	"title": "quattroemme Custom field",
+	"category": "quattroemme",
+	"icon": "editor-table",
+	"description": "A custom field of the article being drawn, read by its name: the dates of a course, a place, a price. It reads the field straight from WordPress, so it works whether the field was filled in by hand or by a custom-field plugin, and it depends on none of them.",
+	"keywords": [ "4m", "post", "meta", "custom field", "loop" ],
+	"textdomain": "emme-blocks",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"emmeId": { "type": "string", "default": "" },
+		"emmeStyle": { "type": "object", "default": {} },
+		"chiave": { "type": "string", "default": "" },
+		"prima": { "type": "string", "default": "" },
+		"dopo": { "type": "string", "default": "" },
+		"inRiga": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": false,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,30 @@
+{
+	"_descrizione": "Gli aspetti di un titolo quattroemme. Questo file e la sola fonte: lo legge il PHP che disegna il titolo in pagina e lo legge l'editor che costruisce il menu. Qui sta solo il COMPORTAMENTO; i nomi che si leggono nel pannello stanno in src/lib/titoli.js, marcati per la traduzione, e una prova controlla che i due elenchi combacino.",
+	"_perche": "L'ASPETTO E IL LIVELLO SONO DUE COSE DIVERSE, ed e' il motivo per cui questo blocco esiste. Il livello (h1...h6) e' la STRUTTURA del documento: lo usa chi legge con un lettore di schermo per saltare da una sezione all'altra, e lo legge un motore di ricerca per capire di cosa parla la pagina. L'aspetto e' quanto e' grande e che peso ha. Nei costruttori che li mescolano - dove si sceglie «H3» e si ottengono insieme una dimensione e un livello - chi compone finisce per scegliere il livello guardando la dimensione, e la struttura della pagina la decide l'occhio. Qui sono due comandi separati: si puo' mettere un titolo di sezione dentro a un h2 perche' li' va un h2, e farlo grande perche' li' va grande.",
+	"_contratto": "Le chiavi di questo elenco finiscono scritte nelle pagine dei clienti come valore dell'attributo aspetto. Dal primo rilascio non si rinominano piu: vedi la sezione 14 del documento di progetto.",
+	"_tema": "Ogni aspetto prende le sue misure da --wp--custom--titolo--<aspetto>--<proprieta>, che il tema dichiara in settings.custom.titolo. Cosi' le sei forme si cambiano in un punto solo, per tutto il sito, e una variante di stile del cliente puo' darsi le sue. Il singolo blocco le sovrascrive dai pannelli quattroemme, come qualunque altra cosa.",
+	"aspetti": {
+		"apertura": {
+			"nota": "Il titolo che apre una pagina, quello grande. Uno per pagina."
+		},
+		"titolo": {
+			"nota": "Il titolo principale di una fascia."
+		},
+		"sezione": {
+			"nota": "Il titolo di una sezione dentro alla pagina."
+		},
+		"sottosezione": {
+			"nota": "Un titolo piu' piccolo, dentro a una sezione."
+		},
+		"occhiello": {
+			"nota": "La scritta piccola e spaziata che sta SOPRA a un titolo. Non e' un titolo: e' un'etichetta."
+		},
+		"sottotitolo": {
+			"nota": "La riga che sta SOTTO a un titolo e lo spiega. Grande ma non grassa."
+		}
+	},
+	"_livelli": "I livelli ammessi. «p» c'e' di proposito: una riga che sembra un titolo ma non lo e' serve, e scriverla come h2 per farla grande e' il modo piu' comune di sporcare la struttura di una pagina.",
+	"livelli": [ "h1", "h2", "h3", "h4", "h5", "h6", "p" ],
+	"_pesi": "Il peso puo' seguire l'aspetto, oppure essere forzato. Non e' un interruttore acceso/spento perche' gli aspetti non hanno tutti lo stesso peso: «normale» su un titolo che di suo e' grasso deve poterlo smagrire.",
+	"pesi": [ "400", "500", "600", "700" ]
+}

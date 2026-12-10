@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emme/flip",
+	"version": "0.41.3",
+	"title": "quattroemme Two sided card",
+	"category": "quattroemme",
+	"icon": "image-flip-horizontal",
+	"description": "A card that turns and shows its back. The heading on the front, the explanation or the button behind. The two faces are two quattroemme containers, so they have all of their panels: background, spacing, border, even the animated background.",
+	"keywords": [
+		"4m",
+		"reveal",
+		"card",
+		"turn",
+		"flip",
+		"back",
+		"3d"
+	],
+	"textdomain": "emme-blocks",
+	"attributes": {
+		"durata": {
+			"type": "number",
+			"default": 700
+		},
+		"effetto": {
+			"type": "string",
+			"default": "giro"
+		},
+		"emmeId": {
+			"type": "string",
+			"default": ""
+		},
+		"emmeStyle": {
+			"type": "object",
+			"default": {}
+		},
+		"etichetta": {
+			"type": "string",
+			"default": ""
+		},
+		"innesco": {
+			"type": "string",
+			"default": "mouse"
+		},
+		"verso": {
+			"type": "string",
+			"default": "destra"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"anchor": true,
+		"customClassName": true,
+		"reusable": true,
+		"spacing": false,
+		"color": false,
+		"typography": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

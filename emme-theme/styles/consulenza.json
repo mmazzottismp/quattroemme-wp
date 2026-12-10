@@ -1,0 +1,98 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "4MBusiness",
+	"description": "Neutri freddi e un blu profondo: il registro degli studi di consulenza. Inchiostro blu-nero invece del grigio caldo, titoli senza grazie ma meno compressi di Essenziale. Ispirata a come si presentano IDEO e le grandi societa di consulenza.",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"color": "#fbfbf9",
+					"name": "Background"
+				},
+				{
+					"slug": "base-2",
+					"color": "#eef1f4",
+					"name": "Alternate background"
+				},
+				{
+					"slug": "base-3",
+					"color": "#d9dde0",
+					"name": "Third background"
+				},
+				{
+					"slug": "contrast",
+					"color": "#1b2430",
+					"name": "Text"
+				},
+				{
+					"slug": "contrast-2",
+					"color": "#5b6675",
+					"name": "Secondary text"
+				},
+				{
+					"slug": "primary",
+					"color": "#2a4a6b",
+					"name": "Primary"
+				},
+				{
+					"slug": "secondary",
+					"color": "#17304a",
+					"name": "Secondary"
+				},
+				{
+					"slug": "accent",
+					"color": "#0f766e",
+					"name": "Accent"
+				},
+				{
+					"slug": "accent-2",
+					"color": "#135958",
+					"name": "Second accent"
+				},
+				{
+					"slug": "accent-3",
+					"color": "#72aea8",
+					"name": "Third accent"
+				}
+			]
+		},
+		"custom": {
+			"raggio": {
+				"piccolo": "4px",
+				"medio": "6px",
+				"grande": "8px",
+				"tondo": "999px"
+			}
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"lineHeight": "1.65"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontWeight": "600",
+					"lineHeight": "1.2",
+					"letterSpacing": "-0.015em"
+				}
+			},
+			"button": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--piccolo)"
+				}
+			}
+		},
+		"blocks": {
+			"core/image": {
+				"border": {
+					"radius": "var(--wp--custom--raggio--medio)"
+				}
+			}
+		}
+	}
+}

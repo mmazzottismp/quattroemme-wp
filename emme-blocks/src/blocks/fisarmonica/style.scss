@@ -1,0 +1,213 @@
+/*
+ * La fisarmonica, sul sito e nell'editor.
+ *
+ * Tutto quello che si vede qui sotto e' CSS: il comportamento - aprire,
+ * chiudere, tenerne aperta una sola, rispondere alla tastiera - lo fa il
+ * browser con `<details>` e `<summary>`. Non c'e' niente da agganciare e
+ * niente che possa non partire.
+ */
+
+@use '../../styles/sfondo-animato';
+@use '../../styles/velo';
+
+.emme-fis {
+	display: flex;
+	flex-direction: column;
+	gap: var(--emme-fis-stacco, 0);
+
+	/*
+	 * L'APERTURA MORBIDA.
+	 *
+	 * Manuel, 12/11/2026: «quando apro un elemento la fisarmonica si apre di
+	 * colpo ma sarebbe auspicabile poter gestire il tempo di apertura».
+	 *
+	 * Un `<details>` di suo si apre di scatto, e per anni l'unico modo di
+	 * ammorbidirlo e' stato misurare l'altezza con del JavaScript e animarla
+	 * a mano - con tutto quello che si rompe quando il contenuto cambia.
+	 * Adesso il browser espone il contenuto come pseudo-elemento
+	 * (`::details-content`) e lo si anima con il CSS.
+	 *
+	 * `interpolate-size` si dichiara QUI e non sulla radice della pagina:
+	 * si eredita, quindi basta metterlo sul riquadro perche' valga per le
+	 * righe, e non si va a cambiare come si anima il resto del sito. Serve
+	 * perche' senza di lui non si puo' passare da un'altezza a `auto`, e
+	 * `auto` e' l'unica altezza che sa quanto e' alta la risposta.
+	 *
+	 * Dove il browser non conosce ancora queste due cose non succede niente
+	 * di brutto: la riga si apre di colpo, come faceva prima.
+	 */
+	interpolate-size: allow-keywords;
+}
+
+.emme-fis__voce::details-content {
+	block-size: 0;
+	overflow: hidden;
+
+	// `allow-discrete` serve a far durare anche la proprieta' che di suo
+	// salterebbe da «nascosto» a «visibile» senza vie di mezzo: senza,
+	// l'altezza si anima ma il contenuto compare tutto insieme all'inizio.
+	transition:
+		block-size var(--emme-fis-tempo, 250ms) ease,
+		content-visibility var(--emme-fis-tempo, 250ms) allow-discrete;
+}
+
+.emme-fis__voce[open]::details-content {
+	block-size: auto;
+}
+
+/*
+ * LA RIGA.
+ *
+ * Il bordo e' solo sopra, e l'ultima ne prende uno anche sotto: cosi' fra
+ * due righe c'e' una linea sola invece di due appiccicate. E' la stessa
+ * ragione per cui un elenco di voci non si fa con un bordo tutto attorno a
+ * ognuna.
+ */
+.emme-fis__voce {
+	border-top: var(--emme-fis-riga, 1px) solid
+		var(--emme-fis-riga-colore, color-mix(in srgb, currentColor 18%, transparent));
+}
+
+.emme-fis__voce:last-child {
+	border-bottom: var(--emme-fis-riga, 1px) solid
+		var(--emme-fis-riga-colore, color-mix(in srgb, currentColor 18%, transparent));
+}
+
+/*
+ * LA TESTA, cioe' la domanda.
+ *
+ * `list-style: none` piu' lo pseudo-elemento di Safari tolgono il triangolino
+ * che il browser mette di suo: ne disegniamo uno nostro, che gira. Tolto solo
+ * il disegno, non il comportamento.
+ */
+.emme-fis__testa {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+
+	padding: var(--emme-fis-dentro, 1.1em 0);
+
+	cursor: pointer;
+	list-style: none;
+	font-weight: var(--emme-fis-peso, 600);
+	font-size: var(--emme-fis-dim, inherit);
+	line-height: 1.4;
+
+	// Il fuoco si deve vedere: e' l'unica cosa che dice dove si e' arrivati
+	// girando la pagina con il tabulatore.
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+}
+
+.emme-fis__testa::-webkit-details-marker {
+	display: none;
+}
+
+/*
+ * IL SEGNO.
+ *
+ * Disegnato con due righe, non con un carattere: un «+» tipografico cambia
+ * forma da un carattere all'altro e non si puo' far girare in modo pulito.
+ * Due pseudo-elementi invece sono due rettangoli, e ruotano come si vuole.
+ */
+.emme-fis__segno {
+	position: relative;
+	flex: 0 0 auto;
+	width: var(--emme-fis-segno, 0.9em);
+	height: var(--emme-fis-segno, 0.9em);
+}
+
+.emme-fis__segno::before,
+.emme-fis__segno::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	background: currentColor;
+	transition: transform var(--emme-fis-tempo, 200ms) ease, opacity var(--emme-fis-tempo, 200ms) ease;
+}
+
+// La riga orizzontale c'e' sempre; quella verticale sparisce quando si apre,
+// e il piu' diventa un meno.
+.emme-fis__segno::before {
+	width: 100%;
+	height: 2px;
+}
+
+.emme-fis__segno::after {
+	width: 2px;
+	height: 100%;
+}
+
+.emme-fis--segno-piu [open] > .emme-fis__testa .emme-fis__segno::after {
+	transform: rotate(90deg);
+	opacity: 0;
+}
+
+/*
+ * La freccia: si disegna dalle stesse due righe, girate di 45 gradi e
+ * accorciate. Una sola forma da mantenere invece di due.
+ */
+.emme-fis--segno-freccia .emme-fis__segno::before {
+	width: 62%;
+	height: 2px;
+	transform: translateX(-24%) rotate(45deg);
+}
+
+.emme-fis--segno-freccia .emme-fis__segno::after {
+	width: 62%;
+	height: 2px;
+	transform: translateX(24%) rotate(-45deg);
+}
+
+.emme-fis--segno-freccia [open] > .emme-fis__testa .emme-fis__segno::before {
+	transform: translateX(-24%) rotate(-45deg);
+}
+
+.emme-fis--segno-freccia [open] > .emme-fis__testa .emme-fis__segno::after {
+	transform: translateX(24%) rotate(45deg);
+}
+
+.emme-fis--segno-nessuno .emme-fis__segno {
+	display: none;
+}
+
+// Il segno a sinistra: si gira l'ordine, non si sposta l'elemento. Cosi' nel
+// markup la domanda resta prima del segno, che e' l'ordine in cui vanno
+// letti.
+.emme-fis--segno-a-sinistra .emme-fis__testa {
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+}
+
+/*
+ * IL CORPO, cioe' la risposta.
+ *
+ * Lo spazio sopra e' zero di proposito: la spaziatura fra la domanda e la
+ * risposta la fa il riempimento della testa, se no si somma due volte.
+ */
+.emme-fis__corpo {
+	padding: var(--emme-fis-corpo-dentro, 0 0 1.4em);
+}
+
+// Il primo e l'ultimo figlio non si portano dietro il loro margine: quello
+// sborderebbe dal riquadro, ed e' la trappola di sempre dei margini che
+// escono dal contenitore.
+.emme-fis__corpo > :first-child {
+	margin-top: 0;
+}
+
+.emme-fis__corpo > :last-child {
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.emme-fis__segno::before,
+	.emme-fis__segno::after,
+	.emme-fis__voce::details-content {
+		transition: none;
+	}
+}
