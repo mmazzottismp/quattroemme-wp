@@ -13,6 +13,7 @@
 		"lint:css": "wp-scripts lint-style",
 		"traduzioni": "node strumenti/traduzioni.mjs",
 		"manuale": "node strumenti/manuale.mjs",
+		"catalogo": "node strumenti/catalogo.mjs",
 		"versioni": "node strumenti/versioni.mjs"
 	},
 	"devDependencies": {

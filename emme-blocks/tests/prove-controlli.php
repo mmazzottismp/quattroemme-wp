@@ -788,7 +788,21 @@ echo "\nNiente componenti superati ne sperimentali\n";
 
 $sorgenti = array();
 
-foreach ( array( '/../src/controls', '/../src/blocks', '/../src/lib' ) as $cartella ) {
+/*
+ * SI GUARDA TUTTO `src/`, NON TRE CARTELLE SU CINQUE.
+ *
+ * Fino al 10/12/2026 qui erano elencate a mano `controls`, `blocks` e `lib`.
+ * Restavano fuori `src/pannelli` - 186 righe di codice vero dell'editor, che
+ * si compila a parte in `build/pannello-campi.js` - e tutto quello che
+ * sarebbe nato dopo. Un'API sperimentale entrata li' dentro non avrebbe fatto
+ * diventare rossa nessuna prova, e un'API sperimentale sparisce da una
+ * versione all'altra di WordPress senza preavviso.
+ *
+ * Adesso si legge l'intera `src/`, piu' `shared/`, che e' codice che il sito
+ * manda al browser. Una cartella nuova e' coperta dal giorno in cui nasce,
+ * senza che nessuno si ricordi di aggiungerla qui.
+ */
+foreach ( array( '/../src', '/../shared' ) as $cartella ) {
 	$dove = __DIR__ . $cartella;
 
 	if ( ! is_dir( $dove ) ) {
@@ -798,13 +812,23 @@ foreach ( array( '/../src/controls', '/../src/blocks', '/../src/lib' ) as $carte
 	$giro = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dove ) );
 
 	foreach ( $giro as $file ) {
-		if ( $file->isFile() && in_array( $file->getExtension(), array( 'js', 'scss' ), true ) ) {
+		if ( $file->isFile() && in_array( $file->getExtension(), array( 'js', 'jsx', 'scss', 'css' ), true ) ) {
 			$sorgenti[ $file->getPathname() ] = (string) file_get_contents( $file->getPathname() );
 		}
 	}
 }
 
 prova_controllo( 'i sorgenti si leggono', true, count( $sorgenti ) > 20 );
+
+/*
+ * E si controlla di stare guardando davvero tutto: se un domani qualcuno
+ * restringesse l'elenco delle cartelle, questo numero scenderebbe e la prova
+ * direbbe che il controllo si e' ristretto, invece di restare verde su meno
+ * file.
+ */
+$quanti_file = count( $sorgenti );
+
+prova_controllo( 'e sono tanti quanti i file che esistono', true, $quanti_file >= 90 );
 
 /**
  * In quali file compare una parola, saltando i commenti che la nominano.

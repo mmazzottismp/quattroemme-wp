@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       quattroemme Blocks
  * Description:       I blocchi di layout e di componenti di quattroemme. Lavora insieme a quattroemme Theme, che fornisce i colori, i caratteri e le spaziature.
- * Version:           0.41.3
+ * Version:           0.42.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Update URI:        https://mmazzottismp.github.io/quattroemme-updates/emme-blocks
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const EMME_BLOCKS_VERSION = '0.41.3';
+const EMME_BLOCKS_VERSION = '0.42.0';
 
 define( 'EMME_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EMME_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
@@ -92,6 +92,12 @@ register_deactivation_hook( __FILE__, array( Emme\Tipi\Registro::class, 'spento'
 // dove si riempiono. Vedi inc/Campi/.
 Emme\Campi\Registro::init();
 Emme\Campi\Schermata::init();
+
+// Portare fuori e portare dentro le definizioni. I DATI stanno gia' nelle
+// tabelle di WordPress e ci restano comunque; lo SCHEMA che li rende
+// leggibili stava in tre opzioni che l'esportazione standard non porta via.
+// Vedi inc/Trasferimento.php.
+Emme\Trasferimento::init();
 
 // La libreria di pattern: vedi inc/Patterns.php.
 Emme\Patterns::init();

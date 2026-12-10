@@ -108,6 +108,44 @@ foreach ( array_keys( $contratto['blocchi'] ) as $nome ) {
 }
 
 /*
+ * E NESSUN BLOCCO PUO' RESTARE FUORI DAL CONTRATTO SENZA CHE QUALCUNO LO
+ * DECIDA.
+ *
+ * Fino al 10/12/2026 il contratto congelava otto blocchi su ventitre: era
+ * fermo al giorno in cui era stato scritto, e tutto quello che era nato dopo
+ * - la fisarmonica, le schede, il mazzo, il contatore, il titolo, i sei
+ * blocchetti dei dati, l'elenco - si poteva rinominare senza che diventasse
+ * rossa nessuna prova. Proprio i piu' recenti, cioe' quelli su cui si mette
+ * ancora le mani.
+ *
+ * Non bastava aggiungerli: bastava dimenticarsene una volta e il buco
+ * tornava. Questa prova fa in modo che un blocco nuovo non possa essere
+ * dimenticato: o entra nel contratto, o viene dichiarato escluso con il
+ * motivo scritto. Si congela con `node strumenti/congela-contratto.mjs`.
+ */
+echo "\nE nessun blocco e rimasto fuori dal contratto\n";
+
+$fuori_dal_contratto = array_values(
+	array_diff(
+		array_keys( $sul_disco ),
+		array_keys( $contratto['blocchi'] ),
+		array_keys( $contratto['esclusi'] ?? array() )
+	)
+);
+
+prova_contratto( 'tutti i blocchi su disco sono congelati o esclusi', array(), $fuori_dal_contratto );
+
+$esclusi_senza_motivo = array();
+
+foreach ( $contratto['esclusi'] ?? array() as $nome => $motivo ) {
+	if ( ! is_string( $motivo ) || strlen( trim( $motivo ) ) < 20 ) {
+		$esclusi_senza_motivo[] = $nome;
+	}
+}
+
+prova_contratto( 'e ogni escluso dice perche lo e', array(), $esclusi_senza_motivo );
+
+/*
  * Il cuore della prova. Un attributo sparito o rinominato non si vede
  * dall'editor — il blocco nuovo funziona benissimo — ma nelle pagine gia'
  * salvate quel valore resta scritto e nessuno lo legge piu': la pagina torna

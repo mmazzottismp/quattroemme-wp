@@ -49,6 +49,90 @@
 			"emmeStyle",
 			"tagName"
 		],
+		"emme/contatore": [
+			"a",
+			"da",
+			"decimali",
+			"dopo",
+			"durata",
+			"emmeId",
+			"emmeStyle",
+			"prima"
+		],
+		"emme/dato-campo": [
+			"chiave",
+			"dopo",
+			"emmeId",
+			"emmeStyle",
+			"inRiga",
+			"prima"
+		],
+		"emme/dato-data": [
+			"collegato",
+			"emmeId",
+			"emmeStyle",
+			"formato",
+			"quale"
+		],
+		"emme/dato-immagine": [
+			"collegato",
+			"emmeId",
+			"emmeStyle",
+			"misura",
+			"priorita"
+		],
+		"emme/dato-riassunto": [
+			"emmeId",
+			"emmeStyle",
+			"oltre",
+			"parole"
+		],
+		"emme/dato-termini": [
+			"collegati",
+			"emmeId",
+			"emmeStyle",
+			"quanti",
+			"separatore",
+			"tassonomia"
+		],
+		"emme/dato-titolo": [
+			"allineamento",
+			"aspetto",
+			"collegato",
+			"emmeId",
+			"emmeStyle",
+			"livello",
+			"peso"
+		],
+		"emme/elenco": [
+			"emmeId",
+			"emmeStyle",
+			"eredita",
+			"escludiCorrente",
+			"niente",
+			"ordine",
+			"paginazione",
+			"quanti",
+			"salta",
+			"scalare",
+			"tassonomia",
+			"termini",
+			"tipo"
+		],
+		"emme/fisarmonica": [
+			"emmeId",
+			"emmeStyle",
+			"segno",
+			"segnoASinistra",
+			"tempo",
+			"uno"
+		],
+		"emme/fisarmonica-voce": [
+			"aperta",
+			"emmeId",
+			"emmeStyle",
+			"titolo"
+		],
 		"emme/flip": [
 			"durata",
 			"effetto",
@@ -57,6 +141,17 @@
 			"etichetta",
 			"innesco",
 			"verso"
+		],
+		"emme/heading": [
+			"allineamento",
+			"aspetto",
+			"corsivo",
+			"emmeId",
+			"emmeStyle",
+			"livello",
+			"peso",
+			"sottolineato",
+			"testo"
 		],
 		"emme/icon": [
 			"allineamento",
@@ -84,6 +179,22 @@
 			"priorita",
 			"url"
 		],
+		"emme/mazzo": [
+			"angolo",
+			"angoloPerno",
+			"apertura",
+			"curva",
+			"disposizione",
+			"distanza",
+			"emmeId",
+			"emmeStyle",
+			"girate",
+			"tempo"
+		],
+		"emme/mazzo-carta": [
+			"emmeId",
+			"emmeStyle"
+		],
 		"emme/modulo": [
 			"bloccaInvio",
 			"conservazione",
@@ -94,6 +205,17 @@
 			"oggetto",
 			"ricevuta",
 			"salva"
+		],
+		"emme/schede": [
+			"allineamento",
+			"aspetto",
+			"emmeId",
+			"emmeStyle"
+		],
+		"emme/schede-voce": [
+			"emmeId",
+			"emmeStyle",
+			"titolo"
 		]
 	},
 	"preset": {
@@ -129,5 +251,6 @@
 			"display",
 			"sans"
 		]
-	}
+	},
+	"congelato_anche": "2026-12-10"
 }
